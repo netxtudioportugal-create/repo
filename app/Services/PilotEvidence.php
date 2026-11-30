@@ -24,11 +24,16 @@ class PilotEvidence
 
         return collect($config['steps'])
             ->map(fn ($step) => "{$config['path']}/step-{$step}.json")
-            ->flatMap(fn ($f) => json_decode(file_get_contents($f), true, flags: JSON_THROW_ON_ERROR)['masters'] ?? [])
+            ->map(fn ($f) => json_decode(file_get_contents($f), true, flags: JSON_THROW_ON_ERROR))
+            ->flatMap(fn ($d) => [
+                ...($d['masters'] ?? []),
+                ...($d['corrections']['text_changes'] ?? []),
+                ...($d['corrections']['language_status'] ?? []),
+            ])
             ->pluck('item_code')->unique()->sort()->values()->all();
     }
 
-    public function collect(string $domain = 'F', ?array $codes = null): array
+    public function collect(?string $domain = 'F', ?array $codes = null): array
     {
         $allowed = array_keys(config('examprep.locales'));
         $fallback = config('examprep.fallback_locale');
@@ -41,7 +46,8 @@ class PilotEvidence
             ->merge(Task::all()->flatMap(fn ($t) => array_keys($t->labels)))
             ->unique()->sort()->values();
 
-        $items = Item::whereHas('domain', fn ($q) => $q->where('code', $domain))
+        $items = Item::query()
+            ->when($domain !== null, fn ($q) => $q->whereHas('domain', fn ($q) => $q->where('code', $domain)))
             ->when($codes !== null, fn ($q) => $q->whereIn('code', $codes))
             ->with('translations')->orderBy('code')->get();
 
@@ -93,6 +99,18 @@ class PilotEvidence
                 'key' => $i->getAttribute('key'),
                 'stale' => $i->currentTranslations()->filter->isStale()->keys()->join(', '),
             ])->all(),
+            'records' => $items->flatMap(fn (Item $i) => $i->currentTranslations()
+                ->reject(fn ($t) => $t->locale === $fallback)
+                ->map(fn ($t) => [
+                    'item' => $i->code,
+                    'locale' => $t->locale,
+                    'version' => $t->version,
+                    'status' => $t->language_status->value,
+                    'reviewer' => $t->language_reviewer,
+                    'reviewed_on' => $t->language_reviewed_on?->toDateString(),
+                    'earlier' => $i->translations->where('locale', $t->locale)->where('version', '<', $t->version)
+                        ->sortBy('version')->map(fn ($o) => "v{$o->version} {$o->language_status->value}")->join(', '),
+                ])->values())->all(),
             'keys' => $items->countBy(fn (Item $i) => $i->getAttribute('key'))->sortKeys()->all(),
             'languages' => $languages,
         ];

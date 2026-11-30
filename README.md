@@ -125,6 +125,20 @@ Fonte: `Flow_ExamPrep_Ethics_Import_All_Locales_v2.xlsx` (Ethics Pilot v3.8, Che
 | 2 | 5 | `pilot:import --step=5` | `master_version` 3 em F-02-001; 2 em F-05-002 e F-10-001; 12 registos passam a `stale` |
 | 2 | 6 | `pilot:import --step=6` | Nenhum registo atual `stale`; pt-BR e es-419 `draft`; uk-UA e ru-UA versão 2 `approved` (Yevheniia Lobas) |
 
+### Correções e aprovações pt-BR v1
+
+Fonte: `Flow_ExamPrep_ptBR_Corrections_and_Approvals_Import_v1.xlsx` (2026-11-27). Um passo:
+
+```bash
+php artisan pilot:import --batch=ptbr-corrections-v1 --step=1 --dry-run
+php artisan pilot:import --batch=ptbr-corrections-v1 --step=1
+```
+
+- 5 campos em 3 registos pt-BR (B-02-001, F-04-001, F-08-003) entram como **nova versão** (v2); a v1 fica no histórico. Antes de mudar, o texto atual de cada campo tem de ser exatamente o da coluna "Current text" (após Unicode NFC); se algum não bater, nada é alterado.
+- 28 aprovações documentadas pt-BR e es-419 dos 14 itens de Ética (Americo Silva). Uma decisão tomada por um revisor de língua no staging nunca é sobreposta.
+- Nunca escreve nos masters en-US, nos registos uk-UA e ru-UA, nem na tabela de itens (chaves, ordem das opções, campos BCBA e de liberação). O comando confirma isso no fim.
+- Um status vindo deste ficheiro fica marcado (`status_source`) e uma reimportação de um passo anterior não o desfaz.
+
 ### Retirar os itens de protótipo antes do piloto
 
 Os 10 itens do banco de protótipo (`database/data/items.json`, A-01 a E-02) ficam ao lado dos itens dos lotes; o B-01 testa o mesmo que o B-01-001 (MSWO). Antes do piloto, um admin retira-os:

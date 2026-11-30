@@ -33,6 +33,12 @@ class DatabaseSeeder extends Seeder
 
         foreach ($files as $file) {
             $data = $read($file);
+            if (isset($data['corrections'])) {
+                $r = app(\App\Services\LanguageCorrections::class)->apply($data['corrections']);
+                $this->command?->info(sprintf('%s: %d new versions, %d statuses set.', basename(dirname($file)).'/'.basename($file), count($r['versions']['created']), count($r['statuses']['updated'])));
+
+                continue;
+            }
             if (isset($data['terminology'])) {
                 $terms = $terminology->import($data['terminology']);
                 $this->command?->info(sprintf('%s: terminology %d created.', basename(dirname($file)).'/'.basename($file), count($terms['created'])));

@@ -10,6 +10,7 @@ class PilotEvidence extends Command
     protected $signature = 'pilot:evidence
         {--batch= : Content batch whose items are listed (ethics, domain-b); overrides --domain}
         {--domain=F : Domain whose items are listed}
+        {--records : Also list every current language record (version, status, reviewer)}
         {--json : Print JSON instead of tables}';
 
     protected $description = 'Print the figures to record as evidence after an import step: locale set, counts, master versions and language review status. Read only.';
@@ -43,6 +44,10 @@ class PilotEvidence extends Command
         $this->info(count($data['masters']).' item(s) listed'.($batch ? " (batch {$batch})" : " (domain {$this->option('domain')})").'.');
         $this->table(['Item', 'master_version', 'Status', 'ip_clearance', 'Key', 'Stale current records'], $data['masters']);
         $this->line('Keys: '.(collect($data['keys'])->map(fn ($n, $k) => "{$k}{$n}")->join(' ') ?: 'none'));
+
+        if ($this->option('records')) {
+            $this->table(['Item', 'Locale', 'Current version', 'Status', 'Reviewer', 'Reviewed on', 'Earlier versions'], $data['records']);
+        }
 
         $this->table(
             ['Locale', 'Current', 'draft', 'in_language_review', 'approved', 'stale', 'Reviewer of current records', 'History rows', 'of which stale'],

@@ -18,7 +18,7 @@ class ItemTranslation extends Model
 {
     protected $fillable = [
         'item_id', 'locale', 'version', 'source_master_version', 'stem', 'options', 'rationale', 'option_rationales',
-        'language_status', 'language_reviewer', 'language_reviewed_on', 'language_notes', 'status_set_by', 'import_sequence',
+        'language_status', 'language_reviewer', 'language_reviewed_on', 'language_notes', 'status_set_by', 'import_sequence', 'status_source',
     ];
 
     protected function casts(): array

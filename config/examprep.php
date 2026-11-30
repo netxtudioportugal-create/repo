@@ -91,6 +91,13 @@ return [
                 'domain' => 'B',
                 'steps' => [1, 2, 3],
             ],
+            // Corrections to existing language records: no masters, any domain.
+            'ptbr-corrections-v1' => [
+                'label' => 'pt-BR corrections and language approvals v1',
+                'path' => database_path('data/ptbr_corrections_v1'),
+                'domain' => null,
+                'steps' => [1],
+            ],
         ],
     ],
 

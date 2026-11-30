@@ -323,8 +323,11 @@ class ItemImporter
 
         $record->fill($text + ['source_master_version' => $source]);
 
-        // A reviewer's decision stands. So does stale on a record that is still behind the master.
-        $keepStatus = $record->status_set_by !== null || ($record->isStale() && $source < $item->master_version);
+        // A reviewer's decision stands, and so does a documented review recorded by a
+        // corrections file. So does stale on a record that is still behind the master.
+        $keepStatus = $record->status_set_by !== null
+            || $record->status_source !== null
+            || ($record->isStale() && $source < $item->master_version);
         if (! $keepStatus) {
             $record->fill($status);
         }

@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Services\ItemImporter;
+use App\Services\LanguageCorrections;
 use App\Services\TerminologyImporter;
 use Illuminate\Console\Command;
 use Illuminate\Validation\ValidationException;
@@ -16,7 +17,7 @@ class PilotImport extends Command
 
     protected $description = 'Run one import step of a content batch in one transaction, then print the evidence. Run the steps in order, one at a time.';
 
-    public function handle(ItemImporter $items, TerminologyImporter $terminology): int
+    public function handle(ItemImporter $items, TerminologyImporter $terminology, LanguageCorrections $corrections): int
     {
         $name = $this->option('batch') ?: config('examprep.pilot.default');
         $batch = config("examprep.pilot.batches.{$name}");
@@ -37,9 +38,11 @@ class PilotImport extends Command
         $this->info("{$batch['label']}. Phase {$file['phase']}, step {$step}: {$file['contains']}");
 
         try {
-            isset($file['terminology'])
-                ? $this->terminology($terminology, $file['terminology'])
-                : $this->items($items, $file);
+            match (true) {
+                isset($file['terminology']) => $this->terminology($terminology, $file['terminology']),
+                isset($file['corrections']) => $this->corrections($corrections, $file['corrections'], "{$file['source']} (batch {$name}, step {$step})"),
+                default => $this->items($items, $file),
+            };
         } catch (ValidationException $e) {
             $this->error('Import rejected. Nothing was written.');
             foreach ($e->errors() as $field => $messages) {
@@ -55,7 +58,7 @@ class PilotImport extends Command
             return self::SUCCESS;
         }
 
-        return $this->call('pilot:evidence', ['--batch' => $name]);
+        return $this->call('pilot:evidence', ['--batch' => $name] + (isset($file['corrections']) ? ['--records' => true] : []));
     }
 
     private function terminology(TerminologyImporter $importer, array $packages): void
@@ -69,6 +72,25 @@ class PilotImport extends Command
         $this->table(['Terminology', 'Created', 'Unchanged'], $created->keys()->merge($unchanged->keys())->unique()->sort()->map(
             fn ($l) => [$l, $created[$l] ?? 0, $unchanged[$l] ?? 0],
         )->values()->all());
+    }
+
+    private function corrections(LanguageCorrections $service, array $data, string $source): void
+    {
+        $report = $service->apply($data, (bool) $this->option('dry-run'), source: $source);
+
+        $this->table(['', 'Done', 'Already applied', 'Kept (set by a reviewer)'], [
+            ['New versions (text changes)', count($report['versions']['created']), count($report['versions']['unchanged']), '-'],
+            ['Language status', count($report['statuses']['updated']), count($report['statuses']['unchanged']), count($report['statuses']['kept_reviewer_decision'])],
+        ]);
+        foreach ($report['versions']['created'] as $id) {
+            $this->line("  new version: {$id}");
+        }
+        foreach ($report['statuses']['kept_reviewer_decision'] as $id) {
+            $this->warn("  not changed, decided by a language reviewer: {$id}");
+        }
+        foreach ($report['untouched'] as $what => $same) {
+            $this->line(($same ? '  unchanged: ' : '  CHANGED: ').$what);
+        }
     }
 
     private function items(ItemImporter $importer, array $file): void
