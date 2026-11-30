@@ -87,7 +87,7 @@ class ItemReviewController extends Controller
     public function transition(Request $request, Item $item, ItemWorkflow $workflow)
     {
         $data = $request->validate([
-            'direction' => ['required', Rule::in(['forward', 'draft'])],
+            'direction' => ['required', Rule::in(['forward', 'draft', 'retire'])],
             'note' => ['nullable', 'string', 'max:2000'],
             'version' => ['required', 'integer'],
         ]);
@@ -97,9 +97,11 @@ class ItemReviewController extends Controller
             return back()->withErrors(['status' => 'This item changed while you were reviewing it. Read the new version first.']);
         }
 
-        $data['direction'] === 'forward'
-            ? $workflow->advance($item, $request->user(), $data['note'] ?? null)
-            : $workflow->returnToDraft($item, $request->user(), $data['note'] ?? '');
+        match ($data['direction']) {
+            'forward' => $workflow->advance($item, $request->user(), $data['note'] ?? null),
+            'draft' => $workflow->returnToDraft($item, $request->user(), $data['note'] ?? ''),
+            'retire' => $workflow->retire($item, $request->user(), $data['note'] ?? ''),
+        };
 
         return redirect()->route('staff.items.show', $item)
             ->with('status', "{$item->code} is now: ".$item->fresh()->status->label());

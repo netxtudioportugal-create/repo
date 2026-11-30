@@ -72,6 +72,7 @@ php artisan items:import             # banco A–E; masters alterados ganham nov
 php artisan pilot:import --step=3    # um passo do Ethics Pilot (3, 4, 5 ou 6), seguido da evidência
 php artisan pilot:import --batch=domain-b --step=1   # um passo do Domínio B, lote 1 (1, 2 ou 3)
 php artisan pilot:evidence           # só leitura: locales, contagens, master_version, status de língua
+php artisan items:retire --prototypes --by=admin@... --note="..." --dry-run   # retira os 10 itens de protótipo (A-01 a E-02)
 php artisan pilot:evidence --batch=domain-b   # o mesmo, só com os itens do lote
 php artisan terms:import --dry-run   # valida o dicionário de terminologia sem gravar
 php artisan terms:import             # importa; mudar um termo aprovado exige nova dictionary_version
@@ -86,6 +87,7 @@ Cada passo de revisão exige um papel (`staff:create --role=...`):
 | fairness_review → approved | `fairness_reviewer` |
 | approved → released | `admin`, e só com `EXAMPREP_RELEASE_GATE_OPEN=true` (Gate 0) |
 | qualquer revisão → draft | revisor, com nota obrigatória |
+| qualquer status → retired | `admin`, com nota obrigatória (botão "Retire item" ou `items:retire`) |
 
 Há também o papel **`viewer`** (só leitura): vê a lista de itens, estados, versões, histórico e a pré-visualização dos ecrãs do candidato em qualquer idioma (`/staff/items/{código}/preview`). Não pode mudar estados, importar, apagar nem ver o log de respostas, e não consegue criar dados no lado do candidato. A pré-visualização não grava nada. O papel `tester` continua podendo enviar rascunhos para revisão BCBA; para acesso realmente só de leitura use `viewer`.
 
@@ -122,6 +124,17 @@ Fonte: `Flow_ExamPrep_Ethics_Import_All_Locales_v2.xlsx` (Ethics Pilot v3.8, Che
 | 1 | 4 | `pilot:import --step=4` | 56 registos de língua, nenhum `stale` |
 | 2 | 5 | `pilot:import --step=5` | `master_version` 3 em F-02-001; 2 em F-05-002 e F-10-001; 12 registos passam a `stale` |
 | 2 | 6 | `pilot:import --step=6` | Nenhum registo atual `stale`; pt-BR e es-419 `draft`; uk-UA e ru-UA versão 2 `approved` (Yevheniia Lobas) |
+
+### Retirar os itens de protótipo antes do piloto
+
+Os 10 itens do banco de protótipo (`database/data/items.json`, A-01 a E-02) ficam ao lado dos itens dos lotes; o B-01 testa o mesmo que o B-01-001 (MSWO). Antes do piloto, um admin retira-os:
+
+```bash
+php artisan items:retire --prototypes --by=admin@exemplo.com --note="Prototype item replaced by batch content before the pilot." --dry-run
+php artisan items:retire --prototypes --by=admin@exemplo.com --note="Prototype item replaced by batch content before the pilot."
+```
+
+A retirada vale a partir de qualquer status, fica no Status history de cada item com o admin e a nota, e mantém as respostas já dadas. Itens retirados não aparecem a candidatos nem na visão de teste da equipa, e uma importação nunca os traz de volta (o deploy continua a correr `items:import` e reporta-os como `skipped`).
 
 ### Domínio B, lote 1: importar por passo
 

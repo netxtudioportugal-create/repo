@@ -33,6 +33,8 @@ use RuntimeException;
  * - Changed text with the same master_version is refused while live language
  *   records exist for it: raise master_version so they turn stale.
  * - Lower master_version than the one stored: skipped (an older step re-run).
+ * - Retired item: skipped, with its language records. An import never
+ *   brings a retired item back.
  *
  * Steps
  * - A file may carry a "step" number. A row from a lower step than the last
@@ -152,6 +154,11 @@ class ItemImporter
             return;
         }
 
+        if ($item->status === ItemStatus::Retired) {
+            $report['masters']['skipped'][] = "{$code} (retired; an import never brings a retired item back)";
+
+            return;
+        }
         if ($version < $item->master_version) {
             $report['masters']['skipped'][] = "{$code} (file has master_version {$version}, stored is {$item->master_version})";
 
@@ -249,6 +256,11 @@ class ItemImporter
 
         if (! $item) {
             $this->errors[$id][] = 'The English master is not imported yet. Import the masters first.';
+
+            return;
+        }
+        if ($item->status === ItemStatus::Retired) {
+            $report['languages']['skipped'][] = "{$id} (item retired)";
 
             return;
         }

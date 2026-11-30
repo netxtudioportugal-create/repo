@@ -20,6 +20,7 @@
             <li>Language review: draft, in language review, approved, stale. Stale is set by the system only. An approved text is never changed in place, and an import never overwrites a status set by a language reviewer.</li>
             <li>Ethics Pilot (domain F) is imported one step at a time with <code>pilot:import --step=3</code> to <code>6</code>; <code>pilot:evidence</code> prints the figures to record after each step.</li>
             <li>Domain B, batch 1 is imported the same way with <code>pilot:import --batch=domain-b --step=1</code> to <code>3</code> (terminology, English masters, approved translations). Its items stay draft until BCBA review, fairness review and the Launch Gate.</li>
+            <li>Retiring: an admin can retire an item from any status, with a note (<code>items:retire</code>, or the Retire item button). Retired items are hidden from candidates and the staff test view, keep their responses, and are never brought back by an import.</li>
             <li>Deferred until after Gate 1: candidate accounts, payments, adaptive suggestions, AI features, full-length 85-item practice exam.</li>
         </ul>
     </div>

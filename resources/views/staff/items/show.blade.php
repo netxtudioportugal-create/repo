@@ -42,7 +42,7 @@
             <form method="POST" action="{{ route('staff.items.transition', $item) }}">
                 @csrf
                 <input type="hidden" name="version" value="{{ $item->version }}">
-                <label class="field"><span>Note (required when sending back)</span><textarea name="note">{{ old('note') }}</textarea></label>
+                <label class="field"><span>Note (required when sending back or retiring)</span><textarea name="note">{{ old('note') }}</textarea></label>
                 <div class="row">
                     @if ($user->hasRole($step[1]))
                         <button class="btn" name="direction" value="forward">{{ $step[2] }} (v{{ $item->version }})</button>
@@ -51,6 +51,9 @@
                     @endif
                     @if ($item->status->canReturnToDraft())
                         <button class="btn ghost" name="direction" value="draft">Send back to draft</button>
+                    @endif
+                    @if ($user->hasRole('admin') && $step[0] !== \App\Enums\ItemStatus::Retired)
+                        <button class="btn ghost" name="direction" value="retire">Retire item</button>
                     @endif
                 </div>
             </form>

@@ -52,6 +52,29 @@ class ItemWorkflow
         return $this->move($item, ItemStatus::Draft, $by, $note);
     }
 
+    /**
+     * Takes an item out of use from any status (for example prototype items
+     * replaced by batch content). Admin only, with a note. Retired items are
+     * never shown to candidates or in the staff test view, and an import
+     * never brings them back. Responses already given stay on record.
+     */
+    public function retire(Item $item, User $by, string $note): Item
+    {
+        if ($by->isReadOnly() || ! $by->hasRole('admin')) {
+            throw new AuthorizationException('Only admin can retire an item.');
+        }
+
+        if ($item->status === ItemStatus::Retired) {
+            throw ValidationException::withMessages(['status' => 'This item is already retired.']);
+        }
+
+        if (trim($note) === '') {
+            throw ValidationException::withMessages(['note' => 'Say why the item is retired.']);
+        }
+
+        return $this->move($item, ItemStatus::Retired, $by, $note);
+    }
+
     private function move(Item $item, ItemStatus $to, User $by, ?string $note): Item
     {
         return DB::transaction(function () use ($item, $to, $by, $note) {
