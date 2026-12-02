@@ -125,6 +125,17 @@ Fonte: `Flow_ExamPrep_Ethics_Import_All_Locales_v2.xlsx` (Ethics Pilot v3.8, Che
 | 2 | 5 | `pilot:import --step=5` | `master_version` 3 em F-02-001; 2 em F-05-002 e F-10-001; 12 registos passam a `stale` |
 | 2 | 6 | `pilot:import --step=6` | Nenhum registo atual `stale`; pt-BR e es-419 `draft`; uk-UA e ru-UA versão 2 `approved` (Yevheniia Lobas) |
 
+### Domínio A, lotes 1 e 2: só o passo 2 (por agora)
+
+Fonte: `Flow_ExamPrep_DomainA_Import_All_Locales_v1.xlsx` (2026-11-30), separadores Items e Options, filtro phase 1, step 2, en-US.
+
+```bash
+php artisan pilot:import --batch=domain-a --step=2 --dry-run
+php artisan pilot:import --batch=domain-a --step=2
+```
+
+Resultado esperado: 10 itens novos (A-01-001 a A-08-001), `master_version` 1, `draft`, `ip_clearance` pending; chaves A2 B3 C3 D2; tarefas A.1 (2), A.2 (2), A.3 a A.8 (1 cada). Os passos 1 (terminologia) e 3 (traduções) esperam pela v2 do ficheiro, depois das revisões de língua.
+
 ### Correções e aprovações pt-BR v1
 
 Fonte: `Flow_ExamPrep_ptBR_Corrections_and_Approvals_Import_v1.xlsx` (2026-11-27). Um passo:

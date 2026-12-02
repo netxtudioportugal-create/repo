@@ -91,6 +91,14 @@ return [
                 'domain' => 'B',
                 'steps' => [1, 2, 3],
             ],
+            // Only step 2 so far. Steps 1 (terminology) and 3 (translations) come from
+            // v2 of the file, after the language reviews (due 2026-12-04).
+            'domain-a' => [
+                'label' => 'Domain A, batches 1 and 2, all locales v1',
+                'path' => database_path('data/domain_a'),
+                'domain' => 'A',
+                'steps' => [2],
+            ],
             // Corrections to existing language records: no masters, any domain.
             'ptbr-corrections-v1' => [
                 'label' => 'pt-BR corrections and language approvals v1',
