@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Enums\ItemStatus;
+use App\Enums\LanguageStatus;
 use App\Models\Item;
 use App\Models\ItemTranslation;
 use App\Models\TerminologyTerm;
@@ -70,7 +71,7 @@ class DomainAImportTest extends TestCase
         $this->assertSame(['A' => 2, 'B' => 3, 'C' => 3, 'D' => 2], $evidence['keys']);
     }
 
-    public function test_rerunning_step_2_changes_nothing_and_only_step_2_exists(): void
+    public function test_rerunning_step_2_changes_nothing(): void
     {
         $this->seedStaging();
         $this->artisan('pilot:import', ['--batch' => 'domain-a', '--step' => 2])->assertSuccessful();
@@ -80,7 +81,128 @@ class DomainAImportTest extends TestCase
 
         $this->assertSame($before, DB::table('item_translations')->orderBy('id')->get()->toJson());
         $this->assertSame(1, Item::where('code', 'A-01-001')->value('version'));
-        $this->artisan('pilot:import', ['--batch' => 'domain-a', '--step' => 1])->assertFailed();
-        $this->artisan('pilot:import', ['--batch' => 'domain-a', '--step' => 3])->assertFailed();
+    }
+
+    /** Staging on 2026-12-04: step 2 imported, pt-BR corrections applied. */
+    private function seedStagingWithStep2(): void
+    {
+        $this->seedStaging();
+        $this->importFile($this->pilotStep(2, 'domain-a'));
+        app(\App\Services\LanguageCorrections::class)->apply($this->pilotStep(1, 'ptbr-corrections-v1')['corrections']);
+    }
+
+    private function runStep(string $batch, int $step): void
+    {
+        $this->artisan('pilot:import', ['--batch' => $batch, '--step' => $step])->assertSuccessful();
+    }
+
+    public function test_v2_step_2_is_the_same_as_what_was_imported(): void
+    {
+        // v2 says step 2 is the same rows as v1 and must not be imported again.
+        // Re-running it anyway changes nothing.
+        $this->seedStagingWithStep2();
+        $items = Item::whereIn('code', self::CODES)->orderBy('id')->get()->toJson();
+
+        $report = $this->importFile($this->pilotStep(2, 'domain-a'));
+
+        $this->assertCount(10, $report['masters']['unchanged']);
+        $this->assertSame($items, Item::whereIn('code', self::CODES)->orderBy('id')->get()->toJson());
+    }
+
+    public function test_v2_step_1_terminology_adds_125_records_to_the_160_already_there(): void
+    {
+        $this->seedStagingWithStep2();
+        $this->assertSame(160, TerminologyTerm::count());
+        $keys = TerminologyTerm::distinct()->pluck('term_key')->all();
+
+        $this->runStep('domain-a', 1);
+
+        $this->assertSame(285, TerminologyTerm::count());
+        $new = TerminologyTerm::whereNotIn('term_key', $keys)->get();
+        $this->assertCount(125, $new);
+        $this->assertSame(25, $new->where('status', 'canonical')->count());
+        $this->assertSame(100, $new->where('status', 'approved')->count());
+        $this->assertSame(50, $new->where('reviewer', 'Americo Silva')->count());
+        $this->assertSame(50, $new->where('reviewer', 'Yevheniia Lobas')->count());
+        $this->assertSame(0, app(PilotEvidence::class)->collect('A')['counts']['terminology_duplicates']);
+        $this->assertSame(285, TerminologyTerm::count());
+    }
+
+    public function test_v2_step_3_forty_approved_language_records(): void
+    {
+        $this->seedStagingWithStep2();
+        $this->runStep('domain-a', 1);
+        $this->assertSame(201, ItemTranslation::count());
+        $untouched = [Item::orderBy('id')->get()->toJson(), ItemTranslation::orderBy('id')->get()->toJson()];
+
+        $this->runStep('domain-a', 3);
+
+        $this->assertSame(241, ItemTranslation::count());
+        $records = ItemTranslation::whereHas('item', fn ($q) => $q->whereIn('code', self::CODES))->where('locale', '!=', 'en-US')->get();
+        $this->assertCount(40, $records);
+        foreach (['pt-BR' => ['Americo Silva', '2026-11-30'], 'es-419' => ['Americo Silva', '2026-11-30'],
+            'uk-UA' => ['Yevheniia Lobas', '2026-12-04'], 'ru-UA' => ['Yevheniia Lobas', '2026-12-04']] as $locale => [$who, $when]) {
+            $mine = $records->where('locale', $locale);
+            $this->assertCount(10, $mine, $locale);
+            foreach ($mine as $t) {
+                $this->assertSame([1, 1, LanguageStatus::Approved, $who, $when],
+                    [$t->version, $t->source_master_version, $t->language_status, $t->language_reviewer, $t->language_reviewed_on->toDateString()]);
+            }
+        }
+        // Nothing that was already there changes: items, and every earlier record.
+        $this->assertSame($untouched[0], Item::orderBy('id')->get()->toJson());
+        $this->assertSame($untouched[1], ItemTranslation::whereIn('id', json_decode($untouched[1], true) ? array_column(json_decode($untouched[1], true), 'id') : [])->orderBy('id')->get()->toJson());
+
+        $evidence = app(PilotEvidence::class)->collect('A', PilotEvidence::batchCodes('domain-a'));
+        $this->assertSame([10, 10, 10, 10], array_column($evidence['languages'], 'approved'));
+        $this->assertSame([0, 0, 0, 0], array_column($evidence['languages'], 'stale'));
+    }
+
+    public function test_a05_correction_after_steps_1_and_3(): void
+    {
+        $this->seedStagingWithStep2();
+        $this->runStep('domain-a', 1);
+        $this->runStep('domain-a', 3);
+        $item = Item::where('code', 'A-05-001')->first();
+        $v1 = ['uk-UA' => $item->translations()->where('locale', 'uk-UA')->sole(), 'ru-UA' => $item->translations()->where('locale', 'ru-UA')->sole()];
+        $others = ItemTranslation::where(fn ($q) => $q->where('item_id', '!=', $item->id)->orWhereNotIn('locale', ['uk-UA', 'ru-UA']))->orderBy('id')->get()->toJson();
+        $items = Item::orderBy('id')->get()->toJson();
+
+        $this->artisan('pilot:import', ['--batch' => 'domain-a-a05-correction-v1', '--step' => 1])
+            ->expectsOutputToContain('new version: A-05-001|uk-UA|v2')
+            ->expectsOutputToContain('unchanged: pt-BR records')
+            ->assertSuccessful();
+
+        $this->assertSame(243, ItemTranslation::count());
+        foreach ($v1 as $locale => $old) {
+            $new = $item->translations()->where('locale', $locale)->where('version', 2)->sole();
+            $this->assertStringContainsString('6', $new->options['C']);
+            $this->assertNotSame($old->options['C'], $new->options['C']);
+            foreach (['A', 'B', 'D'] as $label) {
+                $this->assertSame($old->options[$label], $new->options[$label]);
+            }
+            $this->assertSame([$old->stem, $old->rationale, $old->option_rationales], [$new->stem, $new->rationale, $new->option_rationales]);
+            $this->assertSame([LanguageStatus::Approved, 'Yevheniia Lobas', '2026-12-04', 1],
+                [$new->language_status, $new->language_reviewer, $new->language_reviewed_on->toDateString(), $new->source_master_version]);
+            $this->assertSame($old->only(['options', 'language_status']), $old->fresh()->only(['options', 'language_status']), 'version 1 stays as history');
+        }
+        $this->assertSame($items, Item::orderBy('id')->get()->toJson(), 'English master, key C and master_version 1 unchanged');
+        $this->assertSame('C', $item->fresh()->getAttribute('key'));
+        $this->assertSame($others, ItemTranslation::where(fn ($q) => $q->where('item_id', '!=', $item->id)->orWhereNotIn('locale', ['uk-UA', 'ru-UA']))->orderBy('id')->get()->toJson());
+
+        $evidence = app(PilotEvidence::class)->collect('A', PilotEvidence::batchCodes('domain-a'));
+        $this->assertSame([10, 10, 10, 10], array_column($evidence['languages'], 'current'));
+        $this->assertSame([0, 0, 0, 0], array_column($evidence['languages'], 'stale'));
+    }
+
+    public function test_a05_correction_before_step_3_changes_nothing(): void
+    {
+        $this->seedStagingWithStep2();
+        $rows = ItemTranslation::count();
+
+        $this->artisan('pilot:import', ['--batch' => 'domain-a-a05-correction-v1', '--step' => 1])
+            ->expectsOutputToContain('Import rejected')->assertFailed();
+
+        $this->assertSame($rows, ItemTranslation::count());
     }
 }

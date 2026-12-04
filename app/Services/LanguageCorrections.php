@@ -44,7 +44,8 @@ class LanguageCorrections
     private string $source = 'corrections file';
 
     /**
-     * @param  list<string>|null  $protectedLocales  locales whose records must not change (checked after applying)
+     * @param  list<string>|null  $protectedLocales  locales whose records must not change (checked after applying).
+     *                                               Default: every locale the file does not name, en-US always.
      * @return array{versions: array{created: list<string>, unchanged: list<string>}, statuses: array{updated: list<string>, unchanged: list<string>, kept_reviewer_decision: list<string>}, untouched: array<string, bool>}
      */
     public function apply(array $file, bool $dryRun = false, ?array $protectedLocales = null, ?string $source = null): array
@@ -60,11 +61,14 @@ class LanguageCorrections
             'statuses' => ['updated' => [], 'unchanged' => [], 'kept_reviewer_decision' => []],
             'untouched' => [],
         ];
-        $protectedLocales ??= ['en-US', 'uk-UA', 'ru-UA'];
+        $named = collect([...$changes, ...$statuses])->pluck('locale')->unique()->values()->all();
+        $protectedLocales ??= array_values(array_diff(array_keys(config('examprep.locales')), $named));
+        // In the locales the file names, only the records it lists may change.
+        $listed = collect([...$changes, ...$statuses])->map(fn ($r) => "{$r['item_code']}|{$r['locale']}")->unique()->values()->all();
 
         try {
-            DB::transaction(function () use ($changes, $statuses, $dryRun, $protectedLocales, &$report) {
-                $before = $this->fingerprints($protectedLocales);
+            DB::transaction(function () use ($changes, $statuses, $dryRun, $protectedLocales, $named, $listed, &$report) {
+                $before = $this->fingerprints($protectedLocales, $named, $listed);
 
                 $groups = collect($changes)->groupBy(fn ($c) => "{$c['item_code']}|{$c['locale']}|{$c['new_version']}");
                 foreach ($groups as $rows) {
@@ -79,7 +83,7 @@ class LanguageCorrections
                     throw ValidationException::withMessages($this->errors);
                 }
 
-                $after = $this->fingerprints($protectedLocales);
+                $after = $this->fingerprints($protectedLocales, $named, $listed);
                 foreach ($before as $what => $hash) {
                     $report['untouched'][$what] = hash_equals($hash, $after[$what]);
                 }
@@ -332,11 +336,18 @@ class LanguageCorrections
     }
 
     /** Hashes of what must not change: the items table (masters) and the records of each protected locale. */
-    private function fingerprints(array $locales): array
+    private function fingerprints(array $locales, array $named = [], array $listed = []): array
     {
         $out = ['items (English masters, keys, bcba and release fields)' => hash('sha256', DB::table('items')->orderBy('id')->get()->toJson())];
         foreach ($locales as $locale) {
             $out["{$locale} records"] = hash('sha256', DB::table('item_translations')->where('locale', $locale)->orderBy('id')->get()->toJson());
+        }
+
+        $codes = DB::table('items')->pluck('code', 'id');
+        foreach ($named as $locale) {
+            $others = DB::table('item_translations')->where('locale', $locale)->orderBy('id')->get()
+                ->reject(fn ($t) => in_array($codes[$t->item_id]."|{$locale}", $listed, true));
+            $out["{$locale} records not in the file"] = hash('sha256', $others->values()->toJson());
         }
 
         return $out;

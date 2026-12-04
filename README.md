@@ -125,16 +125,24 @@ Fonte: `Flow_ExamPrep_Ethics_Import_All_Locales_v2.xlsx` (Ethics Pilot v3.8, Che
 | 2 | 5 | `pilot:import --step=5` | `master_version` 3 em F-02-001; 2 em F-05-002 e F-10-001; 12 registos passam a `stale` |
 | 2 | 6 | `pilot:import --step=6` | Nenhum registo atual `stale`; pt-BR e es-419 `draft`; uk-UA e ru-UA versão 2 `approved` (Yevheniia Lobas) |
 
-### Domínio A, lotes 1 e 2: só o passo 2 (por agora)
+### Domínio A, lotes 1 e 2
 
-Fonte: `Flow_ExamPrep_DomainA_Import_All_Locales_v1.xlsx` (2026-11-30), separadores Items e Options, filtro phase 1, step 2, en-US.
+Passo 2 (10 masters em inglês) veio da v1 de `Flow_ExamPrep_DomainA_Import_All_Locales_v1.xlsx` e já está no staging (2026-12-02): **não o volte a correr**. Os passos 1 e 3 vêm da v2 (`..._v2.xlsx`, 2026-12-04), com as revisões de língua assinadas.
 
 ```bash
-php artisan pilot:import --batch=domain-a --step=2 --dry-run
-php artisan pilot:import --batch=domain-a --step=2
+php artisan pilot:import --batch=domain-a --step=1   # terminologia: 160 + 125 = 285 registos, 0 duplicados
+php artisan pilot:import --batch=domain-a --step=3   # 40 registos de língua aprovados, 0 stale; 201 + 40 = 241
 ```
 
-Resultado esperado: 10 itens novos (A-01-001 a A-08-001), `master_version` 1, `draft`, `ip_clearance` pending; chaves A2 B3 C3 D2; tarefas A.1 (2), A.2 (2), A.3 a A.8 (1 cada). Os passos 1 (terminologia) e 3 (traduções) esperam pela v2 do ficheiro, depois das revisões de língua.
+Depois dos passos 1 e 3, a correção da opção C de A-05-001 em uk-UA e ru-UA (`Flow_ExamPrep_DomainA_A-05-001_ukUA_ruUA_Correction_Import_v1.xlsx`):
+
+```bash
+php artisan pilot:import --batch=domain-a-a05-correction-v1 --step=1 --dry-run
+php artisan pilot:import --batch=domain-a-a05-correction-v1 --step=1   # 2 novas versões; 241 + 2 = 243
+php artisan pilot:evidence --batch=domain-a --records                   # 40 registos atuais do Domínio A, 0 stale
+```
+
+A correção confirma primeiro que o texto atual da opção C é exatamente o da v2; se não for, nada muda. O master em inglês (`master_version` 1, chave C) e as outras línguas ficam iguais.
 
 ### Correções e aprovações pt-BR v1
 

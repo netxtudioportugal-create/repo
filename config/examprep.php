@@ -91,13 +91,20 @@ return [
                 'domain' => 'B',
                 'steps' => [1, 2, 3],
             ],
-            // Only step 2 so far. Steps 1 (terminology) and 3 (translations) come from
-            // v2 of the file, after the language reviews (due 2026-12-04).
+            // Step 2 (English masters) from v1, imported 2026-12-02: do not run it again.
+            // Steps 1 (terminology) and 3 (approved translations) from v2.
             'domain-a' => [
-                'label' => 'Domain A, batches 1 and 2, all locales v1',
+                'label' => 'Domain A, batches 1 and 2, all locales (step 2 from v1, steps 1 and 3 from v2)',
                 'path' => database_path('data/domain_a'),
                 'domain' => 'A',
-                'steps' => [2],
+                'steps' => [1, 2, 3],
+            ],
+            // Apply after domain-a steps 1 and 3.
+            'domain-a-a05-correction-v1' => [
+                'label' => 'Domain A, A-05-001 uk-UA and ru-UA option C correction v1',
+                'path' => database_path('data/domain_a_a05_correction_v1'),
+                'domain' => 'A',
+                'steps' => [1],
             ],
             // Corrections to existing language records: no masters, any domain.
             'ptbr-corrections-v1' => [

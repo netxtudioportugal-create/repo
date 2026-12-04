@@ -1,0 +1,45 @@
+{
+  "source": "Flow_ExamPrep_DomainA_A-05-001_ukUA_ruUA_Correction_Import_v1.xlsx",
+  "batch": "domain-a-a05-correction-v1",
+  "phase": 1,
+  "step": 1,
+  "contains": "A-05-001 uk-UA and ru-UA: version 2 with only option C replaced; approved by Yevheniia Lobas, 2026-12-04. Apply after steps 1 and 3 of Domain A v2.",
+  "basis": "Decision by Americo Silva, MS, BCBA, IBA (2026-12-04): uk-UA and ru-UA get the same distance wording as pt-BR and es-419; approved by Yevheniia Lobas (signed form, 2026-12-04). Language wording only.",
+  "corrections": {
+    "text_changes": [
+      {
+        "row": 1,
+        "item_code": "A-05-001",
+        "locale": "uk-UA",
+        "field": "option_text",
+        "option": "C",
+        "is_key": true,
+        "current_version": 1,
+        "new_version": 2,
+        "current_text": "Будь-який випадок, коли розкрита або стиснута в кулак кисть руки клієнта контактує з тілом іншої людини з відстані щонайменше 15 см, за винятком жесту «дай п’ять» і рукостискань",
+        "new_text": "Будь-який випадок, коли розкрита або стиснута в кулак кисть руки клієнта починає рух з відстані щонайменше 6 дюймів (приблизно 15 см) і торкається тіла іншої людини, за винятком жесту «дай п’ять» і рукостискань",
+        "language_status": "approved",
+        "language_reviewer": "Yevheniia Lobas",
+        "language_reviewed_on": "2026-12-04",
+        "language_notes": "v2: option C distance wording, same as pt-BR and es-419. Decision by Americo Silva, MS, BCBA, IBA (2026-12-04): uk-UA and ru-UA get the same distance wording as pt-BR and es-419; approved by Yevheniia Lobas (signed form, 2026-12-04). Language wording only."
+      },
+      {
+        "row": 2,
+        "item_code": "A-05-001",
+        "locale": "ru-UA",
+        "field": "option_text",
+        "option": "C",
+        "is_key": true,
+        "current_version": 1,
+        "new_version": 2,
+        "current_text": "Любой случай, когда открытая или сжатая в кулак кисть руки клиента контактирует с телом другого человека с расстояния не менее 15 см, за исключением жеста «дай пять» и рукопожатий",
+        "new_text": "Любой случай, когда открытая или сжатая в кулак кисть руки клиента начинает движение с расстояния не менее 6 дюймов (примерно 15 см) и касается тела другого человека, за исключением жеста «дай пять» и рукопожатий",
+        "language_status": "approved",
+        "language_reviewer": "Yevheniia Lobas",
+        "language_reviewed_on": "2026-12-04",
+        "language_notes": "v2: option C distance wording, same as pt-BR and es-419. Decision by Americo Silva, MS, BCBA, IBA (2026-12-04): uk-UA and ru-UA get the same distance wording as pt-BR and es-419; approved by Yevheniia Lobas (signed form, 2026-12-04). Language wording only."
+      }
+    ],
+    "language_status": []
+  }
+}
