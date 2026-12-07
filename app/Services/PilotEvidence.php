@@ -74,13 +74,19 @@ class PilotEvidence
         }
 
         return [
+            'release_gate_open' => (bool) config('examprep.release_gate_open'),
+            'released_items' => Item::where('status', \App\Enums\ItemStatus::Released->value)->orderBy('code')->pluck('code')->all(),
             'locales' => [
                 'in_use' => $inUse->all(),
                 'unexpected' => $inUse->diff($allowed)->values()->all(),
             ],
             'counts' => [
                 'items' => Item::count(),
+                // All rows of item_translations: one en-US master text per item plus
+                // every version of every translation. Split below so the totals add up.
                 'language_records' => ItemTranslation::count(),
+                'of_which_en_us_master_texts' => ItemTranslation::where('locale', config('examprep.fallback_locale'))->count(),
+                'of_which_translations' => ItemTranslation::where('locale', '!=', config('examprep.fallback_locale'))->count(),
                 'tasks' => Task::count(),
                 'tasks_with_official_wording' => Task::whereNotNull('official_wording')->count(),
                 'terminology_records' => TerminologyTerm::count(),

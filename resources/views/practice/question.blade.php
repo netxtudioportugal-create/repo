@@ -43,8 +43,8 @@
                 @foreach (config('examprep.locales') as $code => $meta)
                     <a href="{{ route('staff.items.preview', [$item, 'locale' => $code, 'reveal' => $revealed ? 1 : null]) }}" @if ($code === $previewLocale) aria-current="true" @endif>{{ $code }}</a>@if (! $loop->last) · @endif
                 @endforeach
-                — <a href="{{ route('staff.items.preview', [$item, 'locale' => $previewLocale, 'reveal' => $revealed ? null : 1]) }}">{{ $revealed ? 'Hide answer' : 'Show answer screen' }}</a>
-                — <a href="{{ route('staff.items.show', $item) }}">Back to item</a>
+                · <a href="{{ route('staff.items.preview', [$item, 'locale' => $previewLocale, 'reveal' => $revealed ? null : 1]) }}">{{ $revealed ? 'Hide answer' : 'Show answer screen' }}</a>
+                · <a href="{{ route('staff.items.show', $item) }}">Back to item</a>
             </span>
         </div>
     @endif

@@ -7,7 +7,11 @@
     <h1>Item review</h1>
     <p class="muted">
         Every item moves draft → BCBA content review → fairness review → approved → released.
-        Release is {{ config('examprep.release_gate_open') ? 'open' : 'closed until Gate 0 authorizes it' }}.
+        @if (config('examprep.release_gate_open'))
+            <strong>Release is open</strong> (EXAMPREP_RELEASE_GATE_OPEN=true): an admin can release approved items to candidates. Close it again unless the Launch Gate has authorized release.
+        @else
+            Release is closed until the Launch Gate authorizes it (EXAMPREP_RELEASE_GATE_OPEN).
+        @endif
         Changing a master’s text creates a new revision and sends it back to draft. A higher master version turns the language records made from the older one stale.
     </p>
 

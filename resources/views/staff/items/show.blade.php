@@ -15,7 +15,7 @@
     <p class="muted">
         Master version {{ $item->master_version }} (content revision {{ $item->version }}).
         Domain {{ $item->domain->code }} ({{ $item->domain->name('en-US') }}).
-        Task {{ $item->task ? $item->task->code.' – '.$item->task->label('en-US') : 'not mapped yet' }}.
+        Task {{ $item->task ? $item->task->code.' ('.$item->task->label('en-US').')' : 'not mapped yet' }}.
         @if ($item->source_ref) Source: {{ $item->authority_source ?? 'RBT Ethics Code (2.0)' }}, {{ $item->source_ref }}@if ($item->source_checked_on), checked {{ $item->source_checked_on->toDateString() }}@endif. @endif
         Keyed option: <span class="keyed">{{ $key }}</span>.
         @if ($item->target_misconception) Target misconception: {{ $item->target_misconception }}. @endif

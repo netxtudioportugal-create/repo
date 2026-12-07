@@ -39,6 +39,10 @@ class PilotEvidence extends Command
             ? $this->error('Not in the frozen set: '.implode(', ', $data['locales']['unexpected']))
             : $this->line('No locale outside en-US, pt-BR, es-419, uk-UA, ru-UA.');
 
+        $data['release_gate_open']
+            ? $this->warn('Release gate (EXAMPREP_RELEASE_GATE_OPEN): OPEN. Released items: '.(implode(', ', $data['released_items']) ?: 'none').'.')
+            : $this->line('Release gate (EXAMPREP_RELEASE_GATE_OPEN): closed. Released items: '.(implode(', ', $data['released_items']) ?: 'none').'.');
+
         $this->table(['Count', 'Value'], collect($data['counts'])->map(fn ($v, $k) => [str_replace('_', ' ', $k), $v])->values()->all());
 
         $this->info(count($data['masters']).' item(s) listed'.($batch ? " (batch {$batch})" : " (domain {$this->option('domain')})").'.');
