@@ -63,6 +63,11 @@ class Item extends Model
         return $this->hasMany(ItemVersion::class)->orderByDesc('version');
     }
 
+    public function fairnessReviews(): HasMany
+    {
+        return $this->hasMany(FairnessReview::class)->orderBy('round');
+    }
+
     public function statusChanges(): HasMany
     {
         return $this->hasMany(ItemStatusChange::class)->latest('id');

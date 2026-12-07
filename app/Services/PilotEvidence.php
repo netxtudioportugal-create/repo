@@ -29,6 +29,7 @@ class PilotEvidence
                 ...($d['masters'] ?? []),
                 ...($d['corrections']['text_changes'] ?? []),
                 ...($d['corrections']['language_status'] ?? []),
+                ...collect($d['fairness']['rounds'] ?? [])->flatMap(fn ($r) => $r['decisions'])->all(),
             ])
             ->pluck('item_code')->unique()->sort()->values()->all();
     }

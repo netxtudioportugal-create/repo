@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Services\FairnessDecisions;
 use App\Services\ItemImporter;
 use App\Services\LanguageCorrections;
 use App\Services\TerminologyImporter;
@@ -40,6 +41,7 @@ class PilotImport extends Command
         try {
             match (true) {
                 isset($file['terminology']) => $this->terminology($terminology, $file['terminology']),
+                isset($file['fairness']) => $this->fairness(app(FairnessDecisions::class), $file['fairness'], "{$file['source']} (batch {$name}, step {$step})"),
                 isset($file['corrections']) => $this->corrections($corrections, $file['corrections'], "{$file['source']} (batch {$name}, step {$step})"),
                 default => $this->items($items, $file),
             };
@@ -72,6 +74,18 @@ class PilotImport extends Command
         $this->table(['Terminology', 'Created', 'Unchanged'], $created->keys()->merge($unchanged->keys())->unique()->sort()->map(
             fn ($l) => [$l, $created[$l] ?? 0, $unchanged[$l] ?? 0],
         )->values()->all());
+    }
+
+    private function fairness(FairnessDecisions $service, array $data, string $source): void
+    {
+        $report = $service->record($data, (bool) $this->option('dry-run'), $source);
+
+        $this->table(['Fairness decisions', 'Count'], [
+            ['Recorded now', count($report['recorded'])],
+            ['Already recorded', count($report['unchanged'])],
+        ]);
+        $this->table(['Item', 'Last decision'], collect($report['final'])->map(fn ($d, $code) => [$code, $d])->values()->all());
+        $this->line($report['untouched'] ? '  unchanged: items and language records (status, BCBA, release and language fields)' : '  CHANGED: items or language records');
     }
 
     private function corrections(LanguageCorrections $service, array $data, string $source): void

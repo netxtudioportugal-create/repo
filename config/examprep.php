@@ -106,6 +106,14 @@ return [
                 'domain' => 'A',
                 'steps' => [1],
             ],
+            // Fairness decisions of Yamile Diaz Yut on Domain C (3 signed rounds).
+            // Recorded after the Domain C items are imported.
+            'domain-c-fairness-v1' => [
+                'label' => 'Domain C fairness decisions (Yamile Diaz Yut, rounds 1 to 3)',
+                'path' => database_path('data/domain_c_fairness_v1'),
+                'domain' => 'C',
+                'steps' => [1],
+            ],
             // Corrections to existing language records: no masters, any domain.
             'ptbr-corrections-v1' => [
                 'label' => 'pt-BR corrections and language approvals v1',

@@ -33,6 +33,17 @@ class DatabaseSeeder extends Seeder
 
         foreach ($files as $file) {
             $data = $read($file);
+            if (isset($data['fairness'])) {
+                $codes = collect($data['fairness']['rounds'])->flatMap(fn ($r) => $r['decisions'])->pluck('item_code')->unique();
+                if (\App\Models\Item::whereIn('code', $codes)->count() < $codes->count()) {
+                    $this->command?->info(basename(dirname($file)).'/'.basename($file).': skipped, its items are not imported yet.');
+
+                    continue;
+                }
+                app(\App\Services\FairnessDecisions::class)->record($data['fairness']);
+
+                continue;
+            }
             if (isset($data['corrections'])) {
                 $r = app(\App\Services\LanguageCorrections::class)->apply($data['corrections']);
                 $this->command?->info(sprintf('%s: %d new versions, %d statuses set.', basename(dirname($file)).'/'.basename($file), count($r['versions']['created']), count($r['statuses']['updated'])));

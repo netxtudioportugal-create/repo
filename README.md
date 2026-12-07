@@ -144,6 +144,17 @@ php artisan pilot:evidence --batch=domain-a --records                   # 40 reg
 
 A correção confirma primeiro que o texto atual da opção C é exatamente o da v2; se não for, nada muda. O master em inglês (`master_version` 1, chave C) e as outras línguas ficam iguais.
 
+### Domínio C: decisões de equidade (Yamile Diaz Yut)
+
+Transcritas dos 3 pacotes assinados (`database/data/domain_c_fairness_v1/step-1.json`): ronda 1 sobre os 11 itens em v1.1 (6 Approve, 5 Revise), ronda 2 sobre C-03, C-04, C-06, C-07 e C-10 em v1.2 (3 Approve, 2 Revise), ronda 3 sobre C-03 e C-10 em v1.3 (2 Approve). Decisão final: Approve nos 11.
+
+```bash
+php artisan pilot:import --batch=domain-c-fairness-v1 --step=1 --dry-run
+php artisan pilot:import --batch=domain-c-fairness-v1 --step=1
+```
+
+Só corre **depois** da importação dos itens do Domínio C. Confirma que a versão inglesa de cada item no staging é a da última decisão (v1.1, v1.2 ou v1.3, e o fingerprint quando o pacote o imprime); se não for, nada é gravado. Cada decisão fica na tabela `fairness_reviews` (ronda, versão, as 6 verificações, decisão, nota, revisora, data, pacote) e aparece na página do item. Não muda o status do item: a passagem a `approved` continua a seguir a revisão BCBA e o fluxo normal.
+
 ### Correções e aprovações pt-BR v1
 
 Fonte: `Flow_ExamPrep_ptBR_Corrections_and_Approvals_Import_v1.xlsx` (2026-11-27). Um passo:

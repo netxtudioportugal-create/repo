@@ -124,6 +124,23 @@
         @endforeach
     </div>
 
+    <section class="card" style="margin-top:14px">
+        <h2>Fairness review</h2>
+        @forelse ($item->fairnessReviews as $f)
+            <p class="small">
+                <strong>Round {{ $f->round }}, English v{{ $f->english_version }}: {{ ucfirst($f->decision) }}</strong>
+                ({{ $f->reviewer }}, {{ $f->reviewed_on->toDateString() }}@if ($f->fingerprint), fingerprint {{ $f->fingerprint }}@endif).
+                @php $issues = collect($f->checks)->filter(fn ($v) => $v === 'issue')->keys(); @endphp
+                {{ $issues->isEmpty() ? 'All six checks OK.' : 'Issue: '.$issues->map(fn ($k) => \App\Models\FairnessReview::CHECKS[$k])->join('; ').'.' }}
+                @if ($f->note)<br><span class="muted">{{ $f->note }}</span>@endif
+                <br><span class="muted">From {{ $f->packet }}.</span>
+            </p>
+        @empty
+            <p class="muted">No fairness decision recorded.</p>
+        @endforelse
+        <p class="muted small">Recorded from signed packets. Recording a decision does not change the item's status.</p>
+    </section>
+
     <div class="tr-grid" style="margin-top:14px">
         <section class="card">
             <h2>Status history</h2>
