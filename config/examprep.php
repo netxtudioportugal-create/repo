@@ -106,6 +106,14 @@ return [
                 'domain' => 'A',
                 'steps' => [1],
             ],
+            // Fairness decisions of Yamile Diaz Yut on the 32 items of Domains F, A
+            // and B (packet signed 2026-11-26).
+            'fairness-f-a-b-v1' => [
+                'label' => 'Fairness decisions on Domains F, A and B (Yamile Diaz Yut, 2026-11-26)',
+                'path' => database_path('data/fairness_f_a_b_v1'),
+                'domain' => null,
+                'steps' => [1],
+            ],
             // Fairness decisions of Yamile Diaz Yut on Domain C (3 signed rounds).
             // Recorded after the Domain C items are imported.
             'domain-c-fairness-v1' => [

@@ -40,12 +40,22 @@ class FairnessDecisions
         // The last round per item must be about the English version now in staging.
         foreach (collect($rows)->groupBy('item_code') as $code => $decisions) {
             $last = $decisions->sortBy('round')->last();
-            $notes = (string) $items[$code]->translations->where('locale', config('examprep.fallback_locale'))->sortByDesc('version')->first()?->language_notes;
-            if (! preg_match('/\bv'.preg_quote($last['english_version'], '/').'\b/', $notes)) {
-                $errors[$code][] = "The last decision is on English v{$last['english_version']}, but the English text in staging is not marked v{$last['english_version']} (notes: \"{$notes}\"). Nothing was recorded.";
-            }
-            if ($last['fingerprint'] && ! str_contains($notes, $last['fingerprint'])) {
-                $errors[$code][] = "The packet fingerprint {$last['fingerprint']} is not the one in staging. Nothing was recorded.";
+            $english = $items[$code]->translations->where('locale', config('examprep.fallback_locale'))->sortByDesc('version')->first();
+
+            if (isset($last['stem'])) {
+                // The packet prints the text: compare it with the English text in staging.
+                foreach ($this->textDifferences($last, $english, $items[$code]->getAttribute('key')) as $difference) {
+                    $errors[$code][] = "{$difference} Nothing was recorded.";
+                }
+            } else {
+                // Otherwise the English row notes must name the version the packet names.
+                $notes = (string) $english?->language_notes;
+                if (! preg_match('/\bv'.preg_quote($last['english_version'], '/').'\b/', $notes)) {
+                    $errors[$code][] = "The last decision is on English v{$last['english_version']}, but the English text in staging is not marked v{$last['english_version']} (notes: \"{$notes}\"). Nothing was recorded.";
+                }
+                if ($last['fingerprint'] && ! str_contains($notes, $last['fingerprint'])) {
+                    $errors[$code][] = "The packet fingerprint {$last['fingerprint']} is not the one in staging. Nothing was recorded.";
+                }
             }
             $report['final'][$code] = "{$last['decision']} (round {$last['round']}, v{$last['english_version']})";
         }
@@ -148,6 +158,27 @@ class FairnessDecisions
         }
 
         return $rows;
+    }
+
+    /** Differences between the item as printed in the packet and the English text in staging. */
+    private function textDifferences(array $printed, $english, string $key): array
+    {
+        $out = [];
+        $flat = fn (?string $t) => preg_replace('/\s+/u', ' ', trim((string) $t));
+
+        if ($flat($printed['stem']) !== $flat($english?->stem)) {
+            $out[] = 'The question in the packet is not the English question in staging.';
+        }
+        foreach ($printed['option_lengths'] ?? [] as $label => $length) {
+            if (mb_strlen((string) ($english?->options[$label] ?? '')) !== (int) $length) {
+                $out[] = "Option {$label} has {$length} characters in the packet but not in staging.";
+            }
+        }
+        if (isset($printed['key']) && $printed['key'] !== $key) {
+            $out[] = "The packet's key is {$printed['key']}, staging's key is {$key}.";
+        }
+
+        return $out;
     }
 
     private function untouched(): string

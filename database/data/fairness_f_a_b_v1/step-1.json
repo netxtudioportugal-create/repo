@@ -1,0 +1,790 @@
+{
+  "source": "Flow_ExamPrep_Fairness_Review_Packet_Yamile_FILLABLE.pdf",
+  "batch": "fairness-f-a-b-v1",
+  "phase": 1,
+  "step": 1,
+  "contains": "32 fairness decisions by Yamile Diaz Yut (Domain F 14, Domain A 10, Domain B 8), signed 2026-11-26: Approve on all 32, all six checks OK.",
+  "fairness": {
+    "reviewer": "Yamile Diaz Yut",
+    "rounds": [
+      {
+        "round": 1,
+        "packet": "Flow_ExamPrep_Fairness_Review_Packet_Yamile_FILLABLE.pdf",
+        "english_version": "as listed per item",
+        "signed_by": "Yamile Diaz Yut",
+        "signed_on": "2026-11-26",
+        "independence_confirmed": true,
+        "decisions": [
+          {
+            "item_code": "F-01-001",
+            "task_code": "F.1",
+            "english_version": "1",
+            "fingerprint": null,
+            "stem": "During a session, a caregiver calls the client \"stupid\" while discussing a mistake. The client is within hearing distance. What should the RBT do?",
+            "option_lengths": {
+              "A": 131,
+              "B": 89,
+              "C": 66,
+              "D": 56
+            },
+            "key": "A",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "F-02-001",
+            "task_code": "F.2",
+            "english_version": "3",
+            "fingerprint": null,
+            "stem": "A supervisor adds a token economy procedure that the RBT has never implemented. The written plan is available, but the RBT has not received training or demonstrated the procedure. What should the RBT do first?",
+            "option_lengths": {
+              "A": 93,
+              "B": 95,
+              "C": 81,
+              "D": 94
+            },
+            "key": "D",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "F-03-001",
+            "task_code": "F.3",
+            "english_version": "2",
+            "fingerprint": null,
+            "stem": "An RBT learns that their only listed qualified supervisor ended supervision yesterday. The agency asks the RBT to conduct a session today while it finds a replacement. What is the best response?",
+            "option_lengths": {
+              "A": 65,
+              "B": 43,
+              "C": 94,
+              "D": 65
+            },
+            "key": "C",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "F-04-001",
+            "task_code": "F.4",
+            "english_version": "1",
+            "fingerprint": null,
+            "stem": "Which supervision arrangement most clearly reflects effective practice for teaching an RBT a new data collection procedure?",
+            "option_lengths": {
+              "A": 72,
+              "B": 124,
+              "C": 70,
+              "D": 72
+            },
+            "key": "B",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "F-05-001-R",
+            "task_code": "F.5",
+            "english_version": "1",
+            "fingerprint": null,
+            "stem": "An RBT wants to review a client's session history before a make-up session but has not been told whether the employer permits access outside normal working hours. What should the RBT do?",
+            "option_lengths": {
+              "A": 99,
+              "B": 56,
+              "C": 46,
+              "D": 64
+            },
+            "key": "A",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "F-05-002",
+            "task_code": "F.5",
+            "english_version": "2",
+            "fingerprint": null,
+            "stem": "An RBT's employer requires all session notes to be entered only through a specific secure software platform. The RBT also owns a personal encrypted note-taking application that is not approved by the employer. What should the RBT do?",
+            "option_lengths": {
+              "A": 93,
+              "B": 92,
+              "C": 96,
+              "D": 86
+            },
+            "key": "D",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "F-06-001-R",
+            "task_code": "F.6",
+            "english_version": "1",
+            "fingerprint": null,
+            "stem": "An RBT's professional social media profile lists her title as \"Behavior Analyst.\" She holds RBT certification and no other behavior-analytic credential. What is the primary ethical concern?",
+            "option_lengths": {
+              "A": 71,
+              "B": 124,
+              "C": 67,
+              "D": 83
+            },
+            "key": "B",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "F-06-002",
+            "task_code": "F.6",
+            "english_version": "1",
+            "fingerprint": null,
+            "stem": "An RBT's social media post accurately states her job title as \"Registered Behavior Technician\" and adds, \"Every child I work with makes rapid, guaranteed progress.\" What is the primary ethical concern?",
+            "option_lengths": {
+              "A": 61,
+              "B": 77,
+              "C": 104,
+              "D": 64
+            },
+            "key": "C",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "F-07-001",
+            "task_code": "F.7",
+            "english_version": "2",
+            "fingerprint": null,
+            "stem": "A client's parent asks the RBT to provide paid babysitting every weekend. What should the RBT do?",
+            "option_lengths": {
+              "A": 50,
+              "B": 56,
+              "C": 61,
+              "D": 52
+            },
+            "key": "A",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "F-08-001-R",
+            "task_code": "F.8",
+            "english_version": "1",
+            "fingerprint": null,
+            "stem": "At the end of the year a caregiver offers an RBT a $25 gift card as a thank-you for the year's sessions. The RBT's employer has no written policy on gifts. What should the RBT do?",
+            "option_lengths": {
+              "A": 62,
+              "B": 74,
+              "C": 75,
+              "D": 60
+            },
+            "key": "B",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "F-08-002",
+            "task_code": "F.8",
+            "english_version": "1",
+            "fingerprint": null,
+            "stem": "A caregiver offers an RBT a $5 coffee gift card after a session. The value is within the RBT Ethics Code limit. The RBT's employer prohibits staff from accepting client gifts of any value. What should the RBT do?",
+            "option_lengths": {
+              "A": 60,
+              "B": 51,
+              "C": 58,
+              "D": 81
+            },
+            "key": "D",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "F-08-003",
+            "task_code": "F.8",
+            "english_version": "1",
+            "fingerprint": null,
+            "stem": "Over twelve consecutive weekly sessions, a caregiver gives the RBT a small item worth approximately $5 each time. The RBT's employer has no gift policy. Each individual gift is within the Ethics Code limit. How should the RBT evaluate this situation?",
+            "option_lengths": {
+              "A": 69,
+              "B": 67,
+              "C": 124,
+              "D": 67
+            },
+            "key": "C",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "F-09-001",
+            "task_code": "F.9",
+            "english_version": "1",
+            "fingerprint": null,
+            "stem": "A supervisor gives corrective feedback about delayed data entry. Which response best demonstrates professional and interpersonal skills?",
+            "option_lengths": {
+              "A": 52,
+              "B": 91,
+              "C": 55,
+              "D": 58
+            },
+            "key": "B",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "F-10-001",
+            "task_code": "F.10",
+            "english_version": "2",
+            "fingerprint": null,
+            "stem": "A family explains that a common teaching example conflicts with an important cultural practice. The procedure itself has not been changed. What should the RBT do?",
+            "option_lengths": {
+              "A": 107,
+              "B": 104,
+              "C": 112,
+              "D": 90
+            },
+            "key": "A",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "A-01-001",
+            "task_code": "A.1",
+            "english_version": "1",
+            "fingerprint": null,
+            "stem": "A skill acquisition plan targets latency to begin independent seatwork. The supervisor asks the RBT to measure it after the instruction “Start your worksheet.” Which recording procedure measures latency?",
+            "option_lengths": {
+              "A": 115,
+              "B": 98,
+              "C": 110,
+              "D": 101
+            },
+            "key": "C",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "A-02-001",
+            "task_code": "A.2",
+            "english_version": "2",
+            "fingerprint": null,
+            "stem": "An RBT is using momentary time sampling with 2-minute intervals to record writing, defined as the client’s pencil in contact with the worksheet. During the third interval, the client writes for the first 90 seconds. When the interval ends, the client’s pencil is on the desk. How does the RBT score the third interval?",
+            "option_lengths": {
+              "A": 81,
+              "B": 69,
+              "C": 54,
+              "D": 24
+            },
+            "key": "A",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "A-03-001",
+            "task_code": "A.3",
+            "english_version": "1",
+            "fingerprint": null,
+            "stem": "At the end of a 20-minute independent work period, the RBT plans to record the number of picture cards the client matched correctly by counting the cards in the client’s folder. What must the RBT confirm before recording the count?",
+            "option_lengths": {
+              "A": 56,
+              "B": 46,
+              "C": 70,
+              "D": 70
+            },
+            "key": "D",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "A-04-001",
+            "task_code": "A.4",
+            "english_version": "2",
+            "fingerprint": null,
+            "stem": "An RBT enters daily mand data on a line graph. Wednesday’s session was canceled because the client was absent. How should Wednesday be recorded?",
+            "option_lengths": {
+              "A": 26,
+              "B": 73,
+              "C": 52,
+              "D": 36
+            },
+            "key": "B",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "A-05-001",
+            "task_code": "A.5",
+            "english_version": "2",
+            "fingerprint": null,
+            "stem": "Which definition of hitting is written in observable and measurable terms?",
+            "option_lengths": {
+              "A": 107,
+              "B": 111,
+              "C": 154,
+              "D": 96
+            },
+            "key": "C",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "A-01-002",
+            "task_code": "A.1",
+            "english_version": "1",
+            "fingerprint": null,
+            "stem": "The supervisor's plan defines calling out as speaking loud enough to be heard across the room without being called on. Each episode counts as one response, and an episode ends when 5 seconds pass with no calling out. During a 10-minute observation, the client calls out for 3 seconds, does not call out for 2 seconds, calls out for 4 seconds, does not call out for 12 seconds, and calls out for 2 seconds. No other calling out occurs. What does the RBT record?",
+            "option_lengths": {
+              "A": 10,
+              "B": 11,
+              "C": 11,
+              "D": 24
+            },
+            "key": "B",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "A-02-002",
+            "task_code": "A.2",
+            "english_version": "1",
+            "fingerprint": null,
+            "stem": "An RBT is using whole-interval recording with 15-second intervals to record toy contact, defined as the client's hand touching a toy. During the fourth interval, the client holds a toy for the first 12 seconds, sets it down for 1 second, and picks it up again for the last 2 seconds. How does the RBT score the fourth interval?",
+            "option_lengths": {
+              "A": 72,
+              "B": 73,
+              "C": 46,
+              "D": 71
+            },
+            "key": "D",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "A-06-001",
+            "task_code": "A.6",
+            "english_version": "1",
+            "fingerprint": null,
+            "stem": "The supervisor asks the RBT to report each day's rate of mands per minute. On Monday, the client emitted 12 mands in a 30-minute session. On Tuesday, the client emitted 12 mands in a 60-minute session. Which summary is correct?",
+            "option_lengths": {
+              "A": 45,
+              "B": 46,
+              "C": 43,
+              "D": 54
+            },
+            "key": "A",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "A-07-001",
+            "task_code": "A.7",
+            "english_version": "1",
+            "fingerprint": null,
+            "stem": "An RBT updates a line graph of the number of independent tacts the client emits in each session. The last six data points, in order, are 4, 6, 5, 7, 8, and 9. Which description of the trend is accurate?",
+            "option_lengths": {
+              "A": 65,
+              "B": 67,
+              "C": 57,
+              "D": 65
+            },
+            "key": "B",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "A-08-001",
+            "task_code": "A.8",
+            "english_version": "1",
+            "fingerprint": null,
+            "stem": "For two weeks, an RBT has written each session's count of the client saying \"help\" from memory at the end of the session, instead of recording each response as it occurs. The supervisor uses the graph of these counts to decide whether to change the teaching procedure. What is the main risk of this data collection?",
+            "option_lengths": {
+              "A": 89,
+              "B": 88,
+              "C": 92,
+              "D": 80
+            },
+            "key": "C",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "B-01-001",
+            "task_code": "B.1",
+            "english_version": "3",
+            "fingerprint": null,
+            "stem": "An RBT is conducting a multiple stimulus without replacement (MSWO) preference assessment with five items placed in a row in front of the client. The client selects the toy car and plays with it for the allotted time. What should the RBT do before the next trial?",
+            "option_lengths": {
+              "A": 73,
+              "B": 64,
+              "C": 62,
+              "D": 72
+            },
+            "key": "A",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "B-01-002",
+            "task_code": "B.1",
+            "english_version": "3",
+            "fingerprint": null,
+            "stem": "Which description matches a paired stimulus preference assessment?",
+            "option_lengths": {
+              "A": 70,
+              "B": 85,
+              "C": 80,
+              "D": 83
+            },
+            "key": "C",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "B-01-003",
+            "task_code": "B.1",
+            "english_version": "3",
+            "fingerprint": null,
+            "stem": "During a 5-minute free operant preference assessment, several leisure items are available on a table. The client plays with the puzzle for about 3 minutes, then moves to the tablet. What should the RBT do?",
+            "option_lengths": {
+              "A": 60,
+              "B": 67,
+              "C": 64,
+              "D": 67
+            },
+            "key": "B",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "B-02-001",
+            "task_code": "B.2",
+            "english_version": "3",
+            "fingerprint": null,
+            "stem": "An RBT is running skill probes from a curriculum-based assessment. The written protocol states that no prompts or feedback are given during probe trials. The client answers one item incorrectly. What should the RBT do?",
+            "option_lengths": {
+              "A": 58,
+              "B": 58,
+              "C": 57,
+              "D": 61
+            },
+            "key": "B",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "B-02-002",
+            "task_code": "B.2",
+            "english_version": "3",
+            "fingerprint": null,
+            "stem": "After an RBT completes the assigned probes of a skill assessment, a caregiver asks what the results mean for the client's program. What should the RBT do?",
+            "option_lengths": {
+              "A": 71,
+              "B": 81,
+              "C": 75,
+              "D": 69
+            },
+            "key": "D",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "B-03-001",
+            "task_code": "B.3",
+            "english_version": "3",
+            "fingerprint": null,
+            "stem": "Which ABC data entry is written in observable terms?",
+            "option_lengths": {
+              "A": 115,
+              "B": 118,
+              "C": 127,
+              "D": 108
+            },
+            "key": "C",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "B-03-002",
+            "task_code": "B.3",
+            "english_version": "3.1",
+            "fingerprint": null,
+            "stem": "A supervisor wrote and authorized the protocol for the attention condition of a functional analysis and trained the RBT, who has demonstrated competence in implementing the procedure. The protocol defines the target behavior as hitting a surface with an open hand, lists the session-stop criteria, and states: the RBT sits nearby reading a magazine, gives brief verbal attention after each target behavior, and gives no attention at other times. During the session, the client hits the table with an open hand. No stop criterion is met. What should the RBT do?",
+            "option_lengths": {
+              "A": 71,
+              "B": 62,
+              "C": 67,
+              "D": 72
+            },
+            "key": "A",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "B-03-003",
+            "task_code": "B.3",
+            "english_version": "3",
+            "fingerprint": null,
+            "stem": "Over two weeks, an RBT's ABC data show that the client's screaming most often follows task instructions and is most often followed by a delay of the task. The caregiver asks the RBT why the client screams. What should the RBT do?",
+            "option_lengths": {
+              "A": 87,
+              "B": 87,
+              "C": 73,
+              "D": 84
+            },
+            "key": "D",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          }
+        ]
+      }
+    ]
+  }
+}
