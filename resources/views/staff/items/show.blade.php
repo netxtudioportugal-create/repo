@@ -126,9 +126,23 @@
 
     <section class="card" style="margin-top:14px">
         <h2>Fairness review</h2>
+        @php $currentFairness = $item->currentFairnessReview(); @endphp
+        @if ($currentFairness)
+            <p><span class="pill approved">Current master (master version {{ $item->master_version }}, revision {{ $item->version }}): {{ ucfirst($currentFairness->decision) }}</span></p>
+        @elseif ($item->fairnessReviews->isNotEmpty())
+            <p><span class="pill stale">Fairness review needed: no decision on master version {{ $item->master_version }}, revision {{ $item->version }}</span></p>
+        @endif
         @forelse ($item->fairnessReviews as $f)
             <p class="small">
                 <strong>Round {{ $f->round }}, English v{{ $f->english_version }}: {{ ucfirst($f->decision) }}</strong>
+                @if ($f->coversCurrentMaster($item))
+                    · on the current master
+                @elseif ($f->master_version !== null)
+                    · on master version {{ $f->master_version }}, revision {{ $f->item_version }} (earlier master; does not cover the current text)
+                @else
+                    · on a text that never reached staging (history)
+                @endif
+                <br>
                 ({{ $f->reviewer }}, {{ $f->reviewed_on->toDateString() }}@if ($f->fingerprint), fingerprint {{ $f->fingerprint }}@endif).
                 @php $issues = collect($f->checks)->filter(fn ($v) => $v === 'issue')->keys(); @endphp
                 {{ $issues->isEmpty() ? 'All six checks OK.' : 'Issue: '.$issues->map(fn ($k) => \App\Models\FairnessReview::CHECKS[$k])->join('; ').'.' }}
@@ -138,7 +152,7 @@
         @empty
             <p class="muted">No fairness decision recorded.</p>
         @endforelse
-        <p class="muted small">Recorded from signed packets. Recording a decision does not change the item's status.</p>
+        <p class="muted small">Recorded from signed packets. A decision covers only the master it was taken on; when the master changes, this item needs a new fairness decision. Recording a decision does not change the item's status.</p>
     </section>
 
     <div class="tr-grid" style="margin-top:14px">

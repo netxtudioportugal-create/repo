@@ -10,6 +10,10 @@ use Illuminate\Validation\ValidationException;
 /**
  * Records fairness decisions transcribed from signed review packets.
  *
+ * - Each item's last decision is linked to the master it was checked against
+ *   (master_version, content revision, content hash). It covers the item only
+ *   while the master stays the same; a changed master needs a new decision.
+ *   Earlier rounds (texts that never reached staging) get no link.
  * - Every item must already be in staging. The English version of the
  *   item's last decision must be the version in staging: its English row
  *   notes must name it ("v1.3") and, when the packet prints a fingerprint,
@@ -93,7 +97,15 @@ class FairnessDecisions
                     continue;
                 }
 
-                FairnessReview::create($values + ['item_id' => $item->id, 'round' => $row['round'], 'recorded_from' => $source]);
+                $isLast = $row['round'] === collect($rows)->where('item_code', $row['item_code'])->max('round');
+                FairnessReview::create($values + [
+                    'item_id' => $item->id,
+                    'round' => $row['round'],
+                    'recorded_from' => $source,
+                    'master_version' => $isLast ? $item->master_version : null,
+                    'item_version' => $isLast ? $item->version : null,
+                    'content_hash' => $isLast ? $item->content_hash : null,
+                ]);
                 $report['recorded'][] = $id;
             }
 

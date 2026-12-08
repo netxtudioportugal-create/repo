@@ -50,7 +50,7 @@ class PilotEvidence
         $items = Item::query()
             ->when($domain !== null, fn ($q) => $q->whereHas('domain', fn ($q) => $q->where('code', $domain)))
             ->when($codes !== null, fn ($q) => $q->whereIn('code', $codes))
-            ->with('translations')->orderBy('code')->get();
+            ->with('translations', 'fairnessReviews')->orderBy('code')->get();
 
         $languages = [];
         foreach (array_diff($allowed, [$fallback]) as $locale) {
@@ -104,6 +104,9 @@ class PilotEvidence
                 'status' => $i->status->value,
                 'ip_clearance' => $i->ip_clearance,
                 'key' => $i->getAttribute('key'),
+                'fairness' => ($f = $i->currentFairnessReview())
+                    ? "{$f->decision} (round {$f->round})"
+                    : ($i->fairnessReviews->isEmpty() ? 'none' : 'needed: master changed'),
                 'stale' => $i->currentTranslations()->filter->isStale()->keys()->join(', '),
             ])->all(),
             'records' => $items->flatMap(fn (Item $i) => $i->currentTranslations()

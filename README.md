@@ -155,6 +155,8 @@ php artisan pilot:import --batch=fairness-f-a-b-v1 --step=1
 
 Como o pacote imprime o texto, o comando compara cada item com o inglês que está no staging (pergunta, tamanho das 4 opções e chave); se um não bater, nada é gravado. Não muda o status dos itens.
 
+**Ligação ao master (revisão proporcional).** Cada decisão fica ligada ao master do staging sobre o qual foi verificada: `master_version`, revisão do conteúdo e hash do conteúdo. A versão do pacote (v2, v3, v3.1) fica guardada à parte, como etiqueta do autor. Uma decisão só cobre o item enquanto o master for o mesmo. Se um master mudar, essa decisão fica como histórico, o item aparece como "Fairness review needed" na página do item e em `pilot:evidence`, e só esse item volta à revisão de equidade; os outros mantêm a sua decisão. Voltar a correr um pacote antigo não aprova o texto novo: o texto deixa de bater e nada é gravado.
+
 ### Domínio C: decisões de equidade (Yamile Diaz Yut)
 
 Transcritas dos 3 pacotes assinados (`database/data/domain_c_fairness_v1/step-1.json`): ronda 1 sobre os 11 itens em v1.1 (6 Approve, 5 Revise), ronda 2 sobre C-03, C-04, C-06, C-07 e C-10 em v1.2 (3 Approve, 2 Revise), ronda 3 sobre C-03 e C-10 em v1.3 (2 Approve). Decisão final: Approve nos 11.

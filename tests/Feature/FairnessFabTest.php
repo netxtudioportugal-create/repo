@@ -106,4 +106,61 @@ class FairnessFabTest extends TestCase
             ->assertSee('Round 1, English v2: Approve')
             ->assertSee('All six checks OK.');
     }
+
+    public function test_each_decision_is_linked_to_the_current_master_of_its_item(): void
+    {
+        $this->seedStaging();
+        app(FairnessDecisions::class)->record($this->file());
+
+        foreach (FairnessReview::with('item')->get() as $f) {
+            $item = $f->item;
+            $this->assertSame([$item->master_version, $item->version, $item->content_hash], [$f->master_version, $f->item_version, $f->content_hash], $item->code);
+            $this->assertTrue($f->coversCurrentMaster($item), $item->code);
+        }
+        // A and B masters are master_version 1 in staging; the packet's own text label is kept apart.
+        $b032 = FairnessReview::whereHas('item', fn ($q) => $q->where('code', 'B-03-002'))->sole();
+        $this->assertSame([1, '3.1'], [$b032->master_version, $b032->english_version]);
+    }
+
+    public function test_a_changed_master_needs_a_new_decision_and_only_that_item_goes_back(): void
+    {
+        $this->seedStaging();
+        app(FairnessDecisions::class)->record($this->file());
+
+        // A later text change of A-05-001: master_version 2, as the import rules require.
+        $file = $this->pilotStep(2, 'domain-a');
+        $file['masters'] = array_values(array_filter($file['masters'], fn ($m) => $m['item_code'] === 'A-05-001'));
+        $file['masters'][0]['stem'] .= ' (revised)';
+        $file['masters'][0]['master_version'] = 2;
+        $file['step'] = 4;
+        $this->importFile($file);
+
+        $changed = Item::where('code', 'A-05-001')->with('fairnessReviews')->first();
+        $this->assertSame(2, $changed->master_version);
+        $this->assertNull($changed->currentFairnessReview(), 'the old decision does not carry over');
+        $old = $changed->fairnessReviews->sole();
+        $this->assertSame([1, 'approve'], [$old->master_version, $old->decision], 'the old decision stays, on master version 1');
+        $this->assertFalse($old->coversCurrentMaster($changed));
+
+        $others = Item::whereIn('id', FairnessReview::pluck('item_id'))->where('code', '!=', 'A-05-001')->with('fairnessReviews')->get();
+        $this->assertCount(31, $others);
+        foreach ($others as $item) {
+            $this->assertNotNull($item->currentFairnessReview(), "{$item->code} keeps its decision");
+        }
+
+        // Re-running the old packet does not re-approve the new text.
+        try {
+            app(FairnessDecisions::class)->record($this->file());
+            $this->fail('Expected a refusal.');
+        } catch (ValidationException $e) {
+            $this->assertSame(['A-05-001'], array_keys($e->errors()));
+        }
+        $this->assertNull(Item::where('code', 'A-05-001')->with('fairnessReviews')->first()->currentFairnessReview());
+
+        $this->artisan('pilot:evidence', ['--domain' => 'A'])->expectsOutputToContain('needed: master changed')->assertSuccessful();
+        $this->actingAs(User::factory()->create(['role' => StaffRole::Viewer]))
+            ->get(route('staff.items.show', 'A-05-001'))
+            ->assertSee('Fairness review needed: no decision on master version 2')
+            ->assertSee('earlier master; does not cover the current text');
+    }
 }

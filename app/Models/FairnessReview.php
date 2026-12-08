@@ -20,13 +20,29 @@ class FairnessReview extends Model
     ];
 
     protected $fillable = [
-        'item_id', 'round', 'english_version', 'fingerprint', 'checks', 'decision', 'note',
+        'item_id', 'master_version', 'item_version', 'content_hash', 'round', 'english_version', 'fingerprint', 'checks', 'decision', 'note',
         'reviewer', 'reviewed_on', 'independence_confirmed', 'packet', 'recorded_from',
     ];
 
     protected function casts(): array
     {
-        return ['checks' => 'array', 'reviewed_on' => 'date', 'independence_confirmed' => 'boolean', 'round' => 'integer'];
+        return [
+            'checks' => 'array', 'reviewed_on' => 'date', 'independence_confirmed' => 'boolean', 'round' => 'integer',
+            'master_version' => 'integer', 'item_version' => 'integer',
+        ];
+    }
+
+    /**
+     * True while the decision was taken on the item's current master: same
+     * master_version, content revision and content. A decision on an earlier
+     * master never carries over to a new one.
+     */
+    public function coversCurrentMaster(Item $item): bool
+    {
+        return $this->master_version !== null
+            && $this->master_version === $item->master_version
+            && $this->item_version === $item->version
+            && hash_equals((string) $this->content_hash, (string) $item->content_hash);
     }
 
     public function item(): BelongsTo

@@ -68,6 +68,12 @@ class Item extends Model
         return $this->hasMany(FairnessReview::class)->orderBy('round');
     }
 
+    /** The latest fairness decision taken on this item's current master, or null if it needs one. */
+    public function currentFairnessReview(): ?FairnessReview
+    {
+        return $this->fairnessReviews->filter(fn (FairnessReview $f) => $f->coversCurrentMaster($this))->sortBy('round')->last();
+    }
+
     public function statusChanges(): HasMany
     {
         return $this->hasMany(ItemStatusChange::class)->latest('id');

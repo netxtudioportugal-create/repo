@@ -93,6 +93,11 @@ class DomainCFairnessTest extends TestCase
         $this->assertStringStartsWith('The stem lists the components in the same order', $c03[0]->note);
         $this->assertSame('e785a685f7af', $c03[0]->fingerprint);
 
+        // Only the last round is on the text in staging; earlier rounds are history.
+        $item = Item::where('code', 'C-03-001')->first();
+        $this->assertSame([null, null, $item->master_version], $c03->pluck('master_version')->all());
+        $this->assertSame(3, $item->currentFairnessReview()->round);
+
         // Status, BCBA, release and language fields are not touched.
         $this->assertSame($before, [DB::table('items')->orderBy('id')->get()->toJson(), DB::table('item_translations')->orderBy('id')->get()->toJson()]);
         $this->assertSame(['draft'], Item::where('code', 'like', 'C-%')->pluck('status')->map->value->unique()->values()->all());
