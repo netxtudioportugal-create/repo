@@ -1,6 +1,6 @@
-# Flow Exam Prep — Laravel
+# Flow ABA Exam Prep — Laravel
 
-Preparação independente para o exame RBT® (Registered Behavior Technician) do BACB®, construída em Laravel 12 para rodar em nuvem. É a versão de servidor do protótipo **Flow Exam Prep (prototype)**: mesma experiência para o candidato, mesmos 24 itens e as mesmas cinco línguas, agora com as garantias que o protótipo listava como “impossíveis de testar no navegador”.
+Preparação independente para o exame RBT® (Registered Behavior Technician) do BACB®, construída em Laravel 12 para rodar em nuvem. É a versão de servidor do protótipo **Flow ABA Exam Prep (prototype)**: mesma experiência para o candidato, mesmos 24 itens e as mesmas cinco línguas, agora com as garantias que o protótipo listava como “impossíveis de testar no navegador”.
 
 > RBT® e BACB® são marcas registradas do Behavior Analyst Certification Board, Inc. Este app não é afiliado, endossado nem aprovado pelo BACB. Os itens são originais, não são itens oficiais do exame.
 

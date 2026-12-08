@@ -2,7 +2,7 @@
 
 // Draft translation, pending native-speaker review.
 return [
-    'appName' => 'Flow Exam Prep',
+    'appName' => 'Flow ABA Exam Prep',
     'sub' => 'Подготовка к экзамену техника по поведению',
     'obTitle' => 'Прежде чем начать',
     'ob1' => 'Это независимая подготовка к экзамену от AS Behavioral and Mental Health Services.',

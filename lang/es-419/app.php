@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'appName' => 'Flow Exam Prep',
+    'appName' => 'Flow ABA Exam Prep',
     'sub' => 'Estudio para el examen de Técnico de Conducta',
     'obTitle' => 'Antes de empezar',
     'ob1' => 'Esta es una preparación independiente para el examen, hecha por AS Behavioral and Mental Health Services.',
