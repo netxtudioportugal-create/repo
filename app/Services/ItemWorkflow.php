@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Enums\ItemStatus;
+use App\Models\IpClearance;
 use App\Models\Item;
 use App\Models\ItemStatusChange;
 use App\Models\User;
@@ -30,6 +31,10 @@ class ItemWorkflow
             throw ValidationException::withMessages([
                 'status' => 'Release is closed until Gate 0 authorizes it (EXAMPREP_RELEASE_GATE_OPEN).',
             ]);
+        }
+
+        if ($to === ItemStatus::Released && $blockers = $item->releaseBlockers()) {
+            throw ValidationException::withMessages(['status' => 'Cannot release yet. '.implode(' ', $blockers)]);
         }
 
         return $this->move($item, $to, $by, $note);
@@ -73,6 +78,44 @@ class ItemWorkflow
         }
 
         return $this->move($item, ItemStatus::Retired, $by, $note);
+    }
+
+    /**
+     * Records an IP clearance decision on the item's current master. Admin
+     * only, with the reference of the document the decision rests on. It does
+     * not change the item's status.
+     */
+    public function recordIpClearance(Item $item, User $by, string $decision, string $reference, ?string $note = null): IpClearance
+    {
+        if ($by->isReadOnly() || ! $by->hasRole('admin')) {
+            throw new AuthorizationException('Only admin can record IP clearance.');
+        }
+        if (! in_array($decision, IpClearance::DECISIONS, true)) {
+            throw ValidationException::withMessages(['decision' => 'Decision must be cleared or not_cleared.']);
+        }
+        if (trim($reference) === '') {
+            throw ValidationException::withMessages(['reference' => 'Give the document or record the decision rests on.']);
+        }
+        if ($item->status === ItemStatus::Retired) {
+            throw ValidationException::withMessages(['status' => 'This item is retired.']);
+        }
+
+        return DB::transaction(function () use ($item, $by, $decision, $reference, $note) {
+            $clearance = IpClearance::create([
+                'item_id' => $item->id,
+                'master_version' => $item->master_version,
+                'item_version' => $item->version,
+                'content_hash' => $item->content_hash,
+                'decision' => $decision,
+                'reference' => trim($reference),
+                'note' => $note,
+                'decided_by' => $by->id,
+                'decided_by_name' => $by->name,
+            ]);
+            $item->update(['ip_clearance' => $decision]);
+
+            return $clearance;
+        });
     }
 
     private function move(Item $item, ItemStatus $to, User $by, ?string $note): Item

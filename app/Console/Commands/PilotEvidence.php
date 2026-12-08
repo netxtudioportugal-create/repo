@@ -46,7 +46,7 @@ class PilotEvidence extends Command
         $this->table(['Count', 'Value'], collect($data['counts'])->map(fn ($v, $k) => [str_replace('_', ' ', $k), $v])->values()->all());
 
         $this->info(count($data['masters']).' item(s) listed'.($batch ? " (batch {$batch})" : " (domain {$this->option('domain')})").'.');
-        $this->table(['Item', 'master_version', 'Status', 'ip_clearance', 'Key', 'Fairness on current master', 'Stale current records'], $data['masters']);
+        $this->table(['Item', 'master_version', 'Status', 'IP clearance on current master', 'Key', 'Fairness on current master', 'Stale current records'], $data['masters']);
         $this->line('Keys: '.(collect($data['keys'])->map(fn ($n, $k) => "{$k}{$n}")->join(' ') ?: 'none'));
 
         if ($this->option('records')) {

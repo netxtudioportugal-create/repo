@@ -88,6 +88,7 @@ Cada passo de revisão exige um papel (`staff:create --role=...`):
 | approved → released | `admin`, e só com `EXAMPREP_RELEASE_GATE_OPEN=true` (Gate 0) |
 | qualquer revisão → draft | revisor, com nota obrigatória |
 | qualquer status → retired | `admin`, com nota obrigatória (botão "Retire item" ou `items:retire`) |
+| approved → released exige ainda | IP clearance `cleared` e aprovação de equidade, **ambos no master atual** |
 
 Há também o papel **`viewer`** (só leitura): vê a lista de itens, estados, versões, histórico e a pré-visualização dos ecrãs do candidato em qualquer idioma (`/staff/items/{código}/preview`). Não pode mudar estados, importar, apagar nem ver o log de respostas, e não consegue criar dados no lado do candidato. A pré-visualização não grava nada. O papel `tester` continua podendo enviar rascunhos para revisão BCBA; para acesso realmente só de leitura use `viewer`.
 
@@ -181,6 +182,17 @@ php artisan pilot:import --batch=ptbr-corrections-v1 --step=1
 - 28 aprovações documentadas pt-BR e es-419 dos 14 itens de Ética (Americo Silva). Uma decisão tomada por um revisor de língua no staging nunca é sobreposta.
 - Nunca escreve nos masters en-US, nos registos uk-UA e ru-UA, nem na tabela de itens (chaves, ordem das opções, campos BCBA e de liberação). O comando confirma isso no fim.
 - Um status vindo deste ficheiro fica marcado (`status_source`) e uma reimportação de um passo anterior não o desfaz.
+
+### IP clearance (só admin)
+
+Todos os itens nascem com `ip_clearance: pending`, e nenhuma importação o altera. Só um admin regista a decisão (`cleared` ou `not_cleared`), com a referência do documento em que se baseia, no botão da página do item ou em lote:
+
+```bash
+php artisan items:ip-clearance F-01-001 A-01-001 B-01-001 ... --by=admin@exemplo.com --reference="..." --dry-run
+php artisan items:ip-clearance F-01-001 A-01-001 B-01-001 ... --by=admin@exemplo.com --reference="..."
+```
+
+Cada decisão fica ligada ao master atual (como a equidade) e nunca é alterada: uma nova decisão é uma nova linha. Se o texto de um master mudar, só esse item volta a `pending`. A liberação (`approved → released`) exige, além do gate aberto, IP `cleared` e equidade aprovada no master atual. Registar a IP clearance não muda o status do item.
 
 ### Retirar os itens de protótipo antes do piloto
 

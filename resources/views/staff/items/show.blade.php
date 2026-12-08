@@ -125,6 +125,39 @@
     </div>
 
     <section class="card" style="margin-top:14px">
+        <h2>IP clearance</h2>
+        @php $currentIp = $item->currentIpClearance(); @endphp
+        @if ($currentIp)
+            <p><span class="pill {{ $currentIp->decision === 'cleared' ? 'approved' : 'stale' }}">Current master (master version {{ $item->master_version }}, revision {{ $item->version }}): {{ str_replace('_', ' ', $currentIp->decision) }}</span></p>
+        @else
+            <p><span class="pill">Pending: no decision on master version {{ $item->master_version }}, revision {{ $item->version }}</span></p>
+        @endif
+        @foreach ($item->ipClearances->reverse() as $c)
+            <p class="small">
+                <strong>{{ str_replace('_', ' ', ucfirst($c->decision)) }}</strong> by {{ $c->decided_by_name }}, {{ $c->created_at?->format('Y-m-d') }}
+                · {{ $c->coversCurrentMaster($item) ? 'on the current master' : "on master version {$c->master_version}, revision {$c->item_version} (earlier master; does not cover the current text)" }}
+                <br><span class="muted">Reference: {{ $c->reference }}@if ($c->note). {{ $c->note }}@endif</span>
+            </p>
+        @endforeach
+        @if ($user->hasRole('admin') && ! $user->isReadOnly() && $item->status !== \App\Enums\ItemStatus::Retired)
+            <form method="POST" action="{{ route('staff.items.ip-clearance', $item) }}">
+                @csrf
+                <input type="hidden" name="version" value="{{ $item->version }}">
+                <label class="field"><span>Reference (document or record the decision rests on)</span><input name="reference" required maxlength="255"></label>
+                <label class="field"><span>Note</span><textarea name="note"></textarea></label>
+                <div class="row">
+                    <button class="btn ghost" name="decision" value="cleared">Record IP cleared (v{{ $item->version }})</button>
+                    <button class="btn ghost" name="decision" value="not_cleared">Record not cleared</button>
+                </div>
+            </form>
+        @endif
+        @if ($item->status === \App\Enums\ItemStatus::Approved && ($blockers = $item->releaseBlockers()))
+            <p class="small"><strong>Release blocked:</strong> {{ implode(' ', $blockers) }}</p>
+        @endif
+        <p class="muted small">Admin only. A decision covers only the master it was taken on. Release needs IP cleared and fairness approved, both on the current master.</p>
+    </section>
+
+    <section class="card" style="margin-top:14px">
         <h2>Fairness review</h2>
         @php $currentFairness = $item->currentFairnessReview(); @endphp
         @if ($currentFairness)

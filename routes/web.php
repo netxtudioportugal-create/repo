@@ -45,6 +45,7 @@ Route::prefix('staff')->name('staff.')->group(function () {
     // Acting staff only. The response log holds candidate data, so read-only accounts do not see it.
     Route::middleware('staff:full')->group(function () {
         Route::post('/items/{item}/transition', [ItemReviewController::class, 'transition'])->name('items.transition');
+        Route::post('/items/{item}/ip-clearance', [ItemReviewController::class, 'ipClearance'])->name('items.ip-clearance');
         Route::post('/items/{item}/language', [ItemReviewController::class, 'language'])->name('items.language');
         Route::get('/notes', NotesController::class)->name('notes');
     });

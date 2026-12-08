@@ -24,7 +24,9 @@ use RuntimeException;
  * Masters
  * - Natural key: item_code. master_version is declared by the file.
  * - New master: created as draft. An import never sets another status, and
- *   never sets a review, release or BCBA field.
+ *   never sets a review, release or BCBA field. When the text changes, it
+ *   only resets: status back to draft and IP clearance back to pending,
+ *   because neither decision covers the new text.
  * - Changed text: the content revision rises, a snapshot is stored and the
  *   item goes back to draft, because a reviewed text is not the text that
  *   would be shown.
@@ -184,7 +186,8 @@ class ItemImporter
         $from = $item->status->value;
         $item->fill($meta + ['master_version' => $version]);
         if ($textChanged) {
-            $item->fill($content + ['version' => $item->version + 1, 'status' => ItemStatus::Draft]);
+            // New text: review restarts, and IP clearance no longer covers it.
+            $item->fill($content + ['version' => $item->version + 1, 'status' => ItemStatus::Draft, 'ip_clearance' => 'pending']);
         }
         $dirty = $item->isDirty();
         $item->fill(['import_sequence' => $this->step ?? $item->import_sequence])->save();

@@ -41,7 +41,7 @@ class ItemReviewController extends Controller
 
     public function show(Item $item)
     {
-        $item->load('domain', 'task', 'translations', 'versions', 'statusChanges.user', 'fairnessReviews');
+        $item->load('domain', 'task', 'translations', 'versions', 'statusChanges.user', 'fairnessReviews', 'ipClearances');
 
         return view('staff.items.show', ['item' => $item, 'key' => $item->getAttribute('key')]);
     }
@@ -105,6 +105,25 @@ class ItemReviewController extends Controller
 
         return redirect()->route('staff.items.show', $item)
             ->with('status', "{$item->code} is now: ".$item->fresh()->status->label());
+    }
+
+    /** An admin's IP clearance decision on the item's current master. */
+    public function ipClearance(Request $request, Item $item, ItemWorkflow $workflow)
+    {
+        $data = $request->validate([
+            'decision' => ['required', Rule::in(\App\Models\IpClearance::DECISIONS)],
+            'reference' => ['required', 'string', 'max:255'],
+            'note' => ['nullable', 'string', 'max:2000'],
+            'version' => ['required', 'integer'],
+        ]);
+
+        if ((int) $data['version'] !== $item->version) {
+            return back()->withErrors(['status' => 'This item changed while you were reading it. Read the new version first.']);
+        }
+
+        $workflow->recordIpClearance($item, $request->user(), $data['decision'], $data['reference'], $data['note'] ?? null);
+
+        return redirect()->route('staff.items.show', $item)->with('status', "{$item->code}: IP clearance {$data['decision']} recorded.");
     }
 
     /** A language reviewer's decision on the current record of one locale. */

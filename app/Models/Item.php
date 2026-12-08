@@ -68,6 +68,37 @@ class Item extends Model
         return $this->hasMany(FairnessReview::class)->orderBy('round');
     }
 
+    public function ipClearances(): HasMany
+    {
+        return $this->hasMany(IpClearance::class)->orderBy('id');
+    }
+
+    /** The latest IP clearance decision on this item's current master, or null if there is none. */
+    public function currentIpClearance(): ?IpClearance
+    {
+        return $this->ipClearances->filter(fn (IpClearance $c) => $c->coversCurrentMaster($this))->last();
+    }
+
+    /**
+     * What still stops this item from being released, apart from its status and
+     * the release gate: empty when IP is cleared and fairness approved, both on
+     * the current master.
+     */
+    public function releaseBlockers(): array
+    {
+        $this->loadMissing('ipClearances', 'fairnessReviews');
+        $blockers = [];
+
+        if ($this->currentIpClearance()?->decision !== 'cleared') {
+            $blockers[] = 'IP clearance is not recorded as cleared on the current master.';
+        }
+        if ($this->currentFairnessReview()?->decision !== 'approve') {
+            $blockers[] = 'No fairness approval on the current master.';
+        }
+
+        return $blockers;
+    }
+
     /** The latest fairness decision taken on this item's current master, or null if it needs one. */
     public function currentFairnessReview(): ?FairnessReview
     {
