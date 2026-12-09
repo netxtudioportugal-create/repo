@@ -68,6 +68,24 @@ class Item extends Model
         return $this->hasMany(FairnessReview::class)->orderBy('round');
     }
 
+    /**
+     * The review state shown to staff: status, and where BCBA review, fairness
+     * and IP clearance stand on the current master. Values are keys of
+     * lang app.state.
+     */
+    public function reviewState(): array
+    {
+        $this->loadMissing('fairnessReviews', 'ipClearances');
+
+        return [
+            'status' => $this->status->value,
+            // BCBA review is entered in staging through the status flow.
+            'bcba' => in_array($this->status, [ItemStatus::Draft, ItemStatus::BcbaReview], true) ? 'pending' : 'done',
+            'fairness' => $this->currentFairnessReview()?->decision ?? 'pending',
+            'ip' => $this->currentIpClearance()?->decision ?? 'pending',
+        ];
+    }
+
     public function ipClearances(): HasMany
     {
         return $this->hasMany(IpClearance::class)->orderBy('id');

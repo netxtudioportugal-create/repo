@@ -128,10 +128,17 @@
     @endif
 
     <p class="meta">
-        @if ($staffView && $item->task)
-            {{ __('app.itemMeta2', ['id' => $item->code, 'v' => $si->item_version, 'task' => $item->task->code, 'label' => $item->task->label()]) }}
-        @elseif ($staffView)
-            {{ __('app.itemMeta', ['id' => $item->code]) }}
+        @if ($staffView)
+            @php $rs = $item->reviewState(); @endphp
+            {{ $item->task
+                ? __('app.itemMetaStaff', ['id' => $item->code, 'v' => $si->item_version, 'task' => $item->task->code, 'label' => $item->task->label()])
+                : __('app.itemMetaStaffNoTask', ['id' => $item->code, 'v' => $si->item_version]) }}
+            {{ __('app.reviewState', [
+                'status' => __('app.state.'.$rs['status']),
+                'bcba' => __('app.state.'.$rs['bcba']),
+                'fairness' => __('app.state.'.$rs['fairness']),
+                'ip' => __('app.state.'.$rs['ip']),
+            ]) }}
         @else
             {{ __('app.itemMetaPublic', ['id' => $item->code, 'v' => $si->item_version]) }}
         @endif

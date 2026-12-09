@@ -46,6 +46,8 @@ class DomainCImportTest extends TestCase
             $this->importFile($this->pilotStep($step, 'domain-a'));
         }
         app(LanguageCorrections::class)->apply($this->pilotStep(1, 'domain-a-a05-correction-v1')['corrections']);
+        // As in staging: the ten prototypes are retired (their records stay).
+        Item::whereIn('code', ['A-01', 'A-02', 'B-01', 'B-02', 'C-01', 'C-02', 'D-01', 'D-02', 'E-01', 'E-02'])->update(['status' => 'retired']);
     }
 
     /** Staging after steps 2 and 3. */
@@ -107,9 +109,11 @@ class DomainCImportTest extends TestCase
         $this->assertSame([LanguageStatus::Approved], $new->pluck('language_status')->unique()->values()->all(), 'all approved, 0 stale');
         $this->assertSame(['Americo Silva 2026-12-04', 'Yevheniia Lobas 2026-12-08'], $new->map(fn ($t) => $t->language_reviewer.' '.$t->language_reviewed_on->toDateString())->unique()->sort()->values()->all());
 
-        // Per translated locale: 32 + 11 = 43 items with a current record.
+        // Per translated locale: 32 + 11 = 43 items in use with a current record
+        // (the retired prototypes keep theirs, outside this count).
         foreach (self::LOCALES as $locale) {
-            $this->assertSame(43, ItemTranslation::where('locale', $locale)->distinct()->count('item_id'), $locale);
+            $this->assertSame(43, ItemTranslation::where('locale', $locale)
+                ->whereHas('item', fn ($q) => $q->where('status', '!=', 'retired'))->distinct()->count('item_id'), $locale);
         }
 
         // Stem and options stay blank (never filled with English); the rationales are the file's.
