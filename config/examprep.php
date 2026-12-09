@@ -114,14 +114,14 @@ return [
                 'domain' => null,
                 'steps' => [1],
             ],
-            // Domain C, batch 1: step 2 (English masters). Step 3 (rationale-only
-            // translations, Mirror Mode) waits: language records need a stem and
-            // options today, and the file says not to fill them with English.
+            // Domain C, batch 1: step 2 (English masters), step 3 (44 rationale-only
+            // translations, Mirror Mode: stem and options blank on purpose, shown
+            // in English). Steps 4 and 5 are items:retire and domain-c-fairness-v1.
             'domain-c' => [
                 'label' => 'Domain C, batch 1, all locales v1',
                 'path' => database_path('data/domain_c'),
                 'domain' => 'C',
-                'steps' => [2],
+                'steps' => [2, 3],
             ],
             // Fairness decisions of Yamile Diaz Yut on Domain C (3 signed rounds).
             // Recorded after the Domain C items are imported.

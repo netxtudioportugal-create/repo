@@ -83,13 +83,17 @@
                             @if ($t->language_notes)<br>{{ $t->language_notes }}@endif
                         </p>
                     @endunless
-                    <p>{{ $t->stem }}</p>
-                    <ol type="A">
-                        @foreach ($t->options as $label => $text)
-                            <li @class(['keyed' => $label === $key])>{{ $text }}</li>
-                        @endforeach
-                    </ol>
-                    <p class="small"><strong>Rationale.</strong> {{ $t->rationale }}</p>
+                    @if ($t->isRationaleOnly())
+                        <p class="muted small" lang="en">Rationales only (Mirror Mode): candidates see the English question and options, and these rationales.</p>
+                    @else
+                        <p>{{ $t->stem }}</p>
+                        <ol type="A">
+                            @foreach ($t->options as $label => $text)
+                                <li @class(['keyed' => $label === $key])>{{ $text }}</li>
+                            @endforeach
+                        </ol>
+                    @endif
+                    <p class="small"><strong>Rationale{{ $t->isRationaleOnly() ? ' ('.$key.')' : '' }}.</strong> {{ $t->rationale }}</p>
                     @foreach ($t->option_rationales ?? [] as $label => $why)
                         <p class="small"><strong>{{ $label }}.</strong> {{ $why }}</p>
                     @endforeach

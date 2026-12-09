@@ -131,14 +131,26 @@ class Item extends Model
      * Content for the locale, falling back to English. Second value: is it a
      * fallback? A stale language record is never shown: its labels and wording
      * may no longer match the master, so English is shown with the pending note.
+     *
+     * A rationale-only record (Mirror Mode) is shown as the English stem and
+     * options with its own rationales; questionInEnglish is set on that text.
      */
     public function contentFor(string $locale): array
     {
         $current = $this->currentTranslations();
         $hit = $current->get($locale);
+        $english = $current->get(config('examprep.fallback_locale'));
 
-        return $hit && ! $hit->isStale()
-            ? [$hit, false]
-            : [$current->get(config('examprep.fallback_locale')), true];
+        if (! $hit || $hit->isStale()) {
+            return [$english, true];
+        }
+        if (! $hit->isRationaleOnly()) {
+            return [$hit, false];
+        }
+
+        $text = (clone $hit)->forceFill(['stem' => $english?->stem, 'options' => $english?->options]);
+        $text->questionInEnglish = true;
+
+        return [$text, false];
     }
 }

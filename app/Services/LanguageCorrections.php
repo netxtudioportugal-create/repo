@@ -203,6 +203,12 @@ class LanguageCorrections
 
                 continue;
             }
+            if ($base->isRationaleOnly() && $row['field'] !== 'option_rationale') {
+                $this->errors[$id][] = "Row {$row['row']}: this record translates the rationales only (Mirror Mode); its question and options are shown in English. Only option_rationale can be corrected.";
+                $ok = false;
+
+                continue;
+            }
 
             [$get, $set] = match ($row['field']) {
                 'stem' => [fn () => $text['stem'], function ($v) use (&$text) { $text['stem'] = $v; }],

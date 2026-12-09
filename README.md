@@ -163,12 +163,16 @@ Como o pacote imprime o texto, o comando compara cada item com o inglês que est
 Fonte: `Flow_ExamPrep_DomainC_Import_All_Locales_v1.xlsx` (2026-12-08).
 
 ```bash
+php artisan migrate                                             # registos de língua só com explicações (Mirror Mode)
 php artisan pilot:import --batch=domain-c --step=2              # 11 masters: 42 + 11 = 53 itens; 243 + 11 = 254 registos; chaves A2 B3 C3 D3
-php artisan items:retire C-01 C-02 --by=admin@... --note="..."  # passo 4 (já retirados se correu items:retire --prototypes)
-php artisan pilot:import --batch=domain-c-fairness-v1 --step=1  # passo 5: decisões da Yamile, ligadas ao master atual
+php artisan pilot:import --batch=domain-c --step=3              # 44 registos de língua, todos aprovados, 0 stale: 254 + 44 = 298; 43 por língua
+php artisan items:retire C-01 C-02 --by=admin@... --note="..."  # passo 4: retirar, não apagar (já retirados se correu items:retire --prototypes)
+php artisan pilot:import --batch=domain-c-fairness-v1 --step=1  # passo 5: 11 decisões da Yamile, ligadas ao master atual
 ```
 
-O passo 3 (44 registos de língua só com explicações, Mirror Mode) ainda não pode entrar: o importador exige pergunta e opções em cada registo de língua, e o ficheiro pede para não as preencher com inglês. Não registar IP clearance nestes itens até chegar o registo de itens.
+**Mirror Mode (só explicações).** No passo 3 a pergunta e as opções ficam em branco de propósito: o domínio C traduz só as explicações (Plano v1.2). O importador aceita um registo de língua com pergunta e as quatro opções todas em branco, e nunca as preenche com inglês; um registo com só algumas em branco é recusado. O candidato vê a pergunta e as opções em inglês e as explicações na sua língua, sem a nota de tradução pendente. Uma correção a um registo destes só pode mudar explicações. Se o master mudar, o registo fica stale como os outros e mostra-se o inglês todo.
+
+Não registar IP clearance nestes itens até chegar o registo de itens.
 
 ### Domínio C: decisões de equidade (Yamile Diaz Yut)
 

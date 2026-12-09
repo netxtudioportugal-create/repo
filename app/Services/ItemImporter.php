@@ -52,6 +52,11 @@ use RuntimeException;
  * - An approved text is never changed in place: import it as a new version.
  * - A status set by a reviewer role is never overwritten by an import.
  * - Lower source_master_version than the one stored: skipped.
+ * - Mirror Mode: a language row may leave the stem and all four option texts
+ *   blank and translate the rationales only. Candidates then see the English
+ *   question and options with the rationales in their language. It is all or
+ *   nothing: a row that leaves only some of them blank is refused, and blanks
+ *   are never filled with English.
  */
 class ItemImporter
 {
@@ -344,14 +349,19 @@ class ItemImporter
         return $this->step !== null && $applied !== null && $this->step < $applied;
     }
 
-    /** Stem, option texts, key rationale and distractor rationales, in canonical labels. */
+    /**
+     * Stem, option texts, key rationale and distractor rationales, in canonical
+     * labels. A rationale-only (Mirror Mode) language row stores no stem and no
+     * options.
+     */
     private function text(array $row, string $key): array
     {
         $rationales = collect($row['options'])->except($key)->map(fn ($o) => $o['rationale'] ?? null)->filter()->all();
+        $mirror = self::blank($row['stem'] ?? null);
 
         return [
-            'stem' => $row['stem'],
-            'options' => array_map(fn ($o) => $o['text'], $row['options']),
+            'stem' => $mirror ? null : $row['stem'],
+            'options' => $mirror ? null : array_map(fn ($o) => $o['text'], $row['options']),
             'rationale' => $row['options'][$key]['rationale'],
             'option_rationales' => $rationales ?: null,
         ];
@@ -395,9 +405,10 @@ class ItemImporter
             'languages.*.language_reviewer' => ['nullable', 'string', 'max:255', 'required_if:languages.*.language_status,approved'],
             'languages.*.language_reviewed_on' => ['nullable', 'date_format:Y-m-d', 'required_if:languages.*.language_status,approved'],
             'languages.*.language_notes' => ['nullable', 'string'],
-            'languages.*.stem' => ['required', 'string'],
+            // Blank stem and option texts: rationale-only record (Mirror Mode), checked below.
+            'languages.*.stem' => ['present', 'nullable', 'string'],
             'languages.*.options' => ['required', 'array:A,B,C,D', 'size:4'],
-            'languages.*.options.*.text' => ['required', 'string'],
+            'languages.*.options.*.text' => ['nullable', 'string'],
             'languages.*.options.*.rationale' => ['nullable', 'string'],
         ], [
             'masters.*.status.in' => 'An import never sets a status other than draft on a master.',
@@ -429,12 +440,26 @@ class ItemImporter
                     $v->errors()->add("languages.{$i}", "Duplicate item_code + locale + version: {$id}.");
                 }
                 $seen[$id] = true;
+
+                $texts = [$row['stem'] ?? null];
+                foreach (self::LABELS as $label) {
+                    $texts[] = $row['options'][$label]['text'] ?? null;
+                }
+                $blanks = count(array_filter($texts, fn ($t) => self::blank($t)));
+                if ($blanks > 0 && $blanks < count($texts)) {
+                    $v->errors()->add("languages.{$i}", "{$id}: fill the stem and all four option texts, or leave all of them blank for a rationale-only record (Mirror Mode). Blanks are never filled with English.");
+                }
             }
         });
 
         if ($validator->fails()) {
             throw new ValidationException($validator);
         }
+    }
+
+    private static function blank(mixed $text): bool
+    {
+        return $text === null || trim((string) $text) === '';
     }
 
     private function hash(array $row, string $domainCode, string $key, ?string $target): string

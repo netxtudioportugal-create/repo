@@ -115,6 +115,7 @@ class PilotEvidence
                     'item' => $i->code,
                     'locale' => $t->locale,
                     'version' => $t->version,
+                    'text' => $t->isRationaleOnly() ? 'rationales only (Mirror Mode)' : 'full',
                     'status' => $t->language_status->value,
                     'reviewer' => $t->language_reviewer,
                     'reviewed_on' => $t->language_reviewed_on?->toDateString(),

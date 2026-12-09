@@ -50,7 +50,7 @@ class PilotEvidence extends Command
         $this->line('Keys: '.(collect($data['keys'])->map(fn ($n, $k) => "{$k}{$n}")->join(' ') ?: 'none'));
 
         if ($this->option('records')) {
-            $this->table(['Item', 'Locale', 'Current version', 'Status', 'Reviewer', 'Reviewed on', 'Earlier versions'], $data['records']);
+            $this->table(['Item', 'Locale', 'Current version', 'Text', 'Status', 'Reviewer', 'Reviewed on', 'Earlier versions'], $data['records']);
         }
 
         $this->table(

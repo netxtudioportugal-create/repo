@@ -10,6 +10,8 @@
     $isLast = $index === $count;
     $locale = app()->getLocale();
     $contentLang = $fallback ? config('examprep.fallback_locale') : $locale;
+    // Mirror Mode: the question and options are the English master's; the rationales are in $contentLang.
+    $questionLang = $content->questionInEnglish ? config('examprep.fallback_locale') : $contentLang;
 @endphp
 
 @section('content')
@@ -51,9 +53,9 @@
 
     <form method="POST" action="{{ in_array($mode, ['review', 'preview'], true) ? '#' : route('practice.answer', [$session, $si->position]) }}">
         @csrf
-        <p class="stem" lang="{{ $contentLang }}">{{ $content->stem }}</p>
+        <p class="stem" lang="{{ $questionLang }}">{{ $content->stem }}</p>
 
-        <ul class="opts" lang="{{ $contentLang }}">
+        <ul class="opts" lang="{{ $questionLang }}">
             @foreach ($order as $i => $canon)
                 @php
                     $cls = '';
