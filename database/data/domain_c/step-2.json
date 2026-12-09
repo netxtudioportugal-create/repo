@@ -1,0 +1,494 @@
+{
+  "source": "Flow_ExamPrep_DomainC_Import_All_Locales_v1.xlsx (phase 1, step 2, en-US only)",
+  "batch": "domain-c",
+  "phase": 1,
+  "step": 2,
+  "contains": "11 English masters, 44 options (6 at v1.1 locked 2026-12-03; C-04, C-06, C-07 at v1.2 and C-03, C-10 at v1.3 locked 2026-12-04). Keys A2 B3 C3 D3.",
+  "masters": [
+    {
+      "item_code": "C-01-001",
+      "task_code": "C.1",
+      "master_version": 1,
+      "key_concept": "Negative reinforcement: removal of a stimulus after a response, with an increase in that response",
+      "question_type": "scenario",
+      "difficulty_author": 2,
+      "source_standard": null,
+      "authority_source": "RBT Test Content Outline, 3rd ed., C.1; Cooper, 3rd ed., ch. 12, “Negative Reinforcement”; ch. 11, “Positive Reinforcement” (contrast)",
+      "authority_version": "Cooper 3rd ed. (2020)",
+      "source_checked_on": "2026-12-03",
+      "is_rule_dependent": false,
+      "requires_reverification": false,
+      "cadence_months": null,
+      "status": "draft",
+      "language_notes": "English master v1.1 LOCKED 2026-12-03 (Content Review and Lock, signed 2026-12-03), fingerprint 447afd555b34; content hash sha256 e3a5b67824e6 (stem, options, rationales as in this file)",
+      "stem": "A client's plan specifies that when the client says “break, please” during a sorting task, the RBT removes the sorting materials for 1 minute. Over the next five sessions, the client says “break, please” more often during sorting tasks. Which principle describes the effect on the client's requests?",
+      "options": {
+        "A": {
+          "text": "Positive reinforcement, because the client gets a break after each request",
+          "rationale": "Calling the break something the client gets does not change what happened: the task was removed, not added. Positive reinforcement requires a stimulus to be presented after the response.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "B": {
+          "text": "Negative reinforcement, because the task is removed after each request",
+          "rationale": "Negative reinforcement is a response followed by the removal of a stimulus, with an increase in the future frequency of that response. The sorting materials are removed after each request, and the requests increase.",
+          "is_key": true,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "Negative punishment, because the materials are taken away after each request",
+          "rationale": "Punishment decreases the future frequency of the response. The requests increased, so the removal of the materials did not function as punishment.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "Positive punishment, because the task is presented again after each break",
+          "rationale": "Punishment decreases the future frequency of the response, and the stem describes an increase. The task returns after the break, not after the request.",
+          "is_key": false,
+          "is_target_misconception": false
+        }
+      }
+    },
+    {
+      "item_code": "C-02-001",
+      "task_code": "C.2",
+      "master_version": 1,
+      "key_concept": "Pairing: the neutral stimulus comes immediately before or with an established reinforcer",
+      "question_type": "scenario",
+      "difficulty_author": 2,
+      "source_standard": null,
+      "authority_source": "RBT Test Content Outline, 3rd ed., C.2; Cooper, 3rd ed., ch. 11, “Positive Reinforcement”; ch. 2, “Basic Concepts and Principles”",
+      "authority_version": "Cooper 3rd ed. (2020)",
+      "source_checked_on": "2026-12-03",
+      "is_rule_dependent": false,
+      "requires_reverification": false,
+      "cadence_months": null,
+      "status": "draft",
+      "language_notes": "English master v1.1 LOCKED 2026-12-03 (Content Review and Lock, signed 2026-12-03), fingerprint af1823625538; content hash sha256 8f902d145224 (stem, options, rationales as in this file)",
+      "stem": "A client's plan includes a pairing procedure to establish the praise “Nice work” as a conditioned reinforcer. Access to a toy car has already been shown to function as a reinforcer for this client. How should the RBT carry out the pairing?",
+      "options": {
+        "A": {
+          "text": "Say “Nice work” often during the session, with no toy car delivered",
+          "rationale": "Praise delivered by itself is not paired with the established reinforcer. Delivering it often, without the toy car, does not carry out the pairing procedure.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "B": {
+          "text": "Deliver the toy car, then say “Nice work” after the toy is put away",
+          "rationale": "Praise delivered after the toy car has been removed is not presented before or with the reinforcer, so it is not paired with it.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "Say “Nice work” instead of delivering the toy car from the first trial",
+          "rationale": "Replacing the toy car with praise treats praise as if it already functions as a reinforcer. That has not been shown; the plan calls for pairing first.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "Say “Nice work” immediately before or as the toy car is delivered",
+          "rationale": "Pairing presents the neutral stimulus immediately before or at the same time as an established reinforcer. Repeated pairing in this order is how praise can come to function as a conditioned reinforcer.",
+          "is_key": true,
+          "is_target_misconception": false
+        }
+      }
+    },
+    {
+      "item_code": "C-03-001",
+      "task_code": "C.3",
+      "master_version": 1,
+      "key_concept": "Order of components from the instruction to the next instruction, with a 0-second prompt delay",
+      "question_type": "concept",
+      "difficulty_author": 1,
+      "source_standard": null,
+      "authority_source": "RBT Test Content Outline, 3rd ed., C.3; Weinsztok, Goldman, and DeLeon (2023), Behavior Analysis in Practice, 16, 76 to 92, doi:10.1007/s40617-022-00715-7 (controlling); Cooper, 3rd ed., ch. 17, “Stimulus Control” (supplemental)",
+      "authority_version": "Weinsztok et al. (2023); Cooper 3rd ed. (2020)",
+      "source_checked_on": "2026-12-03",
+      "is_rule_dependent": false,
+      "requires_reverification": false,
+      "cadence_months": null,
+      "status": "draft",
+      "language_notes": "English master v1.3 LOCKED 2026-12-04 (v1.3 Signoff C-03 C-10, signed 2026-12-04), fingerprint not stated in the signed sign-off; content hash sha256 ce1f17320cca (stem, options, rationales as in this file)",
+      "stem": "A written discrete-trial protocol uses a 0-second prompt delay. Its components are a consequence, the client's response, an intertrial interval, an instruction, and a prompt. Starting with the instruction and ending before the next instruction, in which order do these occur?",
+      "options": {
+        "A": {
+          "text": "Instruction, consequence, prompt, response, intertrial interval",
+          "rationale": "A programmed consequence delivered before the response does not depend on that response, so it cannot reinforce it.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "B": {
+          "text": "Instruction, prompt, response, intertrial interval, consequence",
+          "rationale": "The consequence follows the response it depends on, before the intertrial interval begins. Delivering it after the interval separates it from the response.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "Instruction, prompt, response, consequence, intertrial interval",
+          "rationale": "With a 0-second prompt delay, the prompt follows the instruction at once, before the client responds. The consequence follows the response it depends on, and the intertrial interval comes last, separating this trial from the next instruction.",
+          "is_key": true,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "Instruction, response, intertrial interval, prompt, consequence",
+          "rationale": "A prompt given after the response cannot help occasion that response, and the intertrial interval comes after the consequence, at the end of the sequence.",
+          "is_key": false,
+          "is_target_misconception": false
+        }
+      }
+    },
+    {
+      "item_code": "C-04-001",
+      "task_code": "C.4",
+      "master_version": 1,
+      "key_concept": "Incidental teaching: the client's initiation is the teaching opportunity; brief chance, model once if needed, then the item",
+      "question_type": "scenario",
+      "difficulty_author": 2,
+      "source_standard": null,
+      "authority_source": "RBT Test Content Outline, 3rd ed., C.4; Hart and Risley (1975), Journal of Applied Behavior Analysis, 8, 411 to 420, doi:10.1901/jaba.1975.8-411",
+      "authority_version": "Hart and Risley (1975)",
+      "source_checked_on": "2026-12-03",
+      "is_rule_dependent": false,
+      "requires_reverification": false,
+      "cadence_months": null,
+      "status": "draft",
+      "language_notes": "English master v1.2 LOCKED 2026-12-04 (v1.2 Final Text sign-off v3, signed 2026-12-04), fingerprint not stated in the signed sign-off; content hash sha256 623699caa3e1 (stem, options, rationales as in this file)",
+      "stem": "A client's plan uses incidental teaching for the vocal request “ball” during play. In this plan, the client's reach toward an out-of-reach item starts a teaching opportunity. During free play, the client reaches toward a ball on a high shelf and looks at the RBT. What should the RBT do?",
+      "options": {
+        "A": {
+          "text": "Give a brief chance to say “ball,” model it once if needed, then hand over the ball",
+          "rationale": "In incidental teaching, the client's initiation is the teaching opportunity. In this plan, the RBT gives a brief chance to say “ball,” models the word once if the client does not say it, and then hands over the ball. The RBT hands over the ball even if the client does not say the word after the model, so the opportunity stays brief and the reach still produces the ball.",
+          "is_key": true,
+          "is_target_misconception": false
+        },
+        "B": {
+          "text": "Hand the ball over right away and practice “ball” at the table after free play",
+          "rationale": "Handing the ball over at once delivers the item without a chance for the target response, so the opportunity passes without teaching. Practicing later separates the response from the moment the client reached for the item.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "Take the client to the table and practice “ball” with a picture card in trials",
+          "rationale": "Moving to table trials replaces the opportunity the client created with a structured session, which is not the incidental teaching procedure in the plan.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "Keep the ball out of reach until the client says “ball” without a model",
+          "rationale": "Keeping the ball out of reach until the client says the word without a model prolongs the wait and requires the response without help. The plan gives a brief chance, models the word once if needed, and then hands over the ball.",
+          "is_key": false,
+          "is_target_misconception": false
+        }
+      }
+    },
+    {
+      "item_code": "C-05-001",
+      "task_code": "C.5",
+      "master_version": 1,
+      "key_concept": "Backward chaining: the first phase teaches the final step",
+      "question_type": "scenario",
+      "difficulty_author": 2,
+      "source_standard": null,
+      "authority_source": "RBT Test Content Outline, 3rd ed., C.5; Cooper, 3rd ed., ch. 23, “Chaining”",
+      "authority_version": "Cooper 3rd ed. (2020)",
+      "source_checked_on": "2026-12-03",
+      "is_rule_dependent": false,
+      "requires_reverification": false,
+      "cadence_months": null,
+      "status": "draft",
+      "language_notes": "English master v1.1 LOCKED 2026-12-03 (Content Review and Lock, signed 2026-12-03), fingerprint 85a8657d64fe; content hash sha256 5041d86a455b (stem, options, rationales as in this file)",
+      "stem": "A client's plan uses backward chaining to teach hand washing with a five-step task analysis. Step 5 is drying the hands. The plan is in its first teaching phase. How are the steps divided in this phase?",
+      "options": {
+        "A": {
+          "text": "The client completes step 1, and the RBT completes steps 2 to 5",
+          "rationale": "Teaching the first step while the RBT completes the rest is forward chaining, not backward chaining.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "B": {
+          "text": "The RBT completes steps 1 to 4, and the client completes step 5",
+          "rationale": "In backward chaining, steps are taught starting from the last one. In the first phase, the RBT completes all earlier steps and the client completes the final step, which is followed directly by reinforcement.",
+          "is_key": true,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "The client works on all five steps in each session, with prompts as needed",
+          "rationale": "Working on every step of the task analysis in each session is total task chaining, not backward chaining.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "The RBT completes steps 1 to 3, and the client completes steps 4 and 5",
+          "rationale": "The client completing the last two steps belongs to a later phase of backward chaining, after the criterion for the final step is met. It is not the first phase.",
+          "is_key": false,
+          "is_target_misconception": false
+        }
+      }
+    },
+    {
+      "item_code": "C-06-001",
+      "task_code": "C.6",
+      "master_version": 1,
+      "key_concept": "Discrimination training: reinforcement in the presence of the SD, none in the presence of the S-delta",
+      "question_type": "scenario",
+      "difficulty_author": 2,
+      "source_standard": null,
+      "authority_source": "RBT Test Content Outline, 3rd ed., C.6; Cooper, 3rd ed., ch. 17, “Stimulus Control”",
+      "authority_version": "Cooper 3rd ed. (2020)",
+      "source_checked_on": "2026-12-03",
+      "is_rule_dependent": false,
+      "requires_reverification": false,
+      "cadence_months": null,
+      "status": "draft",
+      "language_notes": "English master v1.2 LOCKED 2026-12-04 (v1.2 Final Text sign-off v3, signed 2026-12-04), fingerprint not stated in the signed sign-off; content hash sha256 eaa6c10321eb (stem, options, rationales as in this file)",
+      "stem": "A client's plan teaches the client to say “dog” when shown a picture of a dog and not when shown a picture of a cat. Praise functions as a reinforcer for this client. Which arrangement is discrimination training for this target?",
+      "options": {
+        "A": {
+          "text": "Praise follows “dog” with either picture, as long as the client says the word",
+          "rationale": "Reinforcing the response with either picture makes both pictures occasions for reinforcement, so the response is not brought under the control of the dog picture.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "B": {
+          "text": "Praise follows “dog” with the cat picture; no praise follows it with the dog picture",
+          "rationale": "This reverses the plan: saying “dog” is reinforced with the cat picture rather than with the dog picture. The arrangement does not teach the discrimination specified in the plan.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "“No” follows “dog” with the cat picture; nothing follows it with the dog picture",
+          "rationale": "This arrangement never reinforces saying “dog” when the dog picture is shown, so it does not strengthen the response in the presence of the SD.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "Praise follows “dog” with the dog picture; no praise follows it with the cat picture",
+          "rationale": "Discrimination training reinforces a response in the presence of the SD and does not reinforce the same response in the presence of the S-delta. Here the dog picture is the SD and the cat picture is the S-delta.",
+          "is_key": true,
+          "is_target_misconception": false
+        }
+      }
+    },
+    {
+      "item_code": "C-07-001",
+      "task_code": "C.7",
+      "master_version": 1,
+      "key_concept": "Least-to-most prompting: the least intrusive prompt comes first",
+      "question_type": "scenario",
+      "difficulty_author": 1,
+      "source_standard": null,
+      "authority_source": "RBT Test Content Outline, 3rd ed., C.7; Cooper, 3rd ed., ch. 17, “Stimulus Control”",
+      "authority_version": "Cooper 3rd ed. (2020)",
+      "source_checked_on": "2026-12-03",
+      "is_rule_dependent": false,
+      "requires_reverification": false,
+      "cadence_months": null,
+      "status": "draft",
+      "language_notes": "English master v1.2 LOCKED 2026-12-04 (v1.2 Final Text sign-off v3, signed 2026-12-04), fingerprint not stated in the signed sign-off; content hash sha256 263c149b9abf (stem, options, rationales as in this file)",
+      "stem": "A client's plan uses least-to-most prompting for putting on a jacket, with three prompts: a model prompt, a physical prompt, and a gestural prompt. After the instruction “Put on your jacket,” the client has 5 seconds to respond independently. The 5 seconds pass with no attempt. What should the RBT do next?",
+      "options": {
+        "A": {
+          "text": "Guide the client's arms into the sleeves",
+          "rationale": "Guiding the client's arms is a physical prompt, the most intrusive of the three prompts in this plan. Starting with it is the order used in most-to-least prompting.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "B": {
+          "text": "Put on a jacket in front of the client to show each step",
+          "rationale": "Showing the steps is a model prompt. It is more intrusive than the gestural prompt, so in least-to-most prompting, starting with it skips the first prompt.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "Point to the jacket, then to the client's sleeves",
+          "rationale": "In least-to-most prompting, the RBT starts with the least intrusive prompt and moves to a more intrusive prompt only if the response still does not occur. Of the three prompts in this plan, the gestural prompt (pointing) is the least intrusive.",
+          "is_key": true,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "Say “Put on your jacket” again and wait another 5 seconds",
+          "rationale": "The independent opportunity has already passed. Repeating the instruction without a prompt is not the next step in least-to-most prompting.",
+          "is_key": false,
+          "is_target_misconception": false
+        }
+      }
+    },
+    {
+      "item_code": "C-08-001",
+      "task_code": "C.8",
+      "master_version": 1,
+      "key_concept": "Programming for generalization: varied stimuli, people, and settings",
+      "question_type": "scenario",
+      "difficulty_author": 2,
+      "source_standard": null,
+      "authority_source": "RBT Test Content Outline, 3rd ed., C.8; Cooper, 3rd ed., ch. 30, “Generalization and Maintenance of Behavior Change”",
+      "authority_version": "Cooper 3rd ed. (2020)",
+      "source_checked_on": "2026-12-03",
+      "is_rule_dependent": false,
+      "requires_reverification": false,
+      "cadence_months": null,
+      "status": "draft",
+      "language_notes": "English master v1.1 LOCKED 2026-12-03 (Content Review and Lock, signed 2026-12-03), fingerprint 2cc7422b6aba; content hash sha256 44b2be239af0 (stem, options, rationales as in this file)",
+      "stem": "A client says “cup” when the RBT shows a red plastic cup during table sessions, and the response has met the mastery criterion. The plan's next step is to program for generalization of this response. Which activity does that?",
+      "options": {
+        "A": {
+          "text": "Present a paper cup and a glass cup with another adult and in the kitchen",
+          "rationale": "Programming for generalization arranges practice with varied stimuli, people, and settings, here other cups, another adult, and another room, so the response is more likely to occur outside the original teaching conditions. Whether generalization occurs is then measured, not assumed.",
+          "is_key": true,
+          "is_target_misconception": false
+        },
+        "B": {
+          "text": "Present the same red plastic cup at the table until the client answers faster",
+          "rationale": "Repeating the same cup, person, and setting practices the response under the original conditions only. It does not program for the response to occur with other cups, people, or settings.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "Stop presenting cups and begin teaching “plate” at the table with the same RBT",
+          "rationale": "Teaching a new word is a new acquisition target. It does not program for the mastered response to occur under new conditions.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "Present the same red plastic cup at the table again one month from now",
+          "rationale": "Presenting the same cup later under the same conditions checks whether the response is maintained over time. It does not vary the stimuli, people, or settings.",
+          "is_key": false,
+          "is_target_misconception": false
+        }
+      }
+    },
+    {
+      "item_code": "C-09-001",
+      "task_code": "C.9",
+      "master_version": 1,
+      "key_concept": "Acquisition procedure for new targets; maintenance procedure for mastered targets",
+      "question_type": "scenario",
+      "difficulty_author": 2,
+      "source_standard": null,
+      "authority_source": "RBT Test Content Outline, 3rd ed., C.9; Cooper, 3rd ed., ch. 30, “Generalization and Maintenance of Behavior Change”",
+      "authority_version": "Cooper 3rd ed. (2020)",
+      "source_checked_on": "2026-12-03",
+      "is_rule_dependent": false,
+      "requires_reverification": false,
+      "cadence_months": null,
+      "status": "draft",
+      "language_notes": "English master v1.1 LOCKED 2026-12-03 (Content Review and Lock, signed 2026-12-03), fingerprint b20006097091; content hash sha256 d840d921634e (stem, options, rationales as in this file)",
+      "stem": "A client's plan lists two targets. “Wave” has met the mastery criterion. “Clap” is new. The plan specifies an acquisition procedure for targets not yet mastered and a maintenance procedure for mastered targets. Which assignment matches the plan?",
+      "options": {
+        "A": {
+          "text": "Both targets receive the acquisition procedure until “clap” is also mastered",
+          "rationale": "Keeping a mastered target on the acquisition procedure continues teaching that the plan has moved past. The plan assigns mastered targets to the maintenance procedure.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "B": {
+          "text": "“Clap” receives the acquisition procedure; “wave” receives the maintenance procedure",
+          "rationale": "An acquisition procedure teaches a response not yet in the client's repertoire; a maintenance procedure keeps a mastered response occurring after teaching is reduced. “Clap” is new, and “wave” has met the mastery criterion.",
+          "is_key": true,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "“Wave” receives the acquisition procedure; “clap” receives the maintenance procedure",
+          "rationale": "This reverses the two targets: the new target would not be taught, and the mastered target would be taught again.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "Both targets receive the maintenance procedure, because “wave” is already mastered",
+          "rationale": "“Clap” has not been acquired, so there is no mastered response to maintain yet. A new target needs the acquisition procedure.",
+          "is_key": false,
+          "is_target_misconception": false
+        }
+      }
+    },
+    {
+      "item_code": "C-10-001",
+      "task_code": "C.10",
+      "master_version": 1,
+      "key_concept": "Shaping: differential reinforcement of successive approximations",
+      "question_type": "scenario",
+      "difficulty_author": 2,
+      "source_standard": null,
+      "authority_source": "RBT Test Content Outline, 3rd ed., C.10; Cooper, 3rd ed., ch. 22, “Shaping”",
+      "authority_version": "Cooper 3rd ed. (2020)",
+      "source_checked_on": "2026-12-03",
+      "is_rule_dependent": false,
+      "requires_reverification": false,
+      "cadence_months": null,
+      "status": "draft",
+      "language_notes": "English master v1.3 LOCKED 2026-12-04 (v1.3 Signoff C-03 C-10, signed 2026-12-04), fingerprint not stated in the signed sign-off; content hash sha256 e99b3cf0bb1d (stem, options, rationales as in this file)",
+      "stem": "A client's plan uses shaping to teach the word “water,” with the approximations “wa,” then “wa-ta,” then “water.” The plan moves to the next approximation when the current one occurs in 4 of 5 consecutive trials. “Wa” has just met this rule. On the next trial, which response should produce the reinforcer?",
+      "options": {
+        "A": {
+          "text": "“Wa,” since the client now says it on most trials",
+          "rationale": "Reinforcing “wa” would keep the previous criterion in effect even though the plan calls for advancing to the next approximation.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "B": {
+          "text": "“Water,” since it is the final target response",
+          "rationale": "Moving straight to the final response skips the intermediate approximation in the plan, so the client may not emit any response that produces reinforcement.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "“Wa” or “wa-ta,” since both are approximations",
+          "rationale": "Reinforcing both approximations removes the differential reinforcement that moves responding to the next approximation.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "“Wa-ta,” since it comes after “wa” in the plan",
+          "rationale": "Shaping differentially reinforces successive approximations of the target response. Once “wa” meets the criterion, the reinforcer follows the approximation after it, “wa-ta,” and no longer follows “wa.”",
+          "is_key": true,
+          "is_target_misconception": false
+        }
+      }
+    },
+    {
+      "item_code": "C-11-001",
+      "task_code": "C.11",
+      "master_version": 1,
+      "key_concept": "Token economy: immediate token delivery and a planned exchange schedule",
+      "question_type": "concept",
+      "difficulty_author": 1,
+      "source_standard": null,
+      "authority_source": "RBT Test Content Outline, 3rd ed., C.11; Cooper, 3rd ed., ch. 28, “Token Economy, Group Contingencies, and Contingency Contracting”",
+      "authority_version": "Cooper 3rd ed. (2020)",
+      "source_checked_on": "2026-12-03",
+      "is_rule_dependent": false,
+      "requires_reverification": false,
+      "cadence_months": null,
+      "status": "draft",
+      "language_notes": "English master v1.1 LOCKED 2026-12-03 (Content Review and Lock, signed 2026-12-03), fingerprint 96ca17a3ff52; content hash sha256 ec84936d80b5 (stem, options, rationales as in this file)",
+      "stem": "A client's token economy specifies that a token is delivered after each completed math problem and that 10 tokens are exchanged for a choice of backup reinforcers at the end of the work period. The program does not include response cost. Which action follows the program as written?",
+      "options": {
+        "A": {
+          "text": "Remove a token after each incorrect problem; exchange tokens at the end",
+          "rationale": "Removing tokens after errors is response cost. This program does not include response cost, so taking tokens away is not part of it.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "B": {
+          "text": "Exchange each token for a backup reinforcer as soon as it is delivered",
+          "rationale": "Exchanging each token right away replaces the planned exchange schedule of 10 tokens at the end of the work period.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "Deliver a token after each completed problem; exchange 10 tokens at the end",
+          "rationale": "In a token economy, tokens are delivered immediately after the target response and are later exchanged for backup reinforcers on the planned exchange schedule, here 10 tokens at the end of the work period.",
+          "is_key": true,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "Deliver all earned tokens at the end of the work period, one per problem",
+          "rationale": "Delivering tokens only at the end delays them from the responses they follow. The program delivers a token after each completed problem.",
+          "is_key": false,
+          "is_target_misconception": false
+        }
+      }
+    }
+  ],
+  "languages": []
+}
