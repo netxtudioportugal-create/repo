@@ -219,6 +219,8 @@ php artisan items:export-ip --stdout > ip.csv      # ou imprime o CSV
 
 Uma linha por item: texto inglês (pergunta, opções, chave, explicações), fontes, estado de equidade e de PI no master atual e dois hashes. `content_hash` é o hash que o staging guarda e ao qual as decisões de PI e equidade ficam ligadas; o comando confirma que bate com o texto guardado. `text_sha256` é o sha256 da pergunta, das 4 opções e das 4 explicações, uma por linha, e pode ser recalculado por quem recebe o ficheiro (no Domínio C é o "content hash" das notas do ficheiro de importação).
 
+Itens cujo texto inglês não mudou desde o banco de outubro (caso do F-04-001) guardavam o `content_hash` calculado pelo importador original, com outra fórmula; o texto é o mesmo. A migração `repair_legacy_content_hashes` passa esses hashes, e as decisões de PI e equidade ligadas a eles, para a fórmula atual, só quando prova que o valor guardado é a fórmula antiga aplicada ao texto atual. Qualquer outra diferença fica por rever e é indicada na saída da migração.
+
 Uma entrada registada por engano (por exemplo, um teste num item real) **anula-se**, não se apaga nem se troca por `not_cleared`: fica no histórico marcada como VOID, com quem anulou, quando e porquê, e deixa de contar como decisão. O item volta à última decisão válida no master atual, ou a `pending`. Só admin, com motivo obrigatório, no botão "Void entry" da página do item ou:
 
 ```bash
