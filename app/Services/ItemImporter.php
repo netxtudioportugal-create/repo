@@ -472,6 +472,12 @@ class ItemImporter
         return $this->digest($domainCode, $row['task_code'] ?? null, $key, $target, $row['source_standard'] ?? null, $row['stem'], $options);
     }
 
+    /** The content hash recomputed from the stored master, to check items.content_hash. */
+    public function recomputedHash(Item $item): string
+    {
+        return $this->storedHash($item);
+    }
+
     /** The same digest, computed from what is stored for the master. */
     private function storedHash(Item $item): string
     {

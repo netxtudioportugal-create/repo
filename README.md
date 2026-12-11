@@ -210,6 +210,15 @@ php artisan items:ip-clearance F-01-001 A-01-001 B-01-001 ... --by=admin@exemplo
 
 Cada decisão fica ligada ao master atual (como a equidade) e nunca é alterada: uma nova decisão é uma nova linha. Se o texto de um master mudar, só esse item volta a `pending`. A liberação (`approved → released`) exige, além do gate aberto, IP `cleared` e equidade aprovada no master atual. Registar a IP clearance não muda o status do item.
 
+**Exportação para a revisão de PI** (só leitura; deixa de fora os itens retirados):
+
+```bash
+php artisan items:export-ip                       # escreve storage/app/exports/ip-review-<data>.csv (F, A, B, C)
+php artisan items:export-ip --stdout > ip.csv      # ou imprime o CSV
+```
+
+Uma linha por item: texto inglês (pergunta, opções, chave, explicações), fontes, estado de equidade e de PI no master atual e dois hashes. `content_hash` é o hash que o staging guarda e ao qual as decisões de PI e equidade ficam ligadas; o comando confirma que bate com o texto guardado. `text_sha256` é o sha256 da pergunta, das 4 opções e das 4 explicações, uma por linha, e pode ser recalculado por quem recebe o ficheiro (no Domínio C é o "content hash" das notas do ficheiro de importação).
+
 Uma entrada registada por engano (por exemplo, um teste num item real) **anula-se**, não se apaga nem se troca por `not_cleared`: fica no histórico marcada como VOID, com quem anulou, quando e porquê, e deixa de contar como decisão. O item volta à última decisão válida no master atual, ou a `pending`. Só admin, com motivo obrigatório, no botão "Void entry" da página do item ou:
 
 ```bash
