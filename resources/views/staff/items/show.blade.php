@@ -138,9 +138,21 @@
         @endif
         @foreach ($item->ipClearances->reverse() as $c)
             <p class="small">
-                <strong>{{ str_replace('_', ' ', ucfirst($c->decision)) }}</strong> by {{ $c->decided_by_name }}, {{ $c->created_at?->format('Y-m-d') }}
-                · {{ $c->coversCurrentMaster($item) ? 'on the current master' : "on master version {$c->master_version}, revision {$c->item_version} (earlier master; does not cover the current text)" }}
-                <br><span class="muted">Reference: {{ $c->reference }}@if ($c->note). {{ $c->note }}@endif</span>
+                @if ($c->isVoid())
+                    <span class="pill stale">VOID</span> <s>{{ str_replace('_', ' ', ucfirst($c->decision)) }}</s> by {{ $c->decided_by_name }}, {{ $c->created_at?->format('Y-m-d') }}
+                    · voided by {{ $c->voided_by_name }}, {{ $c->voided_at->format('Y-m-d') }}: {{ $c->void_reason }}. Not a decision.
+                @else
+                    <strong>{{ str_replace('_', ' ', ucfirst($c->decision)) }}</strong> by {{ $c->decided_by_name }}, {{ $c->created_at?->format('Y-m-d') }}
+                    · {{ $c->coversCurrentMaster($item) ? 'on the current master' : "on master version {$c->master_version}, revision {$c->item_version} (earlier master; does not cover the current text)" }}
+                @endif
+                <br><span class="muted">Entry {{ $c->id }}. Reference: {{ $c->reference }}@if ($c->note). {{ $c->note }}@endif</span>
+                @if (! $c->isVoid() && $user->hasRole('admin') && ! $user->isReadOnly())
+                    <form method="POST" action="{{ route('staff.items.ip-clearance.void', [$item, $c->id]) }}" class="row">
+                        @csrf
+                        <input name="reason" required maxlength="500" placeholder="Why this entry is void (recorded in error)">
+                        <button class="btn ghost">Void entry {{ $c->id }}</button>
+                    </form>
+                @endif
             </p>
         @endforeach
         @if ($user->hasRole('admin') && ! $user->isReadOnly() && $item->status !== \App\Enums\ItemStatus::Retired)
@@ -158,7 +170,7 @@
         @if ($item->status === \App\Enums\ItemStatus::Approved && ($blockers = $item->releaseBlockers()))
             <p class="small"><strong>Release blocked:</strong> {{ implode(' ', $blockers) }}</p>
         @endif
-        <p class="muted small">Admin only. A decision covers only the master it was taken on. Release needs IP cleared and fairness approved, both on the current master.</p>
+        <p class="muted small">Admin only. A decision covers only the master it was taken on. An entry recorded in error is voided, not changed: it stays in the history and is not a decision. Release needs IP cleared and fairness approved, both on the current master.</p>
     </section>
 
     <section class="card" style="margin-top:14px">

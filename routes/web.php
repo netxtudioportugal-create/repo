@@ -46,6 +46,7 @@ Route::prefix('staff')->name('staff.')->group(function () {
     Route::middleware('staff:full')->group(function () {
         Route::post('/items/{item}/transition', [ItemReviewController::class, 'transition'])->name('items.transition');
         Route::post('/items/{item}/ip-clearance', [ItemReviewController::class, 'ipClearance'])->name('items.ip-clearance');
+        Route::post('/items/{item}/ip-clearance/{entry}/void', [ItemReviewController::class, 'voidIpClearance'])->whereNumber('entry')->name('items.ip-clearance.void');
         Route::post('/items/{item}/language', [ItemReviewController::class, 'language'])->name('items.language');
         Route::get('/notes', NotesController::class)->name('notes');
     });

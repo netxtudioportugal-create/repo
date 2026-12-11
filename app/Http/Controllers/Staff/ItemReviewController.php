@@ -126,6 +126,17 @@ class ItemReviewController extends Controller
         return redirect()->route('staff.items.show', $item)->with('status', "{$item->code}: IP clearance {$data['decision']} recorded.");
     }
 
+    /** Voids an IP clearance entry recorded in error (admin). */
+    public function voidIpClearance(Request $request, Item $item, int $entry, ItemWorkflow $workflow)
+    {
+        $data = $request->validate(['reason' => ['required', 'string', 'max:500']]);
+        $record = \App\Models\IpClearance::where('item_id', $item->id)->findOrFail($entry);
+
+        $workflow->voidIpClearance($record, $request->user(), $data['reason']);
+
+        return redirect()->route('staff.items.show', $item)->with('status', "{$item->code}: IP clearance entry {$entry} voided.");
+    }
+
     /** A language reviewer's decision on the current record of one locale. */
     public function language(Request $request, Item $item, LanguageReview $review)
     {

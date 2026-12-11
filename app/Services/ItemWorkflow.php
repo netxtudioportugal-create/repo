@@ -118,6 +118,40 @@ class ItemWorkflow
         });
     }
 
+    /**
+     * Voids an IP clearance entry recorded in error. Admin only, with a reason.
+     * The entry stays in the history; it is not a "not cleared" decision. The
+     * item's IP clearance goes back to its latest valid decision on the current
+     * master, or to pending when there is none.
+     */
+    public function voidIpClearance(IpClearance $entry, User $by, string $reason): IpClearance
+    {
+        if ($by->isReadOnly() || ! $by->hasRole('admin')) {
+            throw new AuthorizationException('Only admin can void an IP clearance entry.');
+        }
+        if ($entry->isVoid()) {
+            throw ValidationException::withMessages(['entry' => 'This entry is already void.']);
+        }
+        if (trim($reason) === '') {
+            throw ValidationException::withMessages(['reason' => 'Say why the entry is void.']);
+        }
+
+        return DB::transaction(function () use ($entry, $by, $reason) {
+            $entry->update([
+                'voided_at' => now(),
+                'voided_by' => $by->id,
+                'voided_by_name' => $by->name,
+                'void_reason' => trim($reason),
+            ]);
+
+            $item = $entry->item()->first();
+            $item->load('ipClearances');
+            $item->update(['ip_clearance' => $item->currentIpClearance()?->decision ?? 'pending']);
+
+            return $entry;
+        });
+    }
+
     private function move(Item $item, ItemStatus $to, User $by, ?string $note): Item
     {
         return DB::transaction(function () use ($item, $to, $by, $note) {
