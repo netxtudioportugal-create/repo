@@ -15,6 +15,30 @@
         Changing a master’s text creates a new revision and sends it back to draft. A higher master version turns the language records made from the older one stale.
     </p>
 
+    @if (auth()->user()->hasRole('admin') && ! auth()->user()->isReadOnly())
+        <section class="card">
+            <h2>Export for IP review</h2>
+            <form method="GET" action="{{ route('staff.exports.ip-review') }}">
+                <div class="row">
+                    @foreach (\App\Services\IpReviewExport::DOMAINS as $d)
+                        <label class="check"><input type="checkbox" name="domains[]" value="{{ $d }}" @checked(in_array($d, \App\Services\IpReviewExport::DEFAULT_DOMAINS, true))> <span>Domain {{ $d }}</span></label>
+                    @endforeach
+                </div>
+                <button class="btn" type="submit">Download CSV</button>
+            </form>
+            <p class="muted small">
+                Items in use only (retired items are left out): English text, sources, fairness and IP clearance on the current master,
+                content_hash (the one IP and fairness decisions are tied to) and text_sha256 (recomputable from the text).
+                Confidential: unreleased items. Each download is logged.
+            </p>
+            @if ($exports->isNotEmpty())
+                <p class="muted small">Last exports:
+                    {{ $exports->map(fn ($e) => \Illuminate\Support\Carbon::parse($e->created_at)->format('Y-m-d H:i').' UTC, '.$e->exported_by.' ('.$e->channel.'), '.$e->domains.', '.$e->item_count.' items, file sha256 '.substr($e->file_sha256, 0, 12).($e->hashes_match ? '' : ', HASH MISMATCH'))->join('; ') }}
+                </p>
+            @endif
+        </section>
+    @endif
+
     <div class="filters">
         <a href="{{ route('staff.items.index') }}" @if (! $status) aria-current="true" @endif>All ({{ $counts->sum() }})</a>
         @foreach (\App\Enums\ItemStatus::cases() as $s)

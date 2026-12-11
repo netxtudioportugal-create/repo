@@ -210,7 +210,7 @@ php artisan items:ip-clearance F-01-001 A-01-001 B-01-001 ... --by=admin@exemplo
 
 Cada decisão fica ligada ao master atual (como a equidade) e nunca é alterada: uma nova decisão é uma nova linha. Se o texto de um master mudar, só esse item volta a `pending`. A liberação (`approved → released`) exige, além do gate aberto, IP `cleared` e equidade aprovada no master atual. Registar a IP clearance não muda o status do item.
 
-**Exportação para a revisão de PI** (só leitura; deixa de fora os itens retirados):
+**Exportação para a revisão de PI** (deixa de fora os itens retirados). Um admin usa o botão "Download CSV" no bloco "Export for IP review" da lista de itens (`/staff/items`), escolhendo os domínios; os outros papéis não veem o botão e recebem 403. Cada exportação, pelo botão ou pelo comando, fica registada em `ip_review_exports` (quem, quando, domínios, n.º de itens, sha256 do ficheiro) e as 5 últimas aparecem por baixo do botão. Pela linha de comandos:
 
 ```bash
 php artisan items:export-ip                       # escreve storage/app/exports/ip-review-<data>.csv (F, A, B, C)

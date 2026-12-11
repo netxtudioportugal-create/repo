@@ -31,7 +31,12 @@ class ItemReviewController extends Controller
 
         $counts = Item::selectRaw('status, count(*) as n')->groupBy('status')->pluck('n', 'status');
 
+        $exports = $request->user()->hasRole('admin') && ! $request->user()->isReadOnly()
+            ? \Illuminate\Support\Facades\DB::table('ip_review_exports')->latest('id')->limit(5)->get()
+            : collect();
+
         return view('staff.items.index', [
+            'exports' => $exports,
             'items' => $items,
             'counts' => $counts,
             'status' => $status,
@@ -124,6 +129,31 @@ class ItemReviewController extends Controller
         $workflow->recordIpClearance($item, $request->user(), $data['decision'], $data['reference'], $data['note'] ?? null);
 
         return redirect()->route('staff.items.show', $item)->with('status', "{$item->code}: IP clearance {$data['decision']} recorded.");
+    }
+
+    /**
+     * Admin only: downloads the IP review export (CSV) of the items in use of the
+     * chosen domains. Every download is logged with who, when and the file hash.
+     */
+    public function exportIp(Request $request, \App\Services\IpReviewExport $export)
+    {
+        $user = $request->user();
+        abort_unless($user->hasRole('admin') && ! $user->isReadOnly(), 403, 'Only admin can export items for IP review.');
+
+        $data = $request->validate([
+            'domains' => ['required', 'array', 'min:1'],
+            'domains.*' => [Rule::in(\App\Services\IpReviewExport::DOMAINS)],
+        ]);
+
+        $result = $export->build($data['domains'], $user, 'web');
+
+        return response($result['csv'], 200, [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="'.$result['filename'].'"',
+            'Cache-Control' => 'no-store, private',
+            'X-Items-Exported' => (string) $result['count'],
+            'X-Content-Hashes-Match' => $result['mismatch'] ? 'no' : 'yes',
+        ]);
     }
 
     /** Voids an IP clearance entry recorded in error (admin). */
