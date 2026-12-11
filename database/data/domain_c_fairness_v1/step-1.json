@@ -1,0 +1,330 @@
+{
+  "source": "Signed fairness review packets of Yamile Diaz Yut (Domain C, rounds 1 to 3)",
+  "batch": "domain-c-fairness-v1",
+  "phase": 1,
+  "step": 1,
+  "contains": "18 fairness decisions by Yamile Diaz Yut on the 11 Domain C items in 3 rounds (v1.1, v1.2, v1.3); final decision Approve on all 11.",
+  "fairness": {
+    "reviewer": "Yamile Diaz Yut",
+    "rounds": [
+      {
+        "round": 1,
+        "packet": "Flow_ExamPrep_DomainC_Fairness_Review_Packet_Yamile_FILLABLE_2.pdf",
+        "english_version": "1.1",
+        "signed_by": "Yamile Diaz Yut",
+        "signed_on": "2026-12-04",
+        "independence_confirmed": true,
+        "decisions": [
+          {
+            "item_code": "C-01-001",
+            "task_code": "C.1",
+            "english_version": "1.1",
+            "fingerprint": "447afd555b",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "C-02-001",
+            "task_code": "C.2",
+            "english_version": "1.1",
+            "fingerprint": "af1823625538",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "C-03-001",
+            "task_code": "C.3",
+            "english_version": "1.1",
+            "fingerprint": "e785a685f7af",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "issue",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "revise",
+            "note": "The stem lists the components in the same order as the keyed answer. Present them without revealing the sequence. Also clarify whether the question asks about the trial itself or the sequence through the interval before the next trial."
+          },
+          {
+            "item_code": "C-04-001",
+            "task_code": "C.4",
+            "english_version": "1.1",
+            "fingerprint": "be38bff8bd27",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "issue",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "revise",
+            "note": "The stem does not specify the plan’s next step after the client initiates, so waiting briefly before prompting may also seem defensible. Clarify what the plan directs and make ‘cue’ and ‘prompt’ easy to distinguish"
+          },
+          {
+            "item_code": "C-05-001",
+            "task_code": "C.5",
+            "english_version": "1.1",
+            "fingerprint": "85a8657d64fe",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "C-06-001",
+            "task_code": "C.6",
+            "english_version": "1.1",
+            "fingerprint": "8a0506757e2b",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "issue",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "revise",
+            "note": "Option B is easy to eliminate because it never presents the cat picture, even though the target explicitly contrasts the two pictures. Keep both pictures in play and make the error about when praise follows the response."
+          },
+          {
+            "item_code": "C-07-001",
+            "task_code": "C.7",
+            "english_version": "1.1",
+            "fingerprint": "6c323efde5e4",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "issue",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "revise",
+            "note": "The keyed option echoes ‘least’ from the stem, and the hierarchy is already listed in order. Use parallel action choices without labels such as ‘least intrusive’ and ‘most intrusive.’ Keep the plan and the five second wait clear"
+          },
+          {
+            "item_code": "C-08-001",
+            "task_code": "C.8",
+            "english_version": "1.1",
+            "fingerprint": "2cc7422b6aba",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "C-09-001",
+            "task_code": "C.9",
+            "english_version": "1.1",
+            "fingerprint": "b20006097091",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "C-10-001",
+            "task_code": "C.10",
+            "english_version": "1.1",
+            "fingerprint": "3242f8adbaee",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "issue",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "revise",
+            "note": "The stem repeats the performance criterion and directly states which response earns reinforcement next. Shorten the stem and keep the rule for advancing, but have the candidate apply it to determine the next approximation"
+          },
+          {
+            "item_code": "C-11-001",
+            "task_code": "C.11",
+            "english_version": "1.1",
+            "fingerprint": "96ca17a3ff52",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "packet": "Flow_ExamPrep_DomainC_v1.2_Fairness_ReReview.pdf",
+        "english_version": "1.2",
+        "signed_by": "Yamile Diaz Yut",
+        "signed_on": "2026-12-04",
+        "independence_confirmed": true,
+        "decisions": [
+          {
+            "item_code": "C-03-001",
+            "task_code": "C.3",
+            "english_version": "1.2",
+            "fingerprint": null,
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "issue",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "revise",
+            "note": "The full sequence is no longer given away. However, the stem explicitly says to start with the instruction, and B is the only option that starts with a prompt. B can be eliminated without knowing the procedure. Keep the boundary before the next instruction, but revise B so the error is in the sequence rather than its opening word."
+          },
+          {
+            "item_code": "C-04-001",
+            "task_code": "C.4",
+            "english_version": "1.2",
+            "fingerprint": null,
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "C-06-001",
+            "task_code": "C.6",
+            "english_version": "1.2",
+            "fingerprint": null,
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "C-07-001",
+            "task_code": "C.7",
+            "english_version": "1.2",
+            "fingerprint": null,
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "C-10-001",
+            "task_code": "C.10",
+            "english_version": "1.2",
+            "fingerprint": null,
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "issue",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "revise",
+            "note": "D no longer echoes the phrase 'next approximation.' The stem still states '4 of 5 consecutive trials' twice and repeats the timing of the next trial. State the decision rule and the observation once each without duplicating the phrasing. Keep the order of the approximations and do not name the one to reinforce."
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "packet": "Flow_ExamPrep_DomainC_v1.3_Fairness_ReReview_Packet_Yamile_FILLABLE.pdf",
+        "english_version": "1.3",
+        "signed_by": "Yamile Diaz Yut",
+        "signed_on": "2026-12-04",
+        "independence_confirmed": true,
+        "decisions": [
+          {
+            "item_code": "C-03-001",
+            "task_code": "C.3",
+            "english_version": "1.3",
+            "fingerprint": null,
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "C-10-001",
+            "task_code": "C.10",
+            "english_version": "1.3",
+            "fingerprint": null,
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          }
+        ]
+      }
+    ]
+  }
+}

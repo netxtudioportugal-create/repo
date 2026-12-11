@@ -15,7 +15,7 @@
     <p class="muted">
         Master version {{ $item->master_version }} (content revision {{ $item->version }}).
         Domain {{ $item->domain->code }} ({{ $item->domain->name('en-US') }}).
-        Task {{ $item->task ? $item->task->code.' – '.$item->task->label('en-US') : 'not mapped yet' }}.
+        Task {{ $item->task ? $item->task->code.' ('.$item->task->label('en-US').')' : 'not mapped yet' }}.
         @if ($item->source_ref) Source: {{ $item->authority_source ?? 'RBT Ethics Code (2.0)' }}, {{ $item->source_ref }}@if ($item->source_checked_on), checked {{ $item->source_checked_on->toDateString() }}@endif. @endif
         Keyed option: <span class="keyed">{{ $key }}</span>.
         @if ($item->target_misconception) Target misconception: {{ $item->target_misconception }}. @endif
@@ -42,7 +42,7 @@
             <form method="POST" action="{{ route('staff.items.transition', $item) }}">
                 @csrf
                 <input type="hidden" name="version" value="{{ $item->version }}">
-                <label class="field"><span>Note (required when sending back)</span><textarea name="note">{{ old('note') }}</textarea></label>
+                <label class="field"><span>Note (required when sending back or retiring)</span><textarea name="note">{{ old('note') }}</textarea></label>
                 <div class="row">
                     @if ($user->hasRole($step[1]))
                         <button class="btn" name="direction" value="forward">{{ $step[2] }} (v{{ $item->version }})</button>
@@ -51,6 +51,9 @@
                     @endif
                     @if ($item->status->canReturnToDraft())
                         <button class="btn ghost" name="direction" value="draft">Send back to draft</button>
+                    @endif
+                    @if ($user->hasRole('admin') && $step[0] !== \App\Enums\ItemStatus::Retired)
+                        <button class="btn ghost" name="direction" value="retire">Retire item</button>
                     @endif
                 </div>
             </form>
@@ -80,13 +83,17 @@
                             @if ($t->language_notes)<br>{{ $t->language_notes }}@endif
                         </p>
                     @endunless
-                    <p>{{ $t->stem }}</p>
-                    <ol type="A">
-                        @foreach ($t->options as $label => $text)
-                            <li @class(['keyed' => $label === $key])>{{ $text }}</li>
-                        @endforeach
-                    </ol>
-                    <p class="small"><strong>Rationale.</strong> {{ $t->rationale }}</p>
+                    @if ($t->isRationaleOnly())
+                        <p class="muted small" lang="en">Rationales only (Mirror Mode): candidates see the English question and options, and these rationales.</p>
+                    @else
+                        <p>{{ $t->stem }}</p>
+                        <ol type="A">
+                            @foreach ($t->options as $label => $text)
+                                <li @class(['keyed' => $label === $key])>{{ $text }}</li>
+                            @endforeach
+                        </ol>
+                    @endif
+                    <p class="small"><strong>Rationale{{ $t->isRationaleOnly() ? ' ('.$key.')' : '' }}.</strong> {{ $t->rationale }}</p>
                     @foreach ($t->option_rationales ?? [] as $label => $why)
                         <p class="small"><strong>{{ $label }}.</strong> {{ $why }}</p>
                     @endforeach
@@ -120,6 +127,82 @@
             </section>
         @endforeach
     </div>
+
+    <section class="card" style="margin-top:14px">
+        <h2>IP clearance</h2>
+        @php $currentIp = $item->currentIpClearance(); @endphp
+        @if ($currentIp)
+            <p><span class="pill {{ $currentIp->decision === 'cleared' ? 'approved' : 'stale' }}">Current master (master version {{ $item->master_version }}, revision {{ $item->version }}): {{ str_replace('_', ' ', $currentIp->decision) }}</span></p>
+        @else
+            <p><span class="pill">Pending: no decision on master version {{ $item->master_version }}, revision {{ $item->version }}</span></p>
+        @endif
+        @foreach ($item->ipClearances->reverse() as $c)
+            <p class="small">
+                @if ($c->isVoid())
+                    <span class="pill stale">VOID</span> <s>{{ str_replace('_', ' ', ucfirst($c->decision)) }}</s> by {{ $c->decided_by_name }}, {{ $c->created_at?->format('Y-m-d') }}
+                    · voided by {{ $c->voided_by_name }}, {{ $c->voided_at->format('Y-m-d') }}: {{ $c->void_reason }}. Not a decision.
+                @else
+                    <strong>{{ str_replace('_', ' ', ucfirst($c->decision)) }}</strong> by {{ $c->decided_by_name }}, {{ $c->created_at?->format('Y-m-d') }}
+                    · {{ $c->coversCurrentMaster($item) ? 'on the current master' : "on master version {$c->master_version}, revision {$c->item_version} (earlier master; does not cover the current text)" }}
+                @endif
+                <br><span class="muted">Entry {{ $c->id }}. Reference: {{ $c->reference }}@if ($c->note). {{ $c->note }}@endif</span>
+                @if (! $c->isVoid() && $user->hasRole('admin') && ! $user->isReadOnly())
+                    <form method="POST" action="{{ route('staff.items.ip-clearance.void', [$item, $c->id]) }}" class="row">
+                        @csrf
+                        <input name="reason" required maxlength="500" placeholder="Why this entry is void (recorded in error)">
+                        <button class="btn ghost">Void entry {{ $c->id }}</button>
+                    </form>
+                @endif
+            </p>
+        @endforeach
+        @if ($user->hasRole('admin') && ! $user->isReadOnly() && $item->status !== \App\Enums\ItemStatus::Retired)
+            <form method="POST" action="{{ route('staff.items.ip-clearance', $item) }}">
+                @csrf
+                <input type="hidden" name="version" value="{{ $item->version }}">
+                <label class="field"><span>Reference (document or record the decision rests on)</span><input name="reference" required maxlength="255"></label>
+                <label class="field"><span>Note</span><textarea name="note"></textarea></label>
+                <div class="row">
+                    <button class="btn ghost" name="decision" value="cleared">Record IP cleared (v{{ $item->version }})</button>
+                    <button class="btn ghost" name="decision" value="not_cleared">Record not cleared</button>
+                </div>
+            </form>
+        @endif
+        @if ($item->status === \App\Enums\ItemStatus::Approved && ($blockers = $item->releaseBlockers()))
+            <p class="small"><strong>Release blocked:</strong> {{ implode(' ', $blockers) }}</p>
+        @endif
+        <p class="muted small">Admin only. A decision covers only the master it was taken on. An entry recorded in error is voided, not changed: it stays in the history and is not a decision. Release needs IP cleared and fairness approved, both on the current master.</p>
+    </section>
+
+    <section class="card" style="margin-top:14px">
+        <h2>Fairness review</h2>
+        @php $currentFairness = $item->currentFairnessReview(); @endphp
+        @if ($currentFairness)
+            <p><span class="pill approved">Current master (master version {{ $item->master_version }}, revision {{ $item->version }}): {{ ucfirst($currentFairness->decision) }}</span></p>
+        @elseif ($item->fairnessReviews->isNotEmpty())
+            <p><span class="pill stale">Fairness review needed: no decision on master version {{ $item->master_version }}, revision {{ $item->version }}</span></p>
+        @endif
+        @forelse ($item->fairnessReviews as $f)
+            <p class="small">
+                <strong>Round {{ $f->round }}, English v{{ $f->english_version }}: {{ ucfirst($f->decision) }}</strong>
+                @if ($f->coversCurrentMaster($item))
+                    · on the current master
+                @elseif ($f->master_version !== null)
+                    · on master version {{ $f->master_version }}, revision {{ $f->item_version }} (earlier master; does not cover the current text)
+                @else
+                    · on a text that never reached staging (history)
+                @endif
+                <br>
+                ({{ $f->reviewer }}, {{ $f->reviewed_on->toDateString() }}@if ($f->fingerprint), fingerprint {{ $f->fingerprint }}@endif).
+                @php $issues = collect($f->checks)->filter(fn ($v) => $v === 'issue')->keys(); @endphp
+                {{ $issues->isEmpty() ? 'All six checks OK.' : 'Issue: '.$issues->map(fn ($k) => \App\Models\FairnessReview::CHECKS[$k])->join('; ').'.' }}
+                @if ($f->note)<br><span class="muted">{{ $f->note }}</span>@endif
+                <br><span class="muted">From {{ $f->packet }}.</span>
+            </p>
+        @empty
+            <p class="muted">No fairness decision recorded.</p>
+        @endforelse
+        <p class="muted small">Recorded from signed packets. A decision covers only the master it was taken on; when the master changes, this item needs a new fairness decision. Recording a decision does not change the item's status.</p>
+    </section>
 
     <div class="tr-grid" style="margin-top:14px">
         <section class="card">

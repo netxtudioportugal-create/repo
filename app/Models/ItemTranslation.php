@@ -18,7 +18,7 @@ class ItemTranslation extends Model
 {
     protected $fillable = [
         'item_id', 'locale', 'version', 'source_master_version', 'stem', 'options', 'rationale', 'option_rationales',
-        'language_status', 'language_reviewer', 'language_reviewed_on', 'language_notes', 'status_set_by', 'import_sequence',
+        'language_status', 'language_reviewer', 'language_reviewed_on', 'language_notes', 'status_set_by', 'import_sequence', 'status_source',
     ];
 
     protected function casts(): array
@@ -43,8 +43,20 @@ class ItemTranslation extends Model
         return $this->belongsTo(User::class, 'status_set_by');
     }
 
+    /**
+     * Set only on the in-memory text Item::contentFor builds for a rationale-only
+     * record: the stem and options in it are the English master's. Never saved.
+     */
+    public bool $questionInEnglish = false;
+
     public function isStale(): bool
     {
         return $this->language_status === LanguageStatus::Stale;
+    }
+
+    /** Rationale-only record (Mirror Mode): no stem and no options of its own. */
+    public function isRationaleOnly(): bool
+    {
+        return $this->locale !== config('examprep.fallback_locale') && $this->stem === null;
     }
 }

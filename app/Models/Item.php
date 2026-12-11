@@ -63,6 +63,66 @@ class Item extends Model
         return $this->hasMany(ItemVersion::class)->orderByDesc('version');
     }
 
+    public function fairnessReviews(): HasMany
+    {
+        return $this->hasMany(FairnessReview::class)->orderBy('round');
+    }
+
+    /**
+     * The review state shown to staff: status, and where BCBA review, fairness
+     * and IP clearance stand on the current master. Values are keys of
+     * lang app.state.
+     */
+    public function reviewState(): array
+    {
+        $this->loadMissing('fairnessReviews', 'ipClearances');
+
+        return [
+            'status' => $this->status->value,
+            // BCBA review is entered in staging through the status flow.
+            'bcba' => in_array($this->status, [ItemStatus::Draft, ItemStatus::BcbaReview], true) ? 'pending' : 'done',
+            'fairness' => $this->currentFairnessReview()?->decision ?? 'pending',
+            'ip' => $this->currentIpClearance()?->decision ?? 'pending',
+        ];
+    }
+
+    public function ipClearances(): HasMany
+    {
+        return $this->hasMany(IpClearance::class)->orderBy('id');
+    }
+
+    /** The latest IP clearance decision on this item's current master, or null if there is none. */
+    public function currentIpClearance(): ?IpClearance
+    {
+        return $this->ipClearances->filter(fn (IpClearance $c) => $c->coversCurrentMaster($this))->last();
+    }
+
+    /**
+     * What still stops this item from being released, apart from its status and
+     * the release gate: empty when IP is cleared and fairness approved, both on
+     * the current master.
+     */
+    public function releaseBlockers(): array
+    {
+        $this->loadMissing('ipClearances', 'fairnessReviews');
+        $blockers = [];
+
+        if ($this->currentIpClearance()?->decision !== 'cleared') {
+            $blockers[] = 'IP clearance is not recorded as cleared on the current master.';
+        }
+        if ($this->currentFairnessReview()?->decision !== 'approve') {
+            $blockers[] = 'No fairness approval on the current master.';
+        }
+
+        return $blockers;
+    }
+
+    /** The latest fairness decision taken on this item's current master, or null if it needs one. */
+    public function currentFairnessReview(): ?FairnessReview
+    {
+        return $this->fairnessReviews->filter(fn (FairnessReview $f) => $f->coversCurrentMaster($this))->sortBy('round')->last();
+    }
+
     public function statusChanges(): HasMany
     {
         return $this->hasMany(ItemStatusChange::class)->latest('id');
@@ -89,14 +149,26 @@ class Item extends Model
      * Content for the locale, falling back to English. Second value: is it a
      * fallback? A stale language record is never shown: its labels and wording
      * may no longer match the master, so English is shown with the pending note.
+     *
+     * A rationale-only record (Mirror Mode) is shown as the English stem and
+     * options with its own rationales; questionInEnglish is set on that text.
      */
     public function contentFor(string $locale): array
     {
         $current = $this->currentTranslations();
         $hit = $current->get($locale);
+        $english = $current->get(config('examprep.fallback_locale'));
 
-        return $hit && ! $hit->isStale()
-            ? [$hit, false]
-            : [$current->get(config('examprep.fallback_locale')), true];
+        if (! $hit || $hit->isStale()) {
+            return [$english, true];
+        }
+        if (! $hit->isRationaleOnly()) {
+            return [$hit, false];
+        }
+
+        $text = (clone $hit)->forceFill(['stem' => $english?->stem, 'options' => $english?->options]);
+        $text->questionInEnglish = true;
+
+        return [$text, false];
     }
 }

@@ -10,6 +10,8 @@
     $isLast = $index === $count;
     $locale = app()->getLocale();
     $contentLang = $fallback ? config('examprep.fallback_locale') : $locale;
+    // Mirror Mode: the question and options are the English master's; the rationales are in $contentLang.
+    $questionLang = $content->questionInEnglish ? config('examprep.fallback_locale') : $contentLang;
 @endphp
 
 @section('content')
@@ -43,17 +45,17 @@
                 @foreach (config('examprep.locales') as $code => $meta)
                     <a href="{{ route('staff.items.preview', [$item, 'locale' => $code, 'reveal' => $revealed ? 1 : null]) }}" @if ($code === $previewLocale) aria-current="true" @endif>{{ $code }}</a>@if (! $loop->last) · @endif
                 @endforeach
-                — <a href="{{ route('staff.items.preview', [$item, 'locale' => $previewLocale, 'reveal' => $revealed ? null : 1]) }}">{{ $revealed ? 'Hide answer' : 'Show answer screen' }}</a>
-                — <a href="{{ route('staff.items.show', $item) }}">Back to item</a>
+                · <a href="{{ route('staff.items.preview', [$item, 'locale' => $previewLocale, 'reveal' => $revealed ? null : 1]) }}">{{ $revealed ? 'Hide answer' : 'Show answer screen' }}</a>
+                · <a href="{{ route('staff.items.show', $item) }}">Back to item</a>
             </span>
         </div>
     @endif
 
     <form method="POST" action="{{ in_array($mode, ['review', 'preview'], true) ? '#' : route('practice.answer', [$session, $si->position]) }}">
         @csrf
-        <p class="stem" lang="{{ $contentLang }}">{{ $content->stem }}</p>
+        <p class="stem" lang="{{ $questionLang }}">{{ $content->stem }}</p>
 
-        <ul class="opts" lang="{{ $contentLang }}">
+        <ul class="opts" lang="{{ $questionLang }}">
             @foreach ($order as $i => $canon)
                 @php
                     $cls = '';
@@ -126,10 +128,17 @@
     @endif
 
     <p class="meta">
-        @if ($staffView && $item->task)
-            {{ __('app.itemMeta2', ['id' => $item->code, 'v' => $si->item_version, 'task' => $item->task->code, 'label' => $item->task->label()]) }}
-        @elseif ($staffView)
-            {{ __('app.itemMeta', ['id' => $item->code]) }}
+        @if ($staffView)
+            @php $rs = $item->reviewState(); @endphp
+            {{ $item->task
+                ? __('app.itemMetaStaff', ['id' => $item->code, 'v' => $si->item_version, 'task' => $item->task->code, 'label' => $item->task->label()])
+                : __('app.itemMetaStaffNoTask', ['id' => $item->code, 'v' => $si->item_version]) }}
+            {{ __('app.reviewState', [
+                'status' => __('app.state.'.$rs['status']),
+                'bcba' => __('app.state.'.$rs['bcba']),
+                'fairness' => __('app.state.'.$rs['fairness']),
+                'ip' => __('app.state.'.$rs['ip']),
+            ]) }}
         @else
             {{ __('app.itemMetaPublic', ['id' => $item->code, 'v' => $si->item_version]) }}
         @endif

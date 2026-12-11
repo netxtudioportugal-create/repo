@@ -24,7 +24,9 @@ use RuntimeException;
  * Masters
  * - Natural key: item_code. master_version is declared by the file.
  * - New master: created as draft. An import never sets another status, and
- *   never sets a review, release or BCBA field.
+ *   never sets a review, release or BCBA field. When the text changes, it
+ *   only resets: status back to draft and IP clearance back to pending,
+ *   because neither decision covers the new text.
  * - Changed text: the content revision rises, a snapshot is stored and the
  *   item goes back to draft, because a reviewed text is not the text that
  *   would be shown.
@@ -33,6 +35,8 @@ use RuntimeException;
  * - Changed text with the same master_version is refused while live language
  *   records exist for it: raise master_version so they turn stale.
  * - Lower master_version than the one stored: skipped (an older step re-run).
+ * - Retired item: skipped, with its language records. An import never
+ *   brings a retired item back.
  *
  * Steps
  * - A file may carry a "step" number. A row from a lower step than the last
@@ -48,6 +52,11 @@ use RuntimeException;
  * - An approved text is never changed in place: import it as a new version.
  * - A status set by a reviewer role is never overwritten by an import.
  * - Lower source_master_version than the one stored: skipped.
+ * - Mirror Mode: a language row may leave the stem and all four option texts
+ *   blank and translate the rationales only. Candidates then see the English
+ *   question and options with the rationales in their language. It is all or
+ *   nothing: a row that leaves only some of them blank is refused, and blanks
+ *   are never filled with English.
  */
 class ItemImporter
 {
@@ -152,6 +161,11 @@ class ItemImporter
             return;
         }
 
+        if ($item->status === ItemStatus::Retired) {
+            $report['masters']['skipped'][] = "{$code} (retired; an import never brings a retired item back)";
+
+            return;
+        }
         if ($version < $item->master_version) {
             $report['masters']['skipped'][] = "{$code} (file has master_version {$version}, stored is {$item->master_version})";
 
@@ -177,7 +191,8 @@ class ItemImporter
         $from = $item->status->value;
         $item->fill($meta + ['master_version' => $version]);
         if ($textChanged) {
-            $item->fill($content + ['version' => $item->version + 1, 'status' => ItemStatus::Draft]);
+            // New text: review restarts, and IP clearance no longer covers it.
+            $item->fill($content + ['version' => $item->version + 1, 'status' => ItemStatus::Draft, 'ip_clearance' => 'pending']);
         }
         $dirty = $item->isDirty();
         $item->fill(['import_sequence' => $this->step ?? $item->import_sequence])->save();
@@ -186,6 +201,13 @@ class ItemImporter
             $this->writeMasterText($item, $row, $hash, $from, 'Content changed on import; review restarts');
         } elseif ($raised) {
             $item->translations()->where('locale', config('examprep.fallback_locale'))->update(['source_master_version' => $version]);
+        }
+
+        // Notes on the English row (locked text revision, fingerprint) are not part of the text.
+        if (! $textChanged && array_key_exists('language_notes', $row)) {
+            $dirty = $item->translations()->where('locale', config('examprep.fallback_locale'))
+                ->where(fn ($q) => $q->whereNull('language_notes')->orWhere('language_notes', '!=', $row['language_notes'] ?? ''))
+                ->update(['language_notes' => $row['language_notes']]) > 0 || $dirty;
         }
 
         if ($raised) {
@@ -213,7 +235,10 @@ class ItemImporter
     {
         $item->translations()->updateOrCreate(
             ['locale' => config('examprep.fallback_locale'), 'version' => 1],
-            $this->text($row, $item->getAttribute('key')) + ['source_master_version' => $item->master_version],
+            $this->text($row, $item->getAttribute('key')) + [
+                'source_master_version' => $item->master_version,
+                'language_notes' => $row['language_notes'] ?? null,
+            ],
         );
 
         ItemVersion::create([
@@ -239,6 +264,11 @@ class ItemImporter
 
         if (! $item) {
             $this->errors[$id][] = 'The English master is not imported yet. Import the masters first.';
+
+            return;
+        }
+        if ($item->status === ItemStatus::Retired) {
+            $report['languages']['skipped'][] = "{$id} (item retired)";
 
             return;
         }
@@ -301,8 +331,11 @@ class ItemImporter
 
         $record->fill($text + ['source_master_version' => $source]);
 
-        // A reviewer's decision stands. So does stale on a record that is still behind the master.
-        $keepStatus = $record->status_set_by !== null || ($record->isStale() && $source < $item->master_version);
+        // A reviewer's decision stands, and so does a documented review recorded by a
+        // corrections file. So does stale on a record that is still behind the master.
+        $keepStatus = $record->status_set_by !== null
+            || $record->status_source !== null
+            || ($record->isStale() && $source < $item->master_version);
         if (! $keepStatus) {
             $record->fill($status);
         }
@@ -316,14 +349,19 @@ class ItemImporter
         return $this->step !== null && $applied !== null && $this->step < $applied;
     }
 
-    /** Stem, option texts, key rationale and distractor rationales, in canonical labels. */
+    /**
+     * Stem, option texts, key rationale and distractor rationales, in canonical
+     * labels. A rationale-only (Mirror Mode) language row stores no stem and no
+     * options.
+     */
     private function text(array $row, string $key): array
     {
         $rationales = collect($row['options'])->except($key)->map(fn ($o) => $o['rationale'] ?? null)->filter()->all();
+        $mirror = self::blank($row['stem'] ?? null);
 
         return [
-            'stem' => $row['stem'],
-            'options' => array_map(fn ($o) => $o['text'], $row['options']),
+            'stem' => $mirror ? null : $row['stem'],
+            'options' => $mirror ? null : array_map(fn ($o) => $o['text'], $row['options']),
             'rationale' => $row['options'][$key]['rationale'],
             'option_rationales' => $rationales ?: null,
         ];
@@ -344,8 +382,9 @@ class ItemImporter
             'masters.*.key_concept' => ['nullable', 'string', 'max:255'],
             'masters.*.question_type' => ['nullable', 'string', 'max:20'],
             'masters.*.difficulty_author' => ['nullable', 'integer', 'between:1,5'],
-            'masters.*.authority_source' => ['nullable', 'string', 'max:255'],
-            'masters.*.authority_version' => ['nullable', 'string', 'max:60'],
+            'masters.*.authority_source' => ['nullable', 'string', 'max:2000'],
+            'masters.*.authority_version' => ['nullable', 'string', 'max:255'],
+            'masters.*.language_notes' => ['nullable', 'string'],
             'masters.*.source_checked_on' => ['nullable', 'date_format:Y-m-d'],
             'masters.*.is_rule_dependent' => ['nullable', 'boolean'],
             'masters.*.requires_reverification' => ['nullable', 'boolean'],
@@ -366,9 +405,10 @@ class ItemImporter
             'languages.*.language_reviewer' => ['nullable', 'string', 'max:255', 'required_if:languages.*.language_status,approved'],
             'languages.*.language_reviewed_on' => ['nullable', 'date_format:Y-m-d', 'required_if:languages.*.language_status,approved'],
             'languages.*.language_notes' => ['nullable', 'string'],
-            'languages.*.stem' => ['required', 'string'],
+            // Blank stem and option texts: rationale-only record (Mirror Mode), checked below.
+            'languages.*.stem' => ['present', 'nullable', 'string'],
             'languages.*.options' => ['required', 'array:A,B,C,D', 'size:4'],
-            'languages.*.options.*.text' => ['required', 'string'],
+            'languages.*.options.*.text' => ['nullable', 'string'],
             'languages.*.options.*.rationale' => ['nullable', 'string'],
         ], [
             'masters.*.status.in' => 'An import never sets a status other than draft on a master.',
@@ -400,12 +440,26 @@ class ItemImporter
                     $v->errors()->add("languages.{$i}", "Duplicate item_code + locale + version: {$id}.");
                 }
                 $seen[$id] = true;
+
+                $texts = [$row['stem'] ?? null];
+                foreach (self::LABELS as $label) {
+                    $texts[] = $row['options'][$label]['text'] ?? null;
+                }
+                $blanks = count(array_filter($texts, fn ($t) => self::blank($t)));
+                if ($blanks > 0 && $blanks < count($texts)) {
+                    $v->errors()->add("languages.{$i}", "{$id}: fill the stem and all four option texts, or leave all of them blank for a rationale-only record (Mirror Mode). Blanks are never filled with English.");
+                }
             }
         });
 
         if ($validator->fails()) {
             throw new ValidationException($validator);
         }
+    }
+
+    private static function blank(mixed $text): bool
+    {
+        return $text === null || trim((string) $text) === '';
     }
 
     private function hash(array $row, string $domainCode, string $key, ?string $target): string
@@ -416,6 +470,12 @@ class ItemImporter
         }
 
         return $this->digest($domainCode, $row['task_code'] ?? null, $key, $target, $row['source_standard'] ?? null, $row['stem'], $options);
+    }
+
+    /** The content hash recomputed from the stored master, to check items.content_hash. */
+    public function recomputedHash(Item $item): string
+    {
+        return $this->storedHash($item);
     }
 
     /** The same digest, computed from what is stored for the master. */

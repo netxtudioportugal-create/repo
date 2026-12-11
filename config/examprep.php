@@ -70,13 +70,75 @@ return [
     'items_file' => database_path('data/items.json'),
 
     /*
-    | Ethics Pilot (domain F), all locales: one file per import step. Steps
-    | are run by hand, in order, with pilot:import, so the stale and version
-    | evidence can be recorded between steps.
+    | Content batches imported by hand, one step at a time, with
+    | pilot:import --batch=... --step=..., so the evidence can be recorded
+    | between steps. Each step is one JSON file: step-N.json. A step file
+    | holds either terminology packages or masters and language records.
+    | "domain" is the domain whose items the evidence lists.
     */
     'pilot' => [
-        'path' => database_path('data/ethics_pilot'),
-        'steps' => [3, 4, 5, 6],
+        'default' => 'ethics',
+        'batches' => [
+            'ethics' => [
+                'label' => 'Ethics Pilot (domain F), all locales v2',
+                'path' => database_path('data/ethics_pilot'),
+                'domain' => 'F',
+                'steps' => [3, 4, 5, 6],
+            ],
+            'domain-b' => [
+                'label' => 'Domain B, batch 1, all locales v1',
+                'path' => database_path('data/domain_b_batch1'),
+                'domain' => 'B',
+                'steps' => [1, 2, 3],
+            ],
+            // Step 2 (English masters) from v1, imported 2026-12-02: do not run it again.
+            // Steps 1 (terminology) and 3 (approved translations) from v2.
+            'domain-a' => [
+                'label' => 'Domain A, batches 1 and 2, all locales (step 2 from v1, steps 1 and 3 from v2)',
+                'path' => database_path('data/domain_a'),
+                'domain' => 'A',
+                'steps' => [1, 2, 3],
+            ],
+            // Apply after domain-a steps 1 and 3.
+            'domain-a-a05-correction-v1' => [
+                'label' => 'Domain A, A-05-001 uk-UA and ru-UA option C correction v1',
+                'path' => database_path('data/domain_a_a05_correction_v1'),
+                'domain' => 'A',
+                'steps' => [1],
+            ],
+            // Fairness decisions of Yamile Diaz Yut on the 32 items of Domains F, A
+            // and B (packet signed 2026-11-26).
+            'fairness-f-a-b-v1' => [
+                'label' => 'Fairness decisions on Domains F, A and B (Yamile Diaz Yut, 2026-11-26)',
+                'path' => database_path('data/fairness_f_a_b_v1'),
+                'domain' => null,
+                'steps' => [1],
+            ],
+            // Domain C, batch 1: step 2 (English masters), step 3 (44 rationale-only
+            // translations, Mirror Mode: stem and options blank on purpose, shown
+            // in English). Steps 4 and 5 are items:retire and domain-c-fairness-v1.
+            'domain-c' => [
+                'label' => 'Domain C, batch 1, all locales v1',
+                'path' => database_path('data/domain_c'),
+                'domain' => 'C',
+                'steps' => [2, 3],
+            ],
+            // Fairness decisions of Yamile Diaz Yut on Domain C (3 signed rounds).
+            // Recorded after the Domain C items are imported.
+            'domain-c-fairness-v1' => [
+                'label' => 'Domain C fairness decisions (Yamile Diaz Yut, rounds 1 to 3)',
+                'path' => database_path('data/domain_c_fairness_v1'),
+                'domain' => 'C',
+                'steps' => [1],
+            ],
+            // Corrections to existing language records: no masters, any domain.
+            'ptbr-corrections-v1' => [
+                'label' => 'pt-BR corrections and language approvals v1',
+                'path' => database_path('data/ptbr_corrections_v1'),
+                'domain' => null,
+                'steps' => [1],
+            ],
+        ],
     ],
 
     /*

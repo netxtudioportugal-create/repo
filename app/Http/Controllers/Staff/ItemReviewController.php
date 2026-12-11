@@ -31,7 +31,12 @@ class ItemReviewController extends Controller
 
         $counts = Item::selectRaw('status, count(*) as n')->groupBy('status')->pluck('n', 'status');
 
+        $exports = $request->user()->hasRole('admin') && ! $request->user()->isReadOnly()
+            ? \Illuminate\Support\Facades\DB::table('ip_review_exports')->latest('id')->limit(5)->get()
+            : collect();
+
         return view('staff.items.index', [
+            'exports' => $exports,
             'items' => $items,
             'counts' => $counts,
             'status' => $status,
@@ -41,7 +46,7 @@ class ItemReviewController extends Controller
 
     public function show(Item $item)
     {
-        $item->load('domain', 'task', 'translations', 'versions', 'statusChanges.user');
+        $item->load('domain', 'task', 'translations', 'versions', 'statusChanges.user', 'fairnessReviews', 'ipClearances');
 
         return view('staff.items.show', ['item' => $item, 'key' => $item->getAttribute('key')]);
     }
@@ -87,7 +92,7 @@ class ItemReviewController extends Controller
     public function transition(Request $request, Item $item, ItemWorkflow $workflow)
     {
         $data = $request->validate([
-            'direction' => ['required', Rule::in(['forward', 'draft'])],
+            'direction' => ['required', Rule::in(['forward', 'draft', 'retire'])],
             'note' => ['nullable', 'string', 'max:2000'],
             'version' => ['required', 'integer'],
         ]);
@@ -97,12 +102,69 @@ class ItemReviewController extends Controller
             return back()->withErrors(['status' => 'This item changed while you were reviewing it. Read the new version first.']);
         }
 
-        $data['direction'] === 'forward'
-            ? $workflow->advance($item, $request->user(), $data['note'] ?? null)
-            : $workflow->returnToDraft($item, $request->user(), $data['note'] ?? '');
+        match ($data['direction']) {
+            'forward' => $workflow->advance($item, $request->user(), $data['note'] ?? null),
+            'draft' => $workflow->returnToDraft($item, $request->user(), $data['note'] ?? ''),
+            'retire' => $workflow->retire($item, $request->user(), $data['note'] ?? ''),
+        };
 
         return redirect()->route('staff.items.show', $item)
             ->with('status', "{$item->code} is now: ".$item->fresh()->status->label());
+    }
+
+    /** An admin's IP clearance decision on the item's current master. */
+    public function ipClearance(Request $request, Item $item, ItemWorkflow $workflow)
+    {
+        $data = $request->validate([
+            'decision' => ['required', Rule::in(\App\Models\IpClearance::DECISIONS)],
+            'reference' => ['required', 'string', 'max:255'],
+            'note' => ['nullable', 'string', 'max:2000'],
+            'version' => ['required', 'integer'],
+        ]);
+
+        if ((int) $data['version'] !== $item->version) {
+            return back()->withErrors(['status' => 'This item changed while you were reading it. Read the new version first.']);
+        }
+
+        $workflow->recordIpClearance($item, $request->user(), $data['decision'], $data['reference'], $data['note'] ?? null);
+
+        return redirect()->route('staff.items.show', $item)->with('status', "{$item->code}: IP clearance {$data['decision']} recorded.");
+    }
+
+    /**
+     * Admin only: downloads the IP review export (CSV) of the items in use of the
+     * chosen domains. Every download is logged with who, when and the file hash.
+     */
+    public function exportIp(Request $request, \App\Services\IpReviewExport $export)
+    {
+        $user = $request->user();
+        abort_unless($user->hasRole('admin') && ! $user->isReadOnly(), 403, 'Only admin can export items for IP review.');
+
+        $data = $request->validate([
+            'domains' => ['required', 'array', 'min:1'],
+            'domains.*' => [Rule::in(\App\Services\IpReviewExport::DOMAINS)],
+        ]);
+
+        $result = $export->build($data['domains'], $user, 'web');
+
+        return response($result['csv'], 200, [
+            'Content-Type' => 'text/csv; charset=UTF-8',
+            'Content-Disposition' => 'attachment; filename="'.$result['filename'].'"',
+            'Cache-Control' => 'no-store, private',
+            'X-Items-Exported' => (string) $result['count'],
+            'X-Content-Hashes-Match' => $result['mismatch'] ? 'no' : 'yes',
+        ]);
+    }
+
+    /** Voids an IP clearance entry recorded in error (admin). */
+    public function voidIpClearance(Request $request, Item $item, int $entry, ItemWorkflow $workflow)
+    {
+        $data = $request->validate(['reason' => ['required', 'string', 'max:500']]);
+        $record = \App\Models\IpClearance::where('item_id', $item->id)->findOrFail($entry);
+
+        $workflow->voidIpClearance($record, $request->user(), $data['reason']);
+
+        return redirect()->route('staff.items.show', $item)->with('status', "{$item->code}: IP clearance entry {$entry} voided.");
     }
 
     /** A language reviewer's decision on the current record of one locale. */

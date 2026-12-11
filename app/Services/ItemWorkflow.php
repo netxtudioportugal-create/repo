@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Enums\ItemStatus;
+use App\Models\IpClearance;
 use App\Models\Item;
 use App\Models\ItemStatusChange;
 use App\Models\User;
@@ -32,6 +33,10 @@ class ItemWorkflow
             ]);
         }
 
+        if ($to === ItemStatus::Released && $blockers = $item->releaseBlockers()) {
+            throw ValidationException::withMessages(['status' => 'Cannot release yet. '.implode(' ', $blockers)]);
+        }
+
         return $this->move($item, $to, $by, $note);
     }
 
@@ -50,6 +55,101 @@ class ItemWorkflow
         }
 
         return $this->move($item, ItemStatus::Draft, $by, $note);
+    }
+
+    /**
+     * Takes an item out of use from any status (for example prototype items
+     * replaced by batch content). Admin only, with a note. Retired items are
+     * never shown to candidates or in the staff test view, and an import
+     * never brings them back. Responses already given stay on record.
+     */
+    public function retire(Item $item, User $by, string $note): Item
+    {
+        if ($by->isReadOnly() || ! $by->hasRole('admin')) {
+            throw new AuthorizationException('Only admin can retire an item.');
+        }
+
+        if ($item->status === ItemStatus::Retired) {
+            throw ValidationException::withMessages(['status' => 'This item is already retired.']);
+        }
+
+        if (trim($note) === '') {
+            throw ValidationException::withMessages(['note' => 'Say why the item is retired.']);
+        }
+
+        return $this->move($item, ItemStatus::Retired, $by, $note);
+    }
+
+    /**
+     * Records an IP clearance decision on the item's current master. Admin
+     * only, with the reference of the document the decision rests on. It does
+     * not change the item's status.
+     */
+    public function recordIpClearance(Item $item, User $by, string $decision, string $reference, ?string $note = null): IpClearance
+    {
+        if ($by->isReadOnly() || ! $by->hasRole('admin')) {
+            throw new AuthorizationException('Only admin can record IP clearance.');
+        }
+        if (! in_array($decision, IpClearance::DECISIONS, true)) {
+            throw ValidationException::withMessages(['decision' => 'Decision must be cleared or not_cleared.']);
+        }
+        if (trim($reference) === '') {
+            throw ValidationException::withMessages(['reference' => 'Give the document or record the decision rests on.']);
+        }
+        if ($item->status === ItemStatus::Retired) {
+            throw ValidationException::withMessages(['status' => 'This item is retired.']);
+        }
+
+        return DB::transaction(function () use ($item, $by, $decision, $reference, $note) {
+            $clearance = IpClearance::create([
+                'item_id' => $item->id,
+                'master_version' => $item->master_version,
+                'item_version' => $item->version,
+                'content_hash' => $item->content_hash,
+                'decision' => $decision,
+                'reference' => trim($reference),
+                'note' => $note,
+                'decided_by' => $by->id,
+                'decided_by_name' => $by->name,
+            ]);
+            $item->update(['ip_clearance' => $decision]);
+
+            return $clearance;
+        });
+    }
+
+    /**
+     * Voids an IP clearance entry recorded in error. Admin only, with a reason.
+     * The entry stays in the history; it is not a "not cleared" decision. The
+     * item's IP clearance goes back to its latest valid decision on the current
+     * master, or to pending when there is none.
+     */
+    public function voidIpClearance(IpClearance $entry, User $by, string $reason): IpClearance
+    {
+        if ($by->isReadOnly() || ! $by->hasRole('admin')) {
+            throw new AuthorizationException('Only admin can void an IP clearance entry.');
+        }
+        if ($entry->isVoid()) {
+            throw ValidationException::withMessages(['entry' => 'This entry is already void.']);
+        }
+        if (trim($reason) === '') {
+            throw ValidationException::withMessages(['reason' => 'Say why the entry is void.']);
+        }
+
+        return DB::transaction(function () use ($entry, $by, $reason) {
+            $entry->update([
+                'voided_at' => now(),
+                'voided_by' => $by->id,
+                'voided_by_name' => $by->name,
+                'void_reason' => trim($reason),
+            ]);
+
+            $item = $entry->item()->first();
+            $item->load('ipClearances');
+            $item->update(['ip_clearance' => $item->currentIpClearance()?->decision ?? 'pending']);
+
+            return $entry;
+        });
     }
 
     private function move(Item $item, ItemStatus $to, User $by, ?string $note): Item

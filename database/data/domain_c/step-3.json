@@ -1,0 +1,1286 @@
+{
+  "source": "Flow_ExamPrep_DomainC_Import_All_Locales_v1.xlsx (phase 1, step 3)",
+  "batch": "domain-c",
+  "phase": 1,
+  "step": 3,
+  "contains": "44 language records (pt-BR, es-419, uk-UA, ru-UA x 11), 176 options, source_master_version 1, all approved with reviewer and date. Rationales only (Plan v1.2, Mirror Mode): stem and option text are blank on purpose; candidates see the English question and options with the rationales in their language.",
+  "masters": [],
+  "languages": [
+    {
+      "item_code": "C-01-001",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04 (corrections applied word for word); rationales only (Mirror Mode), stem and options shown in English; English v1.1, content hash e3a5b67824e6",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Chamar a pausa de algo que o cliente recebe não muda o que aconteceu: a tarefa foi removida, não acrescentada. O reforçamento positivo exige que um estímulo seja apresentado após a resposta."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Reforçamento negativo é uma resposta seguida da remoção de um estímulo, com aumento da frequência futura dessa resposta. Os materiais da atividade de classificação são removidos após cada pedido, e os pedidos aumentam."
+        },
+        "C": {
+          "text": null,
+          "rationale": "A punição diminui a frequência futura da resposta. Os pedidos aumentaram, então a remoção dos materiais não funcionou como punição."
+        },
+        "D": {
+          "text": null,
+          "rationale": "A punição diminui a frequência futura da resposta, e o enunciado descreve um aumento. A tarefa volta depois da pausa, não depois do pedido."
+        }
+      }
+    },
+    {
+      "item_code": "C-02-001",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04; rationales only (Mirror Mode), stem and options shown in English; English v1.1, content hash 8f902d145224",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "O elogio apresentado sozinho não é pareado com o reforçador estabelecido. Apresentá-lo muitas vezes, sem o carrinho, não executa o procedimento de pareamento."
+        },
+        "B": {
+          "text": null,
+          "rationale": "O elogio dado depois de o carrinho ter sido retirado não é apresentado antes nem junto com o reforçador, então não é pareado com ele."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Substituir o carrinho pelo elogio trata o elogio como se ele já funcionasse como reforçador. Isso não foi demonstrado; o plano determina primeiro o pareamento."
+        },
+        "D": {
+          "text": null,
+          "rationale": "O pareamento apresenta o estímulo neutro imediatamente antes ou ao mesmo tempo que um reforçador já estabelecido. O pareamento repetido nessa ordem é o que pode fazer o elogio passar a funcionar como reforçador condicionado."
+        }
+      }
+    },
+    {
+      "item_code": "C-03-001",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04; rationales only (Mirror Mode), stem and options shown in English; English v1.3, content hash ce1f17320cca",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Uma consequência programada apresentada antes da resposta não depende dessa resposta, então não pode reforçá-la."
+        },
+        "B": {
+          "text": null,
+          "rationale": "A consequência vem depois da resposta da qual depende, antes de começar o intervalo entre tentativas. Apresentá-la depois do intervalo a separa da resposta."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Com atraso de dica de 0 segundo, a dica vem logo após a instrução, antes da resposta do cliente. A consequência vem depois da resposta da qual depende, e o intervalo entre tentativas vem por último, separando esta tentativa da próxima instrução."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Uma dica dada depois da resposta não pode ajudar a evocar essa resposta, e o intervalo entre tentativas vem depois da consequência, no fim da sequência."
+        }
+      }
+    },
+    {
+      "item_code": "C-04-001",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04; rationales only (Mirror Mode), stem and options shown in English; English v1.2, content hash 623699caa3e1",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "No ensino incidental, a iniciativa do cliente é a oportunidade de ensino. Neste plano, o RBT dá uma breve oportunidade para o cliente dizer “ball”, apresenta um modelo da palavra uma vez se o cliente não a disser e depois entrega a bola. O RBT entrega a bola mesmo que o cliente não diga a palavra depois do modelo, para que a oportunidade continue breve e o gesto de alcançar ainda produza a bola."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Entregar a bola na hora dá o item sem uma oportunidade para a resposta-alvo, e a oportunidade passa sem ensino. Praticar mais tarde separa a resposta do momento em que o cliente estendeu a mão para o item."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Passar para tentativas na mesa substitui a oportunidade criada pelo cliente por uma sessão estruturada, o que não é o procedimento de ensino incidental do plano."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Manter a bola fora de alcance até o cliente dizer a palavra sem modelo prolonga a espera e exige a resposta sem ajuda. O plano dá uma breve oportunidade, apresenta um modelo da palavra uma vez se necessário e depois entrega a bola."
+        }
+      }
+    },
+    {
+      "item_code": "C-05-001",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04; rationales only (Mirror Mode), stem and options shown in English; English v1.1, content hash 5041d86a455b",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Ensinar o primeiro passo enquanto o RBT completa os demais é encadeamento para frente, não encadeamento para trás."
+        },
+        "B": {
+          "text": null,
+          "rationale": "No encadeamento para trás, os passos são ensinados a partir do último. Na primeira fase, o RBT completa todos os passos anteriores e o cliente completa o passo final, que é seguido diretamente pelo reforçamento."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Trabalhar todos os passos da análise de tarefas em cada sessão é encadeamento de tarefa total, não encadeamento para trás."
+        },
+        "D": {
+          "text": null,
+          "rationale": "O cliente completar os dois últimos passos pertence a uma fase posterior do encadeamento para trás, depois de atingido o critério para o passo final. Não é a primeira fase."
+        }
+      }
+    },
+    {
+      "item_code": "C-06-001",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04; rationales only (Mirror Mode), stem and options shown in English; English v1.2, content hash eaa6c10321eb",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Reforçar a resposta com qualquer uma das figuras faz das duas figuras ocasiões para reforçamento, então a resposta não fica sob o controle da figura do cachorro."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Isso inverte o plano: dizer “dog” é reforçado com a figura do gato, e não com a figura do cachorro. Esse arranjo não ensina a discriminação especificada no plano."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Esse arranjo nunca reforça dizer “dog” quando a figura do cachorro é mostrada, então não fortalece a resposta na presença do SD."
+        },
+        "D": {
+          "text": null,
+          "rationale": "O treino discriminativo reforça uma resposta na presença do estímulo discriminativo (SD) e não reforça a mesma resposta na presença do estímulo delta (S-delta). Aqui, a figura do cachorro é o SD e a figura do gato é o S-delta."
+        }
+      }
+    },
+    {
+      "item_code": "C-07-001",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04; rationales only (Mirror Mode), stem and options shown in English; English v1.2, content hash 263c149b9abf",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Guiar os braços do cliente é uma dica física, a mais intrusiva das três dicas deste plano. Começar por ela é a ordem usada nas dicas do maior para o menor nível de ajuda."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Mostrar os passos é uma dica por modelação. Ela é mais intrusiva do que a dica gestual, então, nas dicas do menor para o maior nível de ajuda, começar por ela pula a primeira dica."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Nas dicas do menor para o maior nível de ajuda, o RBT começa pela dica menos intrusiva e só passa para uma dica mais intrusiva se a resposta ainda não ocorrer. Das três dicas deste plano, a dica gestual (apontar) é a menos intrusiva."
+        },
+        "D": {
+          "text": null,
+          "rationale": "A oportunidade de resposta independente já passou. Repetir a instrução sem dica não é o próximo passo nas dicas do menor para o maior nível de ajuda."
+        }
+      }
+    },
+    {
+      "item_code": "C-08-001",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04 (corrections applied word for word); rationales only (Mirror Mode), stem and options shown in English; English v1.1, content hash 44b2be239af0",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Programar a generalização é organizar a prática com estímulos, pessoas e ambientes variados, aqui outros copos, outro adulto e outro cômodo, para que a resposta tenha mais probabilidade de ocorrer fora das condições originais de ensino. Se a generalização ocorre, isso é depois medido, não presumido."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Praticar repetidamente com o mesmo copo, a mesma pessoa e no mesmo ambiente limita a prática da resposta às condições originais. Não programa a resposta para ocorrer com outros copos, pessoas ou ambientes."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Ensinar uma palavra nova é um novo alvo de aquisição. Não programa a resposta já dominada para ocorrer em condições novas."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Apresentar o mesmo copo mais tarde, nas mesmas condições, verifica se a resposta se mantém ao longo do tempo. Não varia os estímulos, as pessoas nem os ambientes."
+        }
+      }
+    },
+    {
+      "item_code": "C-09-001",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04; rationales only (Mirror Mode), stem and options shown in English; English v1.1, content hash d840d921634e",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Manter um alvo dominado no procedimento de aquisição continua um ensino que o plano já deixou para trás. O plano atribui os alvos dominados ao procedimento de manutenção."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Um procedimento de aquisição ensina uma resposta que ainda não está no repertório do cliente; um procedimento de manutenção mantém a ocorrência de uma resposta já dominada depois que o ensino é reduzido. “Clap” é novo, e “wave” atingiu o critério de domínio."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Isso inverte os dois alvos: o alvo novo não seria ensinado, e o alvo dominado seria ensinado de novo."
+        },
+        "D": {
+          "text": null,
+          "rationale": "“Clap” ainda não foi adquirido, então ainda não há resposta dominada para manter. Um alvo novo precisa do procedimento de aquisição."
+        }
+      }
+    },
+    {
+      "item_code": "C-10-001",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04; rationales only (Mirror Mode), stem and options shown in English; English v1.3, content hash e99b3cf0bb1d",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Reforçar “wa” manteria em vigor o critério anterior, embora o plano determine o avanço para a próxima aproximação."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Passar direto para a resposta final pula a aproximação intermediária do plano, e o cliente pode não emitir nenhuma resposta que produza reforçamento."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Reforçar as duas aproximações elimina o reforçamento diferencial que leva a resposta para a próxima aproximação."
+        },
+        "D": {
+          "text": null,
+          "rationale": "A modelagem reforça diferencialmente aproximações sucessivas da resposta-alvo. Quando “wa” atinge o critério, o reforçador passa a vir depois da aproximação seguinte, “wa-ta”, e deixa de vir depois de “wa”."
+        }
+      }
+    },
+    {
+      "item_code": "C-11-001",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04 (corrections applied word for word); rationales only (Mirror Mode), stem and options shown in English; English v1.1, content hash ec84936d80b5",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Retirar fichas após erros é custo da resposta. Este programa não inclui custo da resposta, então retirar fichas não faz parte dele."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Trocar cada ficha imediatamente substitui o esquema de troca planejado, de 10 fichas no fim do período de trabalho."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Em uma economia de fichas, as fichas são entregues imediatamente após a resposta-alvo e depois trocadas por reforçadores de apoio, conforme o esquema de troca planejado, aqui 10 fichas no fim do período de trabalho."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Entregar as fichas só no fim atrasa sua entrega em relação às respostas que elas seguem. O programa entrega uma ficha após cada exercício concluído."
+        }
+      }
+    },
+    {
+      "item_code": "C-01-001",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04; rationales only (Mirror Mode), stem and options shown in English; English v1.1, content hash e3a5b67824e6",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Llamar a la pausa algo que el cliente recibe no cambia lo que ocurrió: la tarea se retiró, no se agregó. El reforzamiento positivo requiere que se presente un estímulo después de la respuesta."
+        },
+        "B": {
+          "text": null,
+          "rationale": "El reforzamiento negativo es una respuesta seguida de la remoción de un estímulo, con un aumento en la frecuencia futura de esa respuesta. Los materiales de clasificación se retiran después de cada petición, y las peticiones aumentan."
+        },
+        "C": {
+          "text": null,
+          "rationale": "El castigo disminuye la frecuencia futura de la respuesta. Las peticiones aumentaron, así que la remoción de los materiales no funcionó como castigo."
+        },
+        "D": {
+          "text": null,
+          "rationale": "El castigo disminuye la frecuencia futura de la respuesta, y el enunciado describe un aumento. La tarea vuelve después de la pausa, no después de la petición."
+        }
+      }
+    },
+    {
+      "item_code": "C-02-001",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04; rationales only (Mirror Mode), stem and options shown in English; English v1.1, content hash 8f902d145224",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "El elogio presentado solo no se empareja con el reforzador establecido. Presentarlo muchas veces, sin el carrito, no lleva a cabo el procedimiento de emparejamiento."
+        },
+        "B": {
+          "text": null,
+          "rationale": "El elogio que se da después de retirar el carrito no se presenta antes ni junto con el reforzador, así que no se empareja con él."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Reemplazar el carrito por el elogio trata al elogio como si ya funcionara como reforzador. Eso no se ha demostrado; el plan indica primero el emparejamiento."
+        },
+        "D": {
+          "text": null,
+          "rationale": "El emparejamiento presenta el estímulo neutro inmediatamente antes o al mismo tiempo que un reforzador ya establecido. El emparejamiento repetido en ese orden es lo que puede hacer que el elogio llegue a funcionar como reforzador condicionado."
+        }
+      }
+    },
+    {
+      "item_code": "C-03-001",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04; rationales only (Mirror Mode), stem and options shown in English; English v1.3, content hash ce1f17320cca",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Una consecuencia programada que se entrega antes de la respuesta no depende de esa respuesta, así que no puede reforzarla."
+        },
+        "B": {
+          "text": null,
+          "rationale": "La consecuencia sigue a la respuesta de la que depende, antes de que empiece el intervalo entre ensayos. Entregarla después del intervalo la separa de la respuesta."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Con una demora de ayuda de 0 segundos, la ayuda sigue de inmediato a la instrucción, antes de que el cliente responda. La consecuencia sigue a la respuesta de la que depende, y el intervalo entre ensayos va al final, separando este ensayo de la siguiente instrucción."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Una ayuda que se da después de la respuesta no puede ayudar a evocar esa respuesta, y el intervalo entre ensayos va después de la consecuencia, al final de la secuencia."
+        }
+      }
+    },
+    {
+      "item_code": "C-04-001",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04; rationales only (Mirror Mode), stem and options shown in English; English v1.2, content hash 623699caa3e1",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "En la enseñanza incidental, la iniciativa del cliente es la oportunidad de enseñanza. En este plan, el RBT da una breve oportunidad para que el cliente diga “ball”, modela la palabra una vez si el cliente no la dice y luego entrega la pelota. El RBT entrega la pelota aunque el cliente no diga la palabra después del modelo, para que la oportunidad siga siendo breve y el intento de alcanzar la pelota la siga produciendo."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Entregar la pelota de inmediato da el objeto sin una oportunidad para la respuesta objetivo, y la oportunidad pasa sin enseñanza. Practicar más tarde separa la respuesta del momento en que el cliente intentó alcanzar el objeto."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Pasar a ensayos en la mesa reemplaza la oportunidad que creó el cliente por una sesión estructurada, lo cual no es el procedimiento de enseñanza incidental del plan."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Mantener la pelota fuera de alcance hasta que el cliente diga la palabra sin modelo prolonga la espera y exige la respuesta sin ayuda. El plan da una breve oportunidad, modela la palabra una vez si hace falta y luego entrega la pelota."
+        }
+      }
+    },
+    {
+      "item_code": "C-05-001",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04; rationales only (Mirror Mode), stem and options shown in English; English v1.1, content hash 5041d86a455b",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Enseñar el primer paso mientras el RBT completa el resto es encadenamiento hacia adelante, no encadenamiento hacia atrás."
+        },
+        "B": {
+          "text": null,
+          "rationale": "En el encadenamiento hacia atrás, los pasos se enseñan empezando por el último. En la primera fase, el RBT completa todos los pasos anteriores y el cliente completa el paso final, que va seguido directamente del reforzamiento."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Trabajar todos los pasos del análisis de tareas en cada sesión es encadenamiento de tarea total, no encadenamiento hacia atrás."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Que el cliente complete los dos últimos pasos corresponde a una fase posterior del encadenamiento hacia atrás, después de cumplir el criterio del paso final. No es la primera fase."
+        }
+      }
+    },
+    {
+      "item_code": "C-06-001",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04; rationales only (Mirror Mode), stem and options shown in English; English v1.2, content hash eaa6c10321eb",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Reforzar la respuesta con cualquiera de las dos imágenes hace que ambas sean ocasiones de reforzamiento, así que la respuesta no queda bajo el control de la imagen del perro."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Esto invierte el plan: decir “dog” se refuerza con la imagen del gato y no con la imagen del perro. Este arreglo no enseña la discriminación que especifica el plan."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Este arreglo nunca refuerza decir “dog” cuando se muestra la imagen del perro, así que no fortalece la respuesta en presencia del SD."
+        },
+        "D": {
+          "text": null,
+          "rationale": "El entrenamiento en discriminación refuerza una respuesta en presencia del estímulo discriminativo (SD) y no refuerza la misma respuesta en presencia del estímulo delta (S-delta). Aquí, la imagen del perro es el SD y la imagen del gato es el S-delta."
+        }
+      }
+    },
+    {
+      "item_code": "C-07-001",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04; rationales only (Mirror Mode), stem and options shown in English; English v1.2, content hash 263c149b9abf",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Guiar los brazos del cliente es una ayuda física, la más intrusiva de las tres ayudas de este plan. Empezar por ella es el orden de las ayudas de mayor a menor."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Mostrar los pasos es una ayuda por modelado. Es más intrusiva que la ayuda gestual, así que, en las ayudas de menor a mayor, empezar por ella se salta la primera ayuda."
+        },
+        "C": {
+          "text": null,
+          "rationale": "En las ayudas de menor a mayor, el RBT empieza por la ayuda menos intrusiva y solo pasa a una ayuda más intrusiva si la respuesta todavía no ocurre. De las tres ayudas de este plan, la ayuda gestual (señalar) es la menos intrusiva."
+        },
+        "D": {
+          "text": null,
+          "rationale": "La oportunidad de respuesta independiente ya pasó. Repetir la instrucción sin ayuda no es el siguiente paso en las ayudas de menor a mayor."
+        }
+      }
+    },
+    {
+      "item_code": "C-08-001",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04 (corrections applied word for word); rationales only (Mirror Mode), stem and options shown in English; English v1.1, content hash 44b2be239af0",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Programar la generalización es organizar la práctica con estímulos, personas y entornos variados, aquí otros vasos, otro adulto y otro cuarto, para que la respuesta tenga más probabilidad de ocurrir fuera de las condiciones originales de enseñanza. Si la generalización ocurre, eso se mide después; no se da por supuesto."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Practicar repetidamente con el mismo vaso, la misma persona y en el mismo entorno limita la práctica de la respuesta a las condiciones originales. No programa la respuesta para que ocurra con otros vasos, personas o entornos."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Enseñar una palabra nueva es un nuevo objetivo de adquisición. No programa la respuesta ya dominada para que ocurra en condiciones nuevas."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Presentar el mismo vaso más adelante, en las mismas condiciones, comprueba si la respuesta se mantiene con el tiempo. No varía los estímulos, las personas ni los entornos."
+        }
+      }
+    },
+    {
+      "item_code": "C-09-001",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04; rationales only (Mirror Mode), stem and options shown in English; English v1.1, content hash d840d921634e",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Mantener un objetivo dominado en el procedimiento de adquisición continúa una enseñanza que el plan ya dejó atrás. El plan asigna los objetivos dominados al procedimiento de mantenimiento."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Un procedimiento de adquisición enseña una respuesta que todavía no está en el repertorio del cliente; un procedimiento de mantenimiento mantiene la ocurrencia de una respuesta ya dominada después de reducir la enseñanza. “Clap” es nuevo, y “wave” ya cumplió el criterio de dominio."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Esto invierte los dos objetivos: el objetivo nuevo no se enseñaría, y el objetivo dominado se enseñaría de nuevo."
+        },
+        "D": {
+          "text": null,
+          "rationale": "“Clap” todavía no se ha adquirido, así que aún no hay una respuesta dominada que mantener. Un objetivo nuevo necesita el procedimiento de adquisición."
+        }
+      }
+    },
+    {
+      "item_code": "C-10-001",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04; rationales only (Mirror Mode), stem and options shown in English; English v1.3, content hash e99b3cf0bb1d",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Reforzar “wa” mantendría vigente el criterio anterior, aunque el plan indica avanzar a la siguiente aproximación."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Pasar directamente a la respuesta final se salta la aproximación intermedia del plan, y el cliente podría no emitir ninguna respuesta que produzca reforzamiento."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Reforzar ambas aproximaciones elimina el reforzamiento diferencial que lleva la respuesta a la siguiente aproximación."
+        },
+        "D": {
+          "text": null,
+          "rationale": "El moldeamiento refuerza diferencialmente aproximaciones sucesivas de la respuesta objetivo. Cuando “wa” cumple el criterio, el reforzador sigue a la aproximación siguiente, “wa-ta”, y deja de seguir a “wa”."
+        }
+      }
+    },
+    {
+      "item_code": "C-11-001",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04; rationales only (Mirror Mode), stem and options shown in English; English v1.1, content hash ec84936d80b5",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Quitar fichas después de los errores es costo de respuesta. Este programa no incluye costo de respuesta, así que quitar fichas no forma parte de él."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Cambiar cada ficha de inmediato reemplaza el programa de canje planificado de 10 fichas al final del periodo de trabajo."
+        },
+        "C": {
+          "text": null,
+          "rationale": "En una economía de fichas, las fichas se entregan inmediatamente después de la respuesta objetivo y luego se cambian por reforzadores de respaldo según el programa de canje planificado, aquí 10 fichas al final del periodo de trabajo."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Entregar las fichas solo al final las retrasa respecto de las respuestas a las que siguen. El programa entrega una ficha después de cada ejercicio completado."
+        }
+      }
+    },
+    {
+      "item_code": "C-01-001",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-08",
+      "language_notes": "Language review of record signed 2026-12-08 (corrections applied word for word); rationales only (Mirror Mode), stem and options shown in English; English v1.1, content hash e3a5b67824e6",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Якщо назвати перерву тим, що клієнт отримує, суть не зміниться: завдання прибрали, а не додали. Позитивне підкріплення вимагає, щоб після реакції пред’являли стимул."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Негативне підкріплення означає, що після реакції відбувається усунення стимулу, а частота цієї реакції в майбутньому зростає. Матеріали для сортування прибирають після кожного прохання, і частота прохань зростає."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Покарання зменшує частоту реакції в майбутньому. Частота прохань зросла, тому усунення матеріалів не виконувало функції покарання."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Покарання зменшує частоту реакції в майбутньому, а в умові описано зростання. Завдання повертається після перерви, а не після прохання."
+        }
+      }
+    },
+    {
+      "item_code": "C-02-001",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-08",
+      "language_notes": "Language review of record signed 2026-12-08 (corrections applied word for word); rationales only (Mirror Mode), stem and options shown in English; English v1.1, content hash 8f902d145224",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Похвала, яку пред’являють окремо, не поєднується зі стимулом, підкріплювальну функцію якого вже підтверджено. Часта похвала без іграшкової машинки не є виконанням процедури поєднання стимулів."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Похвала після того, як машинку прибрали, не пред’являється ні перед підкріплювачем, ні одночасно з ним, тож вона з ним не поєднується."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Заміна машинки похвалою передбачає, що похвала вже виконує функцію підкріплювача. Однак цього ще не підтверджено. План передбачає спочатку поєднання стимулів."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Поєднання стимулів означає, що нейтральний стимул пред’являють безпосередньо перед стимулом, підкріплювальну функцію якого вже підтверджено, або одночасно з ним. Завдяки повторному поєднанню в такому порядку похвала може набути функції умовного підкріплювача."
+        }
+      }
+    },
+    {
+      "item_code": "C-03-001",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-08",
+      "language_notes": "Language review of record signed 2026-12-08 (corrections applied word for word); rationales only (Mirror Mode), stem and options shown in English; English v1.3, content hash ce1f17320cca",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Запрограмований наслідок, наданий до реакції, не залежить від неї, тому не може її підкріпити."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Наслідок настає після реакції, від якої він залежить, до початку інтервалу між пробами. Надання наслідку після інтервалу відокремлює його від реакції в часі."
+        },
+        "C": {
+          "text": null,
+          "rationale": "За нульової затримки підказку надають одразу після інструкції, ще до реакції клієнта. Наслідок настає після реакції, від якої він залежить, а інтервал між пробами завершує послідовність і відокремлює цю пробу від наступної інструкції."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Підказка, надана після реакції, не може допомогти викликати цю реакцію, а інтервал між пробами настає після наслідку, наприкінці послідовності."
+        }
+      }
+    },
+    {
+      "item_code": "C-04-001",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-08",
+      "language_notes": "Language review of record signed 2026-12-08 (corrections applied word for word); rationales only (Mirror Mode), stem and options shown in English; English v1.2, content hash 623699caa3e1",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "В інцидентальному навчанні ініціатива клієнта створює можливість для навчання. Згідно з цим планом, RBT дає клієнтові трохи часу, щоб сказати “ball”, один раз вимовляє слово як зразок (моделювання), якщо клієнт його не вимовляє, а потім передає м’яч. RBT передає м’яч, навіть якщо клієнт не вимовляє слово після моделювання. Таким чином, навчальна взаємодія залишається короткою, а простягання руки до м’яча все одно приводить до його отримання."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Якщо одразу передати м’яч, клієнт отримує предмет без можливості здійснити цільову реакцію, тому можливість для навчання залишається невикористаною. Відпрацювання реакції пізніше відокремлює її в часі від моменту, коли клієнт простягнув руку до предмета."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Перехід до навчальних проб за столом замінює можливість для навчання, створену клієнтом, структурованою сесією, що не відповідає передбаченій планом процедурі інцидентального навчання."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Якщо тримати м’яч поза досяжністю, доки клієнт не вимовить слово без моделювання, це подовжує очікування та вимагає самостійної реакції. Згідно з планом, клієнтові дають трохи часу для реакції, за потреби один раз вимовляють слово як зразок, а потім передають м’яч."
+        }
+      }
+    },
+    {
+      "item_code": "C-05-001",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-08",
+      "language_notes": "Language review of record signed 2026-12-08 (corrections applied word for word); rationales only (Mirror Mode), stem and options shown in English; English v1.1, content hash 5041d86a455b",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Навчання виконання першого кроку, тоді як RBT виконує решту кроків, є формуванням поведінкового ланцюжка в прямій, а не у зворотній послідовності."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Під час формування поведінкового ланцюжка у зворотній послідовності навчання починають з останнього кроку. На першому етапі RBT виконує всі попередні кроки, а клієнт виконує останній крок, за яким одразу настає підкріплення."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Відпрацювання всіх кроків аналізу завдання під час кожної сесії є формуванням поведінкового ланцюжка цілком, а не у зворотній послідовності."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Виконання клієнтом двох останніх кроків належить до пізнішого етапу формування поведінкового ланцюжка у зворотній послідовності, після досягнення критерію виконання останнього кроку. Це не перший етап."
+        }
+      }
+    },
+    {
+      "item_code": "C-06-001",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-08",
+      "language_notes": "Language review of record signed 2026-12-08 (corrections applied word for word); rationales only (Mirror Mode), stem and options shown in English; English v1.2, content hash eaa6c10321eb",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Якщо реакцію підкріплюють за наявності будь-якого з двох зображень, обидва зображення стають стимулами, за наявності яких реакція підкріплюється. Тому стимульний контроль саме зображення собаки над цією реакцією не встановлюється."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Це суперечить плану: вимовляння слова “dog” підкріплюють за наявності зображення кота, а не собаки. Така організація навчання не формує розрізнення стимулів, передбачене планом."
+        },
+        "C": {
+          "text": null,
+          "rationale": "За такої організації навчання вимовляння слова “dog” ніколи не підкріплюють під час пред’явлення зображення собаки, тому реакція за наявності SD не посилюється."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Формування розрізнення стимулів передбачає підкріплення реакції за наявності дискримінативного стимулу (SD) і відсутність підкріплення тієї самої реакції за наявності дельта-стимулу (SΔ). Тут зображення собаки є SD, а зображення кота є SΔ."
+        }
+      }
+    },
+    {
+      "item_code": "C-07-001",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-08",
+      "language_notes": "Language review of record signed 2026-12-08 (corrections applied word for word); rationales only (Mirror Mode), stem and options shown in English; English v1.2, content hash 263c149b9abf",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Спрямування рук клієнта є фізичною підказкою з найбільшим ступенем втручання серед трьох підказок, передбачених цим планом. Починати з неї означає дотримуватися послідовності надання підказок від найбільшої до найменшої допомоги."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Демонстрація виконання кроків є підказкою-моделюванням. Вона передбачає більший ступінь втручання, ніж жестова підказка, тому, якщо почати з неї під час надання підказок від найменшої до найбільшої допомоги, першу підказку в цій послідовності буде пропущено."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Під час надання підказок від найменшої до найбільшої допомоги RBT починає з підказки з найменшим ступенем втручання та переходить до підказки з більшим ступенем втручання лише тоді, коли реакція все ще не відбувається. З трьох підказок, передбачених цим планом, жестова підказка (вказівний жест) передбачає найменший ступінь втручання."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Час, відведений для самостійної реакції, вже минув. Повторення інструкції без підказки не є наступним кроком у процедурі надання підказок від найменшої до найбільшої допомоги."
+        }
+      }
+    },
+    {
+      "item_code": "C-08-001",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-08",
+      "language_notes": "Language review of record signed 2026-12-08 (corrections applied word for word); rationales only (Mirror Mode), stem and options shown in English; English v1.1, content hash 44b2be239af0",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Планування генералізації передбачає організацію відпрацювання реакції з різними стимулами, різними людьми та в різних умовах. У цьому випадку використовують інші чашки, залучають іншого дорослого та проводять навчання в іншій кімнаті, щоб підвищити ймовірність прояву реакції поза початковими умовами навчання. Наявність генералізації визначають за результатами вимірювання, а не на підставі припущень."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Використання тієї самої чашки, залучення тієї самої людини та збереження тих самих умов забезпечують відпрацювання реакції лише в початкових умовах навчання. Це не передбачає планування прояву реакції з іншими чашками, іншими людьми чи в інших умовах."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Навчання нового слова є новою ціллю набуття навички. Це не передбачає планування прояву вже засвоєної реакції в нових умовах."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Пред’явлення тієї самої чашки через певний час у тих самих умовах дає змогу перевірити, чи зберігається засвоєна реакція з часом. При цьому стимули, люди та умови залишаються незмінними."
+        }
+      }
+    },
+    {
+      "item_code": "C-09-001",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-08",
+      "language_notes": "Language review of record signed 2026-12-08 (corrections applied word for word); rationales only (Mirror Mode), stem and options shown in English; English v1.1, content hash d840d921634e",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Продовження застосування процедури набуття вже засвоєної навички означає продовження етапу навчання, який за планом уже завершено. Для засвоєних навичок план передбачає процедуру їх підтримання."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Процедура набуття навички спрямована на навчання реакції, якої ще немає в поведінковому репертуарі клієнта. Процедура підтримання навички забезпечує збереження засвоєної реакції після зменшення інтенсивності навчання. “Clap” є новою ціллю навчання, а для “wave” критерій засвоєння вже досягнуто."
+        },
+        "C": {
+          "text": null,
+          "rationale": "У цьому випадку процедури для двох цілей навчання міняють місцями: нової навички не навчали б, а вже засвоєної навички навчали б повторно."
+        },
+        "D": {
+          "text": null,
+          "rationale": "“Clap” ще не засвоєно, тому поки немає засвоєної реакції, яку можна підтримувати. Для нової цілі навчання необхідна процедура набуття навички."
+        }
+      }
+    },
+    {
+      "item_code": "C-10-001",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-08",
+      "language_notes": "Language review of record signed 2026-12-08 (corrections applied word for word); rationales only (Mirror Mode), stem and options shown in English; English v1.3, content hash e99b3cf0bb1d",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Подальше підкріплення реакції “wa” означало б збереження попереднього критерію підкріплення, хоча план передбачає перехід до наступного наближення."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Перехід одразу до кінцевої реакції означає пропуск проміжного наближення, передбаченого планом. Унаслідок цього клієнт може не проявити жодної реакції, за якою надається підкріплення."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Підкріплення обох наближень усуває диференційне підкріплення, необхідне для переходу до наступного наближення."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Шейпінг (формування поведінки) передбачає диференційне підкріплення послідовних наближень до цільової реакції. Після досягнення критерію для реакції “wa” підкріплювач надають після наступного наближення “wa-ta” і більше не надають після реакції “wa”."
+        }
+      }
+    },
+    {
+      "item_code": "C-11-001",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-08",
+      "language_notes": "Language review of record signed 2026-12-08 (corrections applied word for word); rationales only (Mirror Mode), stem and options shown in English; English v1.1, content hash ec84936d80b5",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Вилучення жетонів після помилок є процедурою штрафування (response cost). Ця програма не передбачає штрафування, тому вилучення жетонів не є її складовою."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Негайний обмін кожного жетона змінює передбачений програмою порядок обміну жетонів, згідно з яким 10 жетонів обмінюють наприкінці періоду роботи."
+        },
+        "C": {
+          "text": null,
+          "rationale": "У жетонній системі підкріплення жетони видають одразу після цільової реакції, а згодом обмінюють на відповідні підкріплювачі (backup reinforcers) згідно з установленим порядком обміну жетонів. У цьому випадку 10 жетонів обмінюють наприкінці періоду роботи."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Видача жетонів лише наприкінці періоду роботи створює часову затримку між реакціями та отриманням жетонів. Програма передбачає видачу жетона після кожної виконаної математичної задачі."
+        }
+      }
+    },
+    {
+      "item_code": "C-01-001",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-08",
+      "language_notes": "Language review of record signed 2026-12-08 (corrections applied word for word); rationales only (Mirror Mode), stem and options shown in English; English v1.1, content hash e3a5b67824e6",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Если назвать перерыв тем, что клиент получает, суть не изменится: задание убрали, а не добавили. Положительное подкрепление требует, чтобы после реакции предъявляли стимул."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Отрицательное подкрепление означает, что за реакцией следует устранение стимула, а частота этой реакции в будущем возрастает. Материалы для сортировки убирают после каждой просьбы, и частота просьб возрастает."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Наказание уменьшает частоту реакции в будущем. Частота просьб возросла, поэтому устранение материалов не выполняло функцию наказания."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Наказание уменьшает частоту реакции в будущем, а в условии описан рост. Задание возвращается после перерыва, а не после просьбы."
+        }
+      }
+    },
+    {
+      "item_code": "C-02-001",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-08",
+      "language_notes": "Language review of record signed 2026-12-08 (corrections applied word for word); rationales only (Mirror Mode), stem and options shown in English; English v1.1, content hash 8f902d145224",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Похвала, которую предъявляют отдельно, не сочетается со стимулом, подкрепляющая функция которого уже подтверждена. Частая похвала без игрушечной машинки не является выполнением процедуры сочетания стимулов."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Похвала после того, как машинку убрали, не предъявляется ни перед подкрепляющим стимулом, ни одновременно с ним, поэтому она с ним не сочетается."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Замена машинки похвалой предполагает, что похвала уже выполняет функцию подкрепляющего стимула. Однако это ещё не подтверждено. План предусматривает сначала сочетание стимулов."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Сочетание стимулов означает, что нейтральный стимул предъявляют непосредственно перед стимулом, подкрепляющая функция которого уже подтверждена, или одновременно с ним. Благодаря повторному сочетанию в таком порядке похвала может приобрести функцию условного подкрепляющего стимула."
+        }
+      }
+    },
+    {
+      "item_code": "C-03-001",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-08",
+      "language_notes": "Language review of record signed 2026-12-08 (corrections applied word for word); rationales only (Mirror Mode), stem and options shown in English; English v1.3, content hash ce1f17320cca",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Запрограммированное последствие, предоставленное до реакции, не зависит от неё, поэтому не может её подкрепить."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Последствие наступает после реакции, от которой оно зависит, до начала интервала между пробами. Предоставление последствия после интервала отделяет его от реакции во времени."
+        },
+        "C": {
+          "text": null,
+          "rationale": "При нулевой задержке подсказку предъявляют сразу после инструкции, ещё до реакции клиента. Последствие наступает после реакции, от которой оно зависит, а интервал между пробами завершает последовательность и отделяет эту пробу от следующей инструкции."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Подсказка, предъявленная после реакции, не может помочь вызвать эту реакцию, а интервал между пробами следует за последствием, завершая последовательность."
+        }
+      }
+    },
+    {
+      "item_code": "C-04-001",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-08",
+      "language_notes": "Language review of record signed 2026-12-08 (corrections applied word for word); rationales only (Mirror Mode), stem and options shown in English; English v1.2, content hash 623699caa3e1",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "При инцидентальном обучении инициатива клиента создаёт возможность для обучения. Согласно этому плану, RBT даёт клиенту немного времени, чтобы сказать “ball”, один раз произносит слово в качестве образца (моделирование), если клиент его не произносит, а затем передаёт мяч. RBT передаёт мяч, даже если клиент не произносит слово после моделирования. Таким образом, обучающее взаимодействие остаётся кратким, а протягивание руки к мячу всё равно приводит к его получению."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Если сразу передать мяч, клиент получает предмет без возможности выполнить целевую реакцию, поэтому возможность для обучения остаётся неиспользованной. Отработка реакции позднее отделяет её во времени от момента, когда клиент протянул руку к предмету."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Переход к учебным пробам за столом заменяет созданную клиентом возможность для обучения структурированным сеансом, что не соответствует предусмотренной планом процедуре инцидентального обучения."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Если держать мяч вне досягаемости, пока клиент не произнесёт слово без моделирования, это увеличивает время ожидания и требует самостоятельной реакции. Согласно плану, клиенту дают немного времени для реакции, при необходимости один раз произносят слово в качестве образца, а затем передают мяч."
+        }
+      }
+    },
+    {
+      "item_code": "C-05-001",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-08",
+      "language_notes": "Language review of record signed 2026-12-08 (corrections applied word for word); rationales only (Mirror Mode), stem and options shown in English; English v1.1, content hash 5041d86a455b",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Обучение выполнению первого шага, тогда как RBT выполняет остальные шаги, является формированием поведенческой цепочки в прямой, а не в обратной последовательности."
+        },
+        "B": {
+          "text": null,
+          "rationale": "При формировании поведенческой цепочки в обратной последовательности обучение начинают с последнего шага. На первом этапе RBT выполняет все предыдущие шаги, а клиент выполняет последний шаг, за которым сразу следует подкрепление."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Отработка всех шагов анализа задачи в каждом сеансе является формированием поведенческой цепочки целиком, а не в обратной последовательности."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Выполнение клиентом двух последних шагов относится к более позднему этапу формирования поведенческой цепочки в обратной последовательности, после достижения критерия выполнения последнего шага. Это не первый этап."
+        }
+      }
+    },
+    {
+      "item_code": "C-06-001",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-08",
+      "language_notes": "Language review of record signed 2026-12-08 (corrections applied word for word); rationales only (Mirror Mode), stem and options shown in English; English v1.2, content hash eaa6c10321eb",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Если реакцию подкрепляют в присутствии любого из двух изображений, оба изображения становятся стимулами, в присутствии которых реакция подкрепляется. Поэтому стимульный контроль именно изображения собаки над этой реакцией не устанавливается."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Это противоречит плану: произнесение слова “dog” подкрепляют в присутствии изображения кошки, а не собаки. Такая организация обучения не формирует дифференцировку стимулов, предусмотренную планом."
+        },
+        "C": {
+          "text": null,
+          "rationale": "При такой организации обучения произнесение слова “dog” никогда не подкрепляют при предъявлении изображения собаки, поэтому реакция в присутствии SD не усиливается."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Формирование дифференцировки стимулов предполагает подкрепление реакции в присутствии дискриминативного стимула (SD) и отсутствие подкрепления той же реакции в присутствии дельта-стимула (SΔ). Здесь изображение собаки является SD, а изображение кошки является SΔ."
+        }
+      }
+    },
+    {
+      "item_code": "C-07-001",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-08",
+      "language_notes": "Language review of record signed 2026-12-08 (corrections applied word for word); rationales only (Mirror Mode), stem and options shown in English; English v1.2, content hash 263c149b9abf",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Направление движений рук клиента является физической подсказкой с наибольшей степенью вмешательства из трёх подсказок, предусмотренных этим планом. Начало с этой подсказки соответствует процедуре снижения уровня подсказывания (от наибольшей к наименьшей помощи)."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Показ выполнения шагов является подсказкой-моделированием (демонстрацией). Она предполагает большую степень вмешательства, чем жестовая подсказка, поэтому начало с неё при нарастании подсказок означает пропуск первой подсказки в этой последовательности."
+        },
+        "C": {
+          "text": null,
+          "rationale": "При нарастании подсказок (от наименьшей к наибольшей помощи) RBT начинает с подсказки с наименьшей степенью вмешательства и переходит к подсказке с большей степенью вмешательства только в том случае, если реакция по-прежнему не происходит. Из трёх подсказок, предусмотренных этим планом, жестовая подсказка (указательный жест) предполагает наименьшую степень вмешательства."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Время, отведённое для самостоятельной реакции, уже истекло. Повторение инструкции без подсказки не является следующим шагом в процедуре нарастания подсказок."
+        }
+      }
+    },
+    {
+      "item_code": "C-08-001",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-08",
+      "language_notes": "Language review of record signed 2026-12-08 (corrections applied word for word); rationales only (Mirror Mode), stem and options shown in English; English v1.1, content hash 44b2be239af0",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Планирование генерализации предусматривает организацию отработки реакции с различными стимулами, разными людьми и в разных условиях. В данном случае используют другие чашки, привлекают другого взрослого и проводят обучение в другой комнате, чтобы повысить вероятность проявления реакции вне исходных условий обучения. Наличие генерализации определяют по результатам измерения, а не на основании предположений."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Использование той же чашки, участие того же человека и сохранение тех же условий обеспечивают отработку реакции только в исходных условиях обучения. Это не предусматривает планирования проявления реакции с другими чашками, другими людьми или в других условиях."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Обучение новому слову является новой целью приобретения навыка. Это не предусматривает планирования проявления уже усвоенной реакции в новых условиях."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Предъявление той же чашки через некоторое время в тех же условиях позволяет проверить устойчивость поведения во времени. При этом стимулы, люди и условия остаются неизменными."
+        }
+      }
+    },
+    {
+      "item_code": "C-09-001",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-08",
+      "language_notes": "Language review of record signed 2026-12-08 (corrections applied word for word); rationales only (Mirror Mode), stem and options shown in English; English v1.1, content hash d840d921634e",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Продолжение применения процедуры приобретения уже усвоенного навыка означает продолжение этапа обучения, который согласно плану уже завершён. Для усвоенных навыков план предусматривает процедуру поддержания устойчивости поведения."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Процедура приобретения навыка направлена на обучение реакции, которой ещё нет в поведенческом репертуаре клиента. Процедура поддержания устойчивости поведения обеспечивает сохранение усвоенной реакции после снижения интенсивности обучения. “Clap” является новой целью обучения, а для “wave” критерий усвоения уже достигнут."
+        },
+        "C": {
+          "text": null,
+          "rationale": "В этом случае процедуры для двух целей обучения меняют местами: новому навыку не обучали бы, а уже усвоенному навыку обучали бы повторно."
+        },
+        "D": {
+          "text": null,
+          "rationale": "“Clap” ещё не усвоено, поэтому пока нет усвоенной реакции, устойчивость которой можно поддерживать. Для новой цели обучения необходима процедура приобретения навыка."
+        }
+      }
+    },
+    {
+      "item_code": "C-10-001",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-08",
+      "language_notes": "Language review of record signed 2026-12-08 (corrections applied word for word); rationales only (Mirror Mode), stem and options shown in English; English v1.3, content hash e99b3cf0bb1d",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Дальнейшее подкрепление реакции “wa” означало бы сохранение предыдущего критерия подкрепления, хотя план предусматривает переход к следующему приближению."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Переход сразу к конечной реакции означает пропуск промежуточного приближения, предусмотренного планом. В результате клиент может не проявить ни одной реакции, за которой следует подкрепление."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Подкрепление обоих приближений устраняет дифференцированное подкрепление, необходимое для перехода к следующему приближению."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Шейпинг (формирование поведения) предполагает дифференцированное подкрепление последовательных приближений к целевой реакции. После достижения критерия для реакции “wa” подкрепляющий стимул предоставляют после следующего приближения “wa-ta” и больше не предоставляют после реакции “wa”."
+        }
+      }
+    },
+    {
+      "item_code": "C-11-001",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-08",
+      "language_notes": "Language review of record signed 2026-12-08 (corrections applied word for word); rationales only (Mirror Mode), stem and options shown in English; English v1.1, content hash ec84936d80b5",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Изъятие жетонов после ошибок является процедурой штрафования (response cost). Данная программа не предусматривает штрафования, поэтому изъятие жетонов не является её частью."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Немедленный обмен каждого жетона изменяет предусмотренный программой порядок обмена жетонов, согласно которому 10 жетонов обменивают в конце рабочего периода."
+        },
+        "C": {
+          "text": null,
+          "rationale": "В жетонной системе подкреплений жетоны выдают сразу после целевой реакции, а затем обменивают на отсроченные подкрепления (backup reinforcers) согласно установленному порядку обмена жетонов. В данном случае 10 жетонов обменивают в конце рабочего периода."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Выдача жетонов только в конце рабочего периода создаёт временную задержку между реакциями и получением жетонов. Программа предусматривает выдачу жетона после каждой выполненной математической задачи."
+        }
+      }
+    }
+  ]
+}
