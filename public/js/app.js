@@ -27,6 +27,15 @@
     tick();
   }
 
+  // Device time zone, for showing record times in the viewer's own zone.
+  // Display only: stored times are always UTC and set by the server.
+  try {
+    var tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    if (tz && document.cookie.indexOf('tz=' + encodeURIComponent(tz)) === -1) {
+      document.cookie = 'tz=' + encodeURIComponent(tz) + '; path=/; max-age=31536000; samesite=lax' + (location.protocol === 'https:' ? '; secure' : '');
+    }
+  } catch (e) { /* no Intl: times are shown in the reference zone only */ }
+
   // Language menu: close on Escape.
   document.addEventListener('keydown', function (e) {
     if (e.key !== 'Escape') return;

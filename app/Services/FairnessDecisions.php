@@ -126,6 +126,16 @@ class FairnessDecisions
         return $report;
     }
 
+    private static function isDate(mixed $value): bool
+    {
+        if (! is_string($value)) {
+            return false;
+        }
+        $date = \DateTimeImmutable::createFromFormat('!Y-m-d', $value);
+
+        return $date !== false && $date->format('Y-m-d') === $value;
+    }
+
     /** Flattens rounds into rows and checks their shape. */
     private function rows(array $data): array
     {
@@ -136,6 +146,9 @@ class FairnessDecisions
         foreach ($data['rounds'] ?? [] as $r => $round) {
             if (empty($round['signed_by']) || empty($round['signed_on']) || ($round['independence_confirmed'] ?? false) !== true) {
                 $errors["rounds.{$r}"][] = 'Each round needs a signature, a date and the independence statement.';
+            } elseif (! self::isDate($round['signed_on'])) {
+                // The signed date (on the packet) is a calendar date, separate from the record time.
+                $errors["rounds.{$r}"][] = 'The signed date must be a real date written as YYYY-MM-DD.';
             }
             foreach ($round['decisions'] ?? [] as $d => $decision) {
                 $where = "rounds.{$r}.decisions.{$d}";

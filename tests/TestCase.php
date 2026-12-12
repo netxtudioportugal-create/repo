@@ -48,7 +48,7 @@ abstract class TestCase extends BaseTestCase
 
     protected function learner(): Learner
     {
-        $learner = Learner::create(['locale' => 'en-US', 'acknowledged_at' => now()]);
+        $learner = Learner::forceCreate(['locale' => 'en-US', 'acknowledged_at' => now()]);
         $this->withCookie(config('examprep.learner_cookie'), $learner->id);
 
         return $learner;

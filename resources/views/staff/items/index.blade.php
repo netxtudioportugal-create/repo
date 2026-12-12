@@ -33,7 +33,7 @@
             </p>
             @if ($exports->isNotEmpty())
                 <p class="muted small">Last exports:
-                    {{ $exports->map(fn ($e) => \Illuminate\Support\Carbon::parse($e->created_at)->format('Y-m-d H:i').' UTC, '.$e->exported_by.' ('.$e->channel.'), '.$e->domains.', '.$e->item_count.' items, file sha256 '.substr($e->file_sha256, 0, 12).($e->hashes_match ? '' : ', HASH MISMATCH'))->join('; ') }}
+                    {{ $exports->map(fn ($e) => \App\Support\AuditTime::show(\Illuminate\Support\Carbon::parse($e->created_at)).', '.$e->exported_by.' ('.$e->channel.'), '.$e->domains.', '.$e->item_count.' items, file sha256 '.substr($e->file_sha256, 0, 12).($e->hashes_match ? '' : ', HASH MISMATCH'))->join('; ') }}
                 </p>
             @endif
         </section>

@@ -37,7 +37,7 @@
                         <td>{{ $r->item->code }}</td><td>{{ $r->item_version }}</td><td>{{ $r->selected_option }}</td>
                         <td>{{ $r->is_correct ? 'true' : 'false' }}</td><td>{{ $r->option_order_key }}</td><td>{{ $r->response_time_ms }}</td>
                         <td><code>{{ substr($r->learner_id, 0, 8) }}…</code></td><td>{{ $r->is_staff_test ? 'yes' : 'no' }}</td>
-                        <td>{{ $r->created_at?->format('Y-m-d H:i') }}</td>
+                        <td>{{ \App\Support\AuditTime::show($r->created_at) }}</td>
                     </tr>
                 @empty
                     <tr><td colspan="9">No responses recorded yet.</td></tr>

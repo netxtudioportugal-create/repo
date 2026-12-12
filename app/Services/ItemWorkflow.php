@@ -137,8 +137,9 @@ class ItemWorkflow
         }
 
         return DB::transaction(function () use ($entry, $by, $reason) {
+            // voided_at is a server-only record time: never mass-assigned, set once.
+            $entry->voided_at = now();
             $entry->update([
-                'voided_at' => now(),
                 'voided_by' => $by->id,
                 'voided_by_name' => $by->name,
                 'void_reason' => trim($reason),

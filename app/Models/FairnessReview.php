@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\ServerRecordTimes;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /** One fairness decision on one item, in one review round, as signed by the reviewer. */
 class FairnessReview extends Model
 {
+    use ServerRecordTimes;
+
     public const UPDATED_AT = null;
 
     public const CHECKS = [

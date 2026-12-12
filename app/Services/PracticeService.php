@@ -43,7 +43,7 @@ class PracticeService
     public function markShown(SessionItem $si): void
     {
         if ($si->shown_at === null) {
-            $si->update(['shown_at' => now()]);
+            $si->forceFill(['shown_at' => now()])->save();
         }
     }
 
@@ -63,9 +63,7 @@ class PracticeService
             $si->fill([
                 'selected_option' => $option,
                 'is_correct' => $this->grader->grade($si->item, $option),
-                'answered_at' => now(),
-                'checked_at' => now(),
-            ])->save();
+            ])->forceFill(['answered_at' => now(), 'checked_at' => now()])->save();
 
             $this->log($session, $si);
 
@@ -92,8 +90,7 @@ class PracticeService
         $si->fill([
             'selected_option' => $option,
             'is_correct' => $this->grader->grade($si->item, $option),
-            'answered_at' => now(),
-        ])->save();
+        ])->forceFill(['answered_at' => now()])->save();
 
         return true;
     }
@@ -111,7 +108,7 @@ class PracticeService
                     ->each(fn (SessionItem $si) => $this->log($session, $si));
             }
 
-            $session->update(['finished_at' => now()]);
+            $session->forceFill(['finished_at' => now()])->save();
 
             return $session;
         });
@@ -142,7 +139,8 @@ class PracticeService
         }
 
         return DB::transaction(function () use ($learner, $mode, $items, $staff, $domain) {
-            $session = PracticeSession::create([
+            // Session times are server-only: set here, never mass-assigned.
+            $session = PracticeSession::forceCreate([
                 'learner_id' => $learner->id,
                 'mode' => $mode,
                 'domain_id' => $domain?->id,

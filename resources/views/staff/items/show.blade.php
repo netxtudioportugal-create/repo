@@ -139,10 +139,10 @@
         @foreach ($item->ipClearances->reverse() as $c)
             <p class="small">
                 @if ($c->isVoid())
-                    <span class="pill stale">VOID</span> <s>{{ str_replace('_', ' ', ucfirst($c->decision)) }}</s> by {{ $c->decided_by_name }}, {{ $c->created_at?->format('Y-m-d') }}
-                    · voided by {{ $c->voided_by_name }}, {{ $c->voided_at->format('Y-m-d') }}: {{ $c->void_reason }}. Not a decision.
+                    <span class="pill stale">VOID</span> <s>{{ str_replace('_', ' ', ucfirst($c->decision)) }}</s> by {{ $c->decided_by_name }}, {{ \App\Support\AuditTime::show($c->created_at) }}
+                    · voided by {{ $c->voided_by_name }}, {{ \App\Support\AuditTime::show($c->voided_at) }}: {{ $c->void_reason }}. Not a decision.
                 @else
-                    <strong>{{ str_replace('_', ' ', ucfirst($c->decision)) }}</strong> by {{ $c->decided_by_name }}, {{ $c->created_at?->format('Y-m-d') }}
+                    <strong>{{ str_replace('_', ' ', ucfirst($c->decision)) }}</strong> by {{ $c->decided_by_name }}, {{ \App\Support\AuditTime::show($c->created_at) }}
                     · {{ $c->coversCurrentMaster($item) ? 'on the current master' : "on master version {$c->master_version}, revision {$c->item_version} (earlier master; does not cover the current text)" }}
                 @endif
                 <br><span class="muted">Entry {{ $c->id }}. Reference: {{ $c->reference }}@if ($c->note). {{ $c->note }}@endif</span>
@@ -210,7 +210,7 @@
             <table class="grid">
                 @foreach ($item->statusChanges as $c)
                     <tr>
-                        <td>{{ $c->created_at?->format('Y-m-d H:i') }}</td>
+                        <td>{{ \App\Support\AuditTime::show($c->created_at) }}</td>
                         <td>v{{ $c->item_version }}: {{ $c->from_status ?? 'new' }} → {{ $c->to_status }}</td>
                         <td>{{ $c->user?->name ?? 'import' }}@if ($c->note)<br><span class="muted">{{ $c->note }}</span>@endif</td>
                     </tr>
@@ -221,7 +221,7 @@
             <h2>Versions</h2>
             <table class="grid">
                 @foreach ($item->versions as $v)
-                    <tr><td>v{{ $v->version }}</td><td>{{ $v->created_at?->format('Y-m-d H:i') }}</td><td><code>{{ substr($v->content_hash, 0, 12) }}</code></td></tr>
+                    <tr><td>v{{ $v->version }}</td><td>{{ \App\Support\AuditTime::show($v->created_at) }}</td><td><code>{{ substr($v->content_hash, 0, 12) }}</code></td></tr>
                 @endforeach
             </table>
         </section>

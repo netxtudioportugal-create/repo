@@ -14,8 +14,9 @@ class SessionItem extends Model
 
     protected $fillable = [
         'practice_session_id', 'item_id', 'item_version', 'position', 'option_order',
-        'shown_at', 'selected_option', 'is_correct', 'answered_at', 'checked_at',
+        'selected_option', 'is_correct',
     ];
+    // shown_at, answered_at and checked_at are server-only times: never mass-assigned.
 
     protected function casts(): array
     {

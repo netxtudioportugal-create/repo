@@ -2,19 +2,25 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\ServerRecordTimes;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 /** One IP clearance decision by an admin, on one master of one item. Never changed once written. */
 class IpClearance extends Model
 {
+    use ServerRecordTimes;
+
     public const UPDATED_AT = null;
+
+    /** voided_at is a record time too: set by the server, once (ServerRecordTimes). */
+    protected array $recordTimeColumns = ['voided_at'];
 
     public const DECISIONS = ['cleared', 'not_cleared'];
 
     protected $fillable = [
         'item_id', 'master_version', 'item_version', 'content_hash', 'decision', 'reference', 'note', 'decided_by', 'decided_by_name',
-        'voided_at', 'voided_by', 'voided_by_name', 'void_reason',
+        'voided_by', 'voided_by_name', 'void_reason',
     ];
 
     protected function casts(): array
