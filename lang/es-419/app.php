@@ -14,7 +14,7 @@ return [
     'homeSub' => 'Los ítems están agrupados en los seis dominios de contenido del RBT® Test Content Outline (3.ª ed.), vigente desde el 1 de enero de 2026.',
     'answered' => ':n de :t respondidas',
     'timedTitle' => 'Práctica cronometrada',
-    'timedBody' => 'Responde :t :items en :m :mins. Como referencia, el examen real da 90 minutos para 85 preguntas. Ves las respuestas correctas al terminar.',
+    'timedBody' => 'Responde :t :items en :time. Un solo cronómetro cubre todo el intento, incluida la revisión de tus respuestas. Cuando llega a cero, el intento se cierra y tus respuestas se envían. Ves las respuestas correctas al terminar.',
     'itemForms' => 'ítem|ítems',
     'minuteForms' => 'minuto|minutos',
     'timedStart' => 'Empezar práctica',
@@ -70,6 +70,12 @@ return [
     'itemMetaPublic' => 'Ítem :id, versión :v.',
     'reviewOf' => 'Ítem fallado :i de :t',
     'yourAnswerNone' => 'No respondiste este ítem.',
+    // Timed set: duration words and warnings (see App\Support\Duration).
+    'minuteFormsLeft' => 'minuto|minutos',
+    'secondForms' => 'segundo|segundos',
+    'secondFormsLeft' => 'segundo|segundos',
+    'timeAnd' => 'y',
+    'timeWarning' => 'Tiempo restante: :time.',
     // Staff test view: the line is built from the item's real review state.
     'itemMetaStaff' => 'Ítem :id, versión :v, tarea :task (:label).',
     'itemMetaStaffNoTask' => 'Ítem :id, versión :v.',

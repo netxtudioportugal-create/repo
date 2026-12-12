@@ -113,7 +113,8 @@ class PracticeFlowTest extends TestCase
 
         $this->post(route('practice.timed'));
         $session = PracticeSession::firstOrFail();
-        $this->assertEquals(4, (int) round($session->started_at->diffInMinutes($session->ends_at)));
+        // 3 questions: round(3 x 5400 / 85) = 191 seconds.
+        $this->assertSame(191, (int) round($session->started_at->diffInSeconds($session->ends_at)));
 
         $this->post(route('practice.answer', [$session, 1]), ['action' => 'next', 'option' => 'A']);
         $this->assertSame(0, ItemResponse::count()); // logged on submit, not on every click

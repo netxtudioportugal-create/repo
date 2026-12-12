@@ -14,7 +14,7 @@ return [
     'homeSub' => 'Practice items are grouped under the six content domains of the RBT® Test Content Outline (3rd ed.), used since January 1, 2026.',
     'answered' => ':n of :t answered',
     'timedTitle' => 'Timed practice set',
-    'timedBody' => 'Complete :t :items in :m :mins. For comparison, the real exam allows 90 minutes for 85 questions. You see the correct answers when you finish.',
+    'timedBody' => 'Answer :t :items in :time. One timer covers the whole attempt, including reviewing your answers. When it reaches zero, the attempt closes and your answers are submitted. You see the correct answers when you finish.',
     'itemForms' => 'item|items',
     'minuteForms' => 'minute|minutes',
     'timedStart' => 'Start timed set',
@@ -70,6 +70,12 @@ return [
     'itemMetaPublic' => 'Item :id, version :v.',
     'reviewOf' => 'Missed item :i of :t',
     'yourAnswerNone' => 'You did not answer this item.',
+    // Timed set: duration words and warnings (see App\Support\Duration).
+    'minuteFormsLeft' => 'minute|minutes',
+    'secondForms' => 'second|seconds',
+    'secondFormsLeft' => 'second|seconds',
+    'timeAnd' => 'and',
+    'timeWarning' => 'Time left: :time.',
     // Staff test view: the line is built from the item's real review state.
     'itemMetaStaff' => 'Item :id, version :v, task :task (:label).',
     'itemMetaStaffNoTask' => 'Item :id, version :v.',

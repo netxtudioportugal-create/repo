@@ -34,9 +34,16 @@ class PracticeService
         return $this->start($learner, SessionMode::Timed, $items, $staff);
     }
 
-    public static function timedMinutes(int $count): int
+    /** Total time of a timed set, in seconds: round(questions x 5400 / 85). */
+    public static function timedSeconds(int $count): int
     {
-        return $count * config('examprep.timed.minutes_per_item') + config('examprep.timed.extra_minutes');
+        return (int) round($count * config('examprep.timed.exam_seconds') / config('examprep.timed.exam_questions'));
+    }
+
+    /** Warning points (minutes left) that fall inside a set of this length, largest first. */
+    public static function timedWarnings(int $totalSeconds): array
+    {
+        return array_values(array_filter(config('examprep.timed.warnings_minutes'), fn ($m) => $m * 60 < $totalSeconds));
     }
 
     /** Records the first time an item was displayed, for response_time_ms. */
@@ -146,7 +153,7 @@ class PracticeService
                 'domain_id' => $domain?->id,
                 'is_staff_test' => $staff,
                 'started_at' => now(),
-                'ends_at' => $mode === SessionMode::Timed ? now()->addMinutes(self::timedMinutes($items->count())) : null,
+                'ends_at' => $mode === SessionMode::Timed ? now()->addSeconds(self::timedSeconds($items->count())) : null,
             ]);
 
             $items->values()->each(fn (Item $item, int $i) => $session->sessionItems()->create([

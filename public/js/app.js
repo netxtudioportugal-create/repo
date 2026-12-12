@@ -14,10 +14,24 @@
   if (timer && timer.dataset.endsAt) {
     var ends = Date.parse(timer.dataset.endsAt);
     var form = document.getElementById('finishForm');
+    var warnBox = document.getElementById('timeWarning');
+    var warnings = {};
+    try { warnings = JSON.parse(timer.dataset.warnings || '{}'); } catch (e) { warnings = {}; }
+    var shown = warnBox && !warnBox.hidden ? warnBox.textContent : '';
     var tick = function () {
       var ms = Math.max(0, ends - Date.now());
       var m = Math.floor(ms / 60000), s = Math.floor((ms % 60000) / 1000);
       timer.textContent = m + ':' + String(s).padStart(2, '0');
+      // The smallest warning point not yet passed below: 15, 5 or 1 minutes left.
+      var text = '';
+      Object.keys(warnings).map(Number).sort(function (a, b) { return b - a; }).forEach(function (at) {
+        if (ms / 1000 <= at) text = warnings[at];
+      });
+      if (warnBox && text && text !== shown) {
+        warnBox.textContent = text;
+        warnBox.hidden = false;
+        shown = text;
+      }
       if (ms <= 0) {
         clearInterval(id);
         if (form) form.submit();

@@ -20,11 +20,22 @@
             {{ $mode === 'review' ? __('app.reviewOf', ['i' => $index, 't' => $count]) : __('app.qOf', ['i' => $index, 't' => $count]) }}
         </span>
         @if ($mode === 'timed')
-            <span class="timer" id="timer" data-ends-at="{{ $session->ends_at->toIso8601String() }}" aria-label="{{ __('app.timeLeft') }}">--:--</span>
+            @php
+                $total = $session->started_at->diffInSeconds($session->ends_at, true);
+                $left = max(0, (int) now()->diffInSeconds($session->ends_at, false));
+                $warnAt = \App\Services\PracticeService::timedWarnings((int) round($total));
+                $warnings = collect($warnAt)->mapWithKeys(fn ($m) => [$m * 60 => __('app.timeWarning', ['time' => \App\Support\Duration::words($m * 60, 'left')])]);
+                $current = $warnings->filter(fn ($text, $at) => $left <= $at)->sortKeys()->first();
+            @endphp
+            <span class="timer" id="timer" data-ends-at="{{ $session->ends_at->toIso8601String() }}" data-warnings='@json($warnings)' aria-label="{{ __('app.timeLeft') }}">{{ sprintf('%d:%02d', intdiv($left, 60), $left % 60) }}</span>
         @elseif ($mode === 'domain')
             <a class="btn ghost" style="min-height:36px;padding:6px 14px" href="{{ route('home') }}">{{ __('app.exit') }}</a>
         @endif
     </div>
+    @if ($mode === 'timed')
+        {{-- Warnings at 15, 5 and 1 minutes left (only those inside the set). Shown on load without JavaScript; app.js updates it live. --}}
+        <p class="pending" id="timeWarning" role="alert" @if (! $current) hidden @endif>{{ $current }}</p>
+    @endif
     <div class="progress" aria-hidden="true"><span style="width:{{ $index / $count * 100 }}%"></span></div>
 
     @if ($staffView)

@@ -39,12 +39,18 @@ return [
     'release_gate_open' => (bool) env('EXAMPREP_RELEASE_GATE_OPEN', false),
 
     /*
-    | Timed set pace: about one minute per item plus one, similar to the real
-    | exam's 90 minutes for 85 questions.
+    | Timed set: the same proportion as the current RBT exam (85 questions,
+    | 75 scored and 10 unscored, in 90 minutes). The total time for a set is
+    | round(questions x 5400 / 85) seconds: 10 questions 10:35, 25 26:28,
+    | 50 52:56, 75 79:25, 85 90:00. There is no separate limit per question.
+    | One timer covers the whole attempt, including reviewing answers; it
+    | closes and submits at zero. Warnings at 15, 5 and 1 minutes left, only
+    | those shorter than the set's total time.
     */
     'timed' => [
-        'minutes_per_item' => 1,
-        'extra_minutes' => 1,
+        'exam_questions' => 85,
+        'exam_seconds' => 5400,
+        'warnings_minutes' => [15, 5, 1],
     ],
 
     'learner_cookie' => 'flow_learner',

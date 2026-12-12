@@ -15,7 +15,7 @@ return [
     'homeSub' => 'Завдання згруповано за шістьма доменами змісту RBT® Test Content Outline (3-тє вид.), що діє з 1 січня 2026 року.',
     'answered' => 'Виконано :n з :t',
     'timedTitle' => 'Тренування на час',
-    'timedBody' => 'Виконайте :t :items за :m :mins. Для порівняння: на реальному іспиті передбачено 90 хвилин на 85 запитань. Правильні відповіді ви побачите після завершення.',
+    'timedBody' => 'Виконайте :t :items за :time. Один таймер діє на всю спробу, включно з переглядом відповідей. Коли час закінчиться, спробу буде закрито, а відповіді надіслано автоматично. Правильні відповіді ви побачите після завершення.',
     'itemForms' => 'завдання|завдання|завдань',
     'minuteForms' => 'хвилину|хвилини|хвилин',
     'timedStart' => 'Почати тренування',
@@ -71,6 +71,12 @@ return [
     'itemMetaPublic' => 'Завдання :id, версія :v.',
     'reviewOf' => 'Помилка :i з :t',
     'yourAnswerNone' => 'Ви не відповіли на це завдання.',
+    // Timed set: duration words and warnings (see App\Support\Duration).
+    'minuteFormsLeft' => 'хвилина|хвилини|хвилин',
+    'secondForms' => 'секунду|секунди|секунд',
+    'secondFormsLeft' => 'секунда|секунди|секунд',
+    'timeAnd' => 'і',
+    'timeWarning' => 'Залишилось часу: :time.',
     // Staff test view: the line is built from the item's real review state.
     'itemMetaStaff' => 'Завдання :id, версія :v, задача :task (:label).',
     'itemMetaStaffNoTask' => 'Завдання :id, версія :v.',
