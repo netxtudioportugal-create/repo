@@ -123,6 +123,33 @@ class Item extends Model
         return $this->fairnessReviews->filter(fn (FairnessReview $f) => $f->coversCurrentMaster($this))->sortBy('round')->last();
     }
 
+    /** Dated revisions of the source record, newest first. */
+    public function sourceRevisions(): HasMany
+    {
+        return $this->hasMany(ItemSourceRevision::class)->latest('id');
+    }
+
+    /**
+     * SHA-256 (UTF-8) of the English stem, options A to D and rationales A to D,
+     * one per line (the key rationale in the key's place). This is the "text
+     * hash" or "content hash sha256" quoted in lock notes and sign-offs.
+     */
+    public function textSha256(): ?string
+    {
+        $en = $this->translations->where('locale', config('examprep.fallback_locale'))->sortByDesc('version')->first();
+        if (! $en) {
+            return null;
+        }
+        $key = $this->getAttribute('key');
+        $rationale = fn (string $l) => $l === $key ? $en->rationale : ($en->option_rationales[$l] ?? '');
+
+        return hash('sha256', implode("\n", [
+            $en->stem,
+            ...array_map(fn ($l) => $en->options[$l] ?? '', ['A', 'B', 'C', 'D']),
+            ...array_map($rationale, ['A', 'B', 'C', 'D']),
+        ]));
+    }
+
     public function statusChanges(): HasMany
     {
         return $this->hasMany(ItemStatusChange::class)->latest('id');

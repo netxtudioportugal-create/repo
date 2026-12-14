@@ -50,6 +50,18 @@ class DatabaseSeeder extends Seeder
 
                 continue;
             }
+            if (isset($data['source_revisions'])) {
+                $r = app(\App\Services\SourceRevisions::class)->apply($data['source_revisions']);
+                $this->command?->info(sprintf('%s: %d source record revisions.', basename(dirname($file)).'/'.basename($file), count($r['recorded'])));
+
+                continue;
+            }
+            if (isset($data['lock_notes'])) {
+                $r = app(\App\Services\EnglishLockNotes::class)->apply($data['lock_notes']);
+                $this->command?->info(sprintf('%s: %d English lock notes, %d not added.', basename(dirname($file)).'/'.basename($file), count($r['written']), count($r['held'])));
+
+                continue;
+            }
             if (isset($data['terminology'])) {
                 $terms = $terminology->import($data['terminology']);
                 $this->command?->info(sprintf('%s: terminology %d created.', basename(dirname($file)).'/'.basename($file), count($terms['created'])));

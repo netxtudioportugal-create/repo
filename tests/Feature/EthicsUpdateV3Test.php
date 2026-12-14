@@ -1,0 +1,188 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\FairnessReview;
+use App\Models\Item;
+use App\Models\ItemSourceRevision;
+use App\Models\ItemTranslation;
+use App\Services\EnglishLockNotes;
+use App\Services\FairnessDecisions;
+use App\Services\LanguageCorrections;
+use App\Services\SourceRevisions;
+use App\Services\TerminologyImporter;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
+use Tests\TestCase;
+
+/**
+ * Ethics update v3 (steps 7, 8, 9) and v3.1 (step 11) on Domain F, and the
+ * English lock notes of the other 10 Domain F masters, applied on top of
+ * staging as it is: Ethics 3 to 6, Domain B, pt-BR corrections, fairness
+ * F/A/B recorded.
+ */
+class EthicsUpdateV3Test extends TestCase
+{
+    private const NEW = ['F-02-001' => 4, 'F-05-002' => 3, 'F-06-001-R' => 2, 'F-08-003' => 3];
+
+    private function seedStaging(): void
+    {
+        $this->seedTaxonomy();
+        app(TerminologyImporter::class)->import(array_map(fn ($f) => $this->readJson($f), glob(config('examprep.terminology.path').'/*.json')));
+        $this->importFile($this->readJson(config('examprep.items_file')));
+        foreach ([3, 4, 5, 6] as $step) {
+            $this->importFile($this->pilotStep($step));
+        }
+        app(TerminologyImporter::class)->import($this->pilotStep(1, 'domain-b')['terminology']);
+        foreach ([2, 3] as $step) {
+            $this->importFile($this->pilotStep($step, 'domain-b'));
+        }
+        Item::whereIn('code', ['A-01', 'A-02', 'B-01', 'B-02', 'C-01', 'C-02', 'D-01', 'D-02', 'E-01', 'E-02'])->update(['status' => 'retired']);
+        app(LanguageCorrections::class)->apply($this->pilotStep(1, 'ptbr-corrections-v1')['corrections']);
+        // Domain A items are not seeded here: keep only the F and B decisions.
+        $fairness = $this->pilotStep(1, 'fairness-f-a-b-v1')['fairness'];
+        $fairness['rounds'][0]['decisions'] = array_values(array_filter($fairness['rounds'][0]['decisions'], fn ($d) => ! str_starts_with($d['item_code'], 'A-')));
+        app(FairnessDecisions::class)->record($fairness);
+    }
+
+    private function current(string $code, string $locale): ItemTranslation
+    {
+        return ItemTranslation::whereHas('item', fn ($q) => $q->where('code', $code))->where('locale', $locale)->orderByDesc('version')->first();
+    }
+
+    private function item(string $code): Item
+    {
+        return Item::where('code', $code)->with('domain', 'task', 'translations', 'fairnessReviews', 'ipClearances')->sole();
+    }
+
+    public function test_steps_7_8_and_11_bring_the_new_masters_and_their_approved_rationales(): void
+    {
+        $this->seedStaging();
+
+        $this->artisan('pilot:import', ['--batch' => 'ethics-update-v3', '--step' => 7])->assertSuccessful();
+        foreach (self::NEW as $code => $version) {
+            $item = $this->item($code);
+            $this->assertSame($version, $item->master_version);
+            $this->assertSame('draft', $item->status->value);
+            $this->assertSame('pending', $item->ip_clearance);
+            $this->assertNull($item->currentFairnessReview(), "{$code}: the earlier fairness decision does not cover the new master");
+            preg_match('/sha256 ([0-9a-f]{12})/', $this->current($code, 'en-US')->language_notes, $m);
+            $this->assertStringStartsWith($m[1], $item->textSha256(), "{$code}: lock note names the text hash");
+            foreach (['pt-BR', 'es-419', 'uk-UA', 'ru-UA'] as $locale) {
+                $this->assertTrue($this->current($code, $locale)->isStale(), "{$code} {$locale} stale after step 7");
+            }
+        }
+
+        $this->artisan('pilot:import', ['--batch' => 'ethics-update-v3', '--step' => 8])->assertSuccessful();
+        $this->artisan('pilot:import', ['--batch' => 'ethics-update-v3', '--step' => 11])->assertSuccessful();
+
+        foreach (self::NEW as $code => $version) {
+            foreach (['pt-BR', 'es-419', 'uk-UA', 'ru-UA'] as $locale) {
+                $record = $this->current($code, $locale);
+                if ($code === 'F-08-003' && $locale === 'pt-BR') {
+                    // Held: the file would undo the 2026-11-14 hyphen fix.
+                    $this->assertSame(2, $record->version);
+                    $this->assertTrue($record->isStale());
+
+                    continue;
+                }
+                $this->assertSame('approved', $record->language_status->value, "{$code} {$locale}");
+                $this->assertSame($version, $record->source_master_version);
+                $this->assertSame(in_array($locale, ['uk-UA', 'ru-UA'], true) ? 3 : 2, $record->version);
+                $this->assertSame(in_array($locale, ['uk-UA', 'ru-UA'], true) ? 'Yevheniia Lobas' : 'Americo Silva, MS, BCBA, IBA', $record->language_reviewer);
+            }
+        }
+        $this->assertSame('Dar os presentes a outras pessoas não altera o padrão repetido de aceitá-los.', $this->current('F-08-003', 'pt-BR')->option_rationales['D']);
+    }
+
+    public function test_step_9_revises_source_records_without_touching_text_hashes_or_decisions(): void
+    {
+        $this->seedStaging();
+        $codes = ['F-04-001', 'B-01-001', 'B-01-002', 'B-01-003', 'B-02-001', 'B-03-001', 'B-03-002', 'B-03-003'];
+        $before = collect($codes)->mapWithKeys(fn ($c) => [$c => [($i = $this->item($c))->master_version, $i->version, $i->content_hash, $i->textSha256(), $i->status->value, $i->ip_clearance]]);
+        $translations = DB::table('item_translations')->orderBy('id')->get()->toJson();
+        $fairness = FairnessReview::count();
+
+        $this->artisan('pilot:import', ['--batch' => 'ethics-update-v3', '--step' => 9, '--dry-run' => true])->assertSuccessful();
+        $this->assertSame(0, ItemSourceRevision::count());
+
+        $this->artisan('pilot:import', ['--batch' => 'ethics-update-v3', '--step' => 9])->assertSuccessful();
+        $this->assertSame(10, ItemSourceRevision::count());
+
+        foreach ($codes as $code) {
+            $i = $this->item($code);
+            $this->assertSame($before[$code], [$i->master_version, $i->version, $i->content_hash, $i->textSha256(), $i->status->value, $i->ip_clearance], $code);
+            $this->assertNotNull($i->currentFairnessReview(), "{$code}: fairness still covers the master");
+        }
+        $this->assertSame($translations, DB::table('item_translations')->orderBy('id')->get()->toJson());
+        $this->assertSame($fairness, FairnessReview::count());
+
+        $f04 = $this->item('F-04-001');
+        $this->assertStringStartsWith('RBT Test Content Outline, 3rd ed., F.4 (alignment); Parsons', $f04->authority_source);
+        $this->assertSame('Parsons, Rollyson, and Reid (2012); RBT TCO 3rd ed.', $f04->authority_version);
+        $this->assertSame('2026-12-10', $f04->source_checked_on->toDateString());
+        $rev = ItemSourceRevision::where('field', 'source_checked_on')->sole();
+        $this->assertNull($rev->old_value);
+        $this->assertSame('2026-12-10', $rev->new_value);
+        $this->assertSame($f04->content_hash, $rev->content_hash);
+
+        $this->actingAs(\App\Models\User::factory()->role(\App\Enums\StaffRole::Admin)->create())
+            ->get(route('staff.items.show', 'F-04-001'))->assertOk()
+            ->assertSee('Source record')->assertSee('source_checked_on')->assertSee('Parsons, Rollyson, and Reid (2012); RBT TCO 3rd ed.')
+            ->assertSee('Domain F Rationale and Source Sign-off v2 (2026-12-10)');
+
+        // Re-run: nothing new.
+        $this->artisan('pilot:import', ['--batch' => 'ethics-update-v3', '--step' => 9])->assertSuccessful();
+        $this->assertSame(10, ItemSourceRevision::count());
+    }
+
+    public function test_a_source_revision_stops_when_staging_holds_another_value(): void
+    {
+        $this->seedStaging();
+        Item::where('code', 'B-01-001')->update(['authority_source' => 'something else']);
+
+        try {
+            app(SourceRevisions::class)->apply($this->pilotStep(9, 'ethics-update-v3')['source_revisions']);
+            $this->fail('Expected a rejection.');
+        } catch (ValidationException $e) {
+            $this->assertArrayHasKey('B-01-001|authority_source', $e->errors());
+        }
+        $this->assertSame(0, ItemSourceRevision::count());
+        $this->assertNull(Item::where('code', 'F-04-001')->value('authority_version'));
+    }
+
+    public function test_a_text_field_cannot_be_revised_as_a_source_record(): void
+    {
+        $this->expectException(ValidationException::class);
+        app(SourceRevisions::class)->apply(['revisions' => [[
+            'item_code' => 'F-04-001', 'field' => 'source_ref', 'current_value' => null, 'new_value' => 'x', 'approved_in' => 'x', 'approved_on' => '2026-12-10',
+        ]]]);
+    }
+
+    public function test_lock_notes_are_written_exactly_and_only_where_version_and_hash_match(): void
+    {
+        $this->seedStaging();
+        $file = $this->pilotStep(1, 'domain-f-lock-notes-v1')['lock_notes'];
+        $items = DB::table('items')->orderBy('id')->get()->toJson();
+
+        // One row with a wrong hash is stopped; the others go in.
+        $file['notes'][0]['text_sha256'] = str_repeat('0', 64);
+        $report = app(EnglishLockNotes::class)->apply($file);
+        $this->assertCount(9, $report['written']);
+        $this->assertArrayHasKey('F-01-001', $report['held']);
+        $this->assertNull($this->current('F-01-001', 'en-US')->language_notes);
+
+        $this->artisan('pilot:import', ['--batch' => 'domain-f-lock-notes-v1', '--step' => 1])->assertSuccessful();
+        foreach ($this->pilotStep(1, 'domain-f-lock-notes-v1')['lock_notes']['notes'] as $row) {
+            $this->assertSame($row['english_lock_note'], $this->current($row['item_code'], 'en-US')->language_notes);
+            $item = $this->item($row['item_code']);
+            $this->assertSame($row['master_version'], $item->master_version);
+        }
+        $this->assertSame($items, DB::table('items')->orderBy('id')->get()->toJson());
+
+        // A different note already there is never overwritten.
+        $other = $file;
+        $other['notes'] = [array_merge($this->pilotStep(1, 'domain-f-lock-notes-v1')['lock_notes']['notes'][1], ['english_lock_note' => 'another note'])];
+        $this->assertArrayHasKey('F-03-001', app(EnglishLockNotes::class)->apply($other)['held']);
+    }
+}

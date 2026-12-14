@@ -29,6 +29,8 @@ class PilotEvidence
                 ...($d['masters'] ?? []),
                 ...($d['corrections']['text_changes'] ?? []),
                 ...($d['corrections']['language_status'] ?? []),
+                ...($d['source_revisions']['revisions'] ?? []),
+                ...($d['lock_notes']['notes'] ?? []),
                 ...collect($d['fairness']['rounds'] ?? [])->flatMap(fn ($r) => $r['decisions'])->all(),
             ])
             ->pluck('item_code')->unique()->sort()->values()->all();
@@ -50,7 +52,7 @@ class PilotEvidence
         $items = Item::query()
             ->when($domain !== null, fn ($q) => $q->whereHas('domain', fn ($q) => $q->where('code', $domain)))
             ->when($codes !== null, fn ($q) => $q->whereIn('code', $codes))
-            ->with('translations', 'fairnessReviews', 'ipClearances')->orderBy('code')->get();
+            ->with('domain', 'task', 'translations', 'fairnessReviews', 'ipClearances', 'sourceRevisions')->orderBy('code')->get();
 
         $languages = [];
         foreach (array_diff($allowed, [$fallback]) as $locale) {
@@ -109,6 +111,24 @@ class PilotEvidence
                     : ($i->fairnessReviews->isEmpty() ? 'none' : 'needed: master changed'),
                 'stale' => $i->currentTranslations()->filter->isStale()->keys()->join(', '),
             ])->all(),
+            // English masters: text hash, lock note and source record history.
+            'english' => $items->map(function (Item $i) use ($fallback) {
+                $en = $i->translations->where('locale', $fallback)->sortByDesc('version')->first();
+                $hash = $i->textSha256();
+                $notes = (string) $en?->language_notes;
+                preg_match('/sha256 ([0-9a-f]{12,64})/', $notes, $m);
+                $last = $i->sourceRevisions->first();
+
+                return [
+                    'item' => $i->code,
+                    'master_version' => $i->master_version,
+                    'content_revision' => $i->version,
+                    'text_sha256' => $hash ? substr($hash, 0, 12) : null,
+                    'lock_note' => $notes === '' ? 'none' : (isset($m[1]) ? (str_starts_with((string) $hash, $m[1]) ? 'yes, hash matches text' : 'yes, hash DIFFERS from text') : 'yes, no hash in note'),
+                    'content_hash_matches_text' => hash_equals((string) $i->content_hash, app(ItemImporter::class)->recomputedHash($i)) ? 'yes' : 'NO',
+                    'source_revisions' => $last ? $i->sourceRevisions->count()." (last: {$last->approved_on})" : '0',
+                ];
+            })->all(),
             'records' => $items->flatMap(fn (Item $i) => $i->currentTranslations()
                 ->reject(fn ($t) => $t->locale === $fallback)
                 ->map(fn ($t) => [

@@ -2,9 +2,11 @@
 
 namespace App\Console\Commands;
 
+use App\Services\EnglishLockNotes;
 use App\Services\FairnessDecisions;
 use App\Services\ItemImporter;
 use App\Services\LanguageCorrections;
+use App\Services\SourceRevisions;
 use App\Services\TerminologyImporter;
 use Illuminate\Console\Command;
 use Illuminate\Validation\ValidationException;
@@ -42,6 +44,8 @@ class PilotImport extends Command
             match (true) {
                 isset($file['terminology']) => $this->terminology($terminology, $file['terminology']),
                 isset($file['fairness']) => $this->fairness(app(FairnessDecisions::class), $file['fairness'], "{$file['source']} (batch {$name}, step {$step})"),
+                isset($file['source_revisions']) => $this->sourceRevisions(app(SourceRevisions::class), $file['source_revisions'], "{$file['source']} (batch {$name}, step {$step})"),
+                isset($file['lock_notes']) => $this->lockNotes(app(EnglishLockNotes::class), $file['lock_notes']),
                 isset($file['corrections']) => $this->corrections($corrections, $file['corrections'], "{$file['source']} (batch {$name}, step {$step})"),
                 default => $this->items($items, $file),
             };
@@ -60,7 +64,9 @@ class PilotImport extends Command
             return self::SUCCESS;
         }
 
-        return $this->call('pilot:evidence', ['--batch' => $name] + (isset($file['corrections']) ? ['--records' => true] : []));
+        return $this->call('pilot:evidence', ['--batch' => $name]
+            + (isset($file['corrections']) || isset($file['languages']) ? ['--records' => true] : [])
+            + (isset($file['source_revisions']) || isset($file['lock_notes']) || ! empty($file['masters']) ? ['--english' => true] : []));
     }
 
     private function terminology(TerminologyImporter $importer, array $packages): void
@@ -86,6 +92,39 @@ class PilotImport extends Command
         ]);
         $this->table(['Item', 'Last decision'], collect($report['final'])->map(fn ($d, $code) => [$code, $d])->values()->all());
         $this->line($report['untouched'] ? '  unchanged: items and language records (status, BCBA, release and language fields)' : '  CHANGED: items or language records');
+    }
+
+    private function sourceRevisions(SourceRevisions $service, array $data, string $source): void
+    {
+        $report = $service->apply($data, (bool) $this->option('dry-run'), $source);
+
+        $this->table(['Source record revisions', 'Count'], [
+            ['Recorded now', count($report['recorded'])],
+            ['Already recorded', count($report['unchanged'])],
+        ]);
+        foreach ($report['recorded'] as $id) {
+            $this->line("  revised: {$id}");
+        }
+        foreach ($report['untouched'] as $what => $same) {
+            $this->line(($same ? '  unchanged: ' : '  CHANGED: ').$what);
+        }
+    }
+
+    private function lockNotes(EnglishLockNotes $service, array $data): void
+    {
+        $report = $service->apply($data, (bool) $this->option('dry-run'));
+
+        $this->table(['English lock notes', 'Count'], [
+            ['Written now', count($report['written'])],
+            ['Already there', count($report['unchanged'])],
+            ['Not added (stopped)', count($report['held'])],
+        ]);
+        foreach ($report['held'] as $code => $reason) {
+            $this->warn("  not added, {$code}: {$reason}");
+        }
+        foreach ($report['untouched'] as $what => $same) {
+            $this->line(($same ? '  unchanged: ' : '  CHANGED: ').$what);
+        }
     }
 
     private function corrections(LanguageCorrections $service, array $data, string $source): void

@@ -218,6 +218,29 @@
             </table>
         </section>
         <section class="card">
+            <h2>Source record</h2>
+            <p class="small">
+                Standard: {{ $item->source_ref ?? '—' }}<br>
+                Authority: {{ $item->authority_source ?? '—' }}<br>
+                Authority version: {{ $item->authority_version ?? '—' }}<br>
+                Checked on: {{ $item->source_checked_on?->toDateString() ?? '—' }}
+            </p>
+            @if ($item->sourceRevisions->isNotEmpty())
+                <table class="grid">
+                    @foreach ($item->sourceRevisions as $r)
+                        <tr>
+                            <td>{{ \App\Support\AuditTime::show($r->created_at) }}</td>
+                            <td>{{ $r->field }}<br><span class="muted small">on master v{{ $r->master_version }}, revision {{ $r->item_version }}</span></td>
+                            <td><span class="muted">was:</span> {{ $r->old_value ?? '(blank)' }}<br><span class="muted">now:</span> {{ $r->new_value ?? '(blank)' }}<br><span class="muted small">Approved in {{ $r->approved_in }} ({{ $r->approved_on }})</span></td>
+                        </tr>
+                    @endforeach
+                </table>
+            @else
+                <p class="muted small">No source record revision.</p>
+            @endif
+            <p class="muted small">A source record revision is not a text change: no new master, no new revision, content hash unchanged.</p>
+        </section>
+        <section class="card">
             <h2>Versions</h2>
             <table class="grid">
                 @foreach ($item->versions as $v)

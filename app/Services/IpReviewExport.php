@@ -61,7 +61,6 @@ class IpReviewExport
             $en = $item->translations->where('locale', config('examprep.fallback_locale'))->sortByDesc('version')->first();
             $key = $item->getAttribute('key');
             $rationale = fn (string $l) => $l === $key ? $en->rationale : ($en->option_rationales[$l] ?? '');
-            $text = implode("\n", [$en->stem, ...array_map(fn ($l) => $en->options[$l], ['A', 'B', 'C', 'D']), ...array_map($rationale, ['A', 'B', 'C', 'D'])]);
             $matches = hash_equals((string) $item->content_hash, $this->importer->recomputedHash($item));
             if (! $matches) {
                 $mismatch[] = $item->code;
@@ -76,7 +75,7 @@ class IpReviewExport
                 $en->stem, $en->options['A'], $en->options['B'], $en->options['C'], $en->options['D'], $key,
                 $rationale('A'), $rationale('B'), $rationale('C'), $rationale('D'),
                 $item->source_ref, $item->authority_source, $item->authority_version, $item->source_checked_on?->toDateString(),
-                $item->content_hash, $matches ? 'yes' : 'NO', hash('sha256', $text), $now->format('Y-m-d\TH:i:s\Z'), $from,
+                $item->content_hash, $matches ? 'yes' : 'NO', $item->textSha256(), $now->format('Y-m-d\TH:i:s\Z'), $from,
             ];
         }
 

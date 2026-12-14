@@ -1,0 +1,221 @@
+{
+  "source": "Flow_ExamPrep_Ethics_Update_Import_v3.xlsx",
+  "batch": "ethics-update-v3",
+  "phase": 3,
+  "step": 8,
+  "contains": "7 of 8 pt-BR/es-419 language records, approved by Americo Silva, MS, BCBA, IBA, 2026-12-11. pt-BR F-08-003 v3 is held: besides the key rationale it would undo the 2026-11-14 hyphen fix in rationale D (aceitá-los).",
+  "held": [
+    {
+      "item_code": "F-08-003",
+      "locale": "pt-BR",
+      "version": 3,
+      "reason": "Option D rationale in the file is \"…de aceitá los.\" but staging v2 (pt-BR corrections v1, review r2 2026-11-14) has \"…de aceitá-los.\" The file rule says: stop and post the diff."
+    }
+  ],
+  "masters": [],
+  "languages": [
+    {
+      "item_code": "F-02-001",
+      "locale": "pt-BR",
+      "version": 2,
+      "source_master_version": 4,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva, MS, BCBA, IBA",
+      "language_reviewed_on": "2026-12-11",
+      "language_notes": "Key rationale (D) re-translated for English master v4; approved in Domain F Rationales Language Review pt-BR/es-419, signed 2026-12-11. All other fields must equal the current staging record (dry run check).",
+      "stem": "Um supervisor acrescenta um procedimento de reforçamento com fichas que o RBT nunca implementou. Há um plano escrito disponível, mas o RBT não recebeu treinamento nem demonstrou o procedimento. O que o RBT deve fazer primeiro?",
+      "options": {
+        "A": {
+          "text": "Ler o plano escrito com atenção e implementar o procedimento de forma independente na próxima sessão",
+          "rationale": "Um plano escrito, por si só, não é suficiente para estabelecer competência."
+        },
+        "B": {
+          "text": "Pedir à pessoa cuidadora, que já viu o procedimento ser usado, que o demonstre durante a sessão",
+          "rationale": "A pessoa cuidadora não substitui o treinamento profissional e a supervisão necessários."
+        },
+        "C": {
+          "text": "Recusar-se a trabalhar novamente com esse cliente e pedir ao supervisor que transfira o caso",
+          "rationale": "Em geral, a questão pode ser resolvida com treinamento. Afastar-se do caso, mesmo por meio de transferência, não é o primeiro passo."
+        },
+        "D": {
+          "text": "Informar ao supervisor que são necessários treinamento e verificação de competência antes da implementação",
+          "rationale": "Os Padrões 1.06 e 2.04 exigem treinamento adequado e verificação de competência pelo supervisor antes que um RBT use um procedimento desconhecido. O RBT deve informar o supervisor, documentar a comunicação e concluir essas etapas antes da implementação."
+        }
+      }
+    },
+    {
+      "item_code": "F-02-001",
+      "locale": "es-419",
+      "version": 2,
+      "source_master_version": 4,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva, MS, BCBA, IBA",
+      "language_reviewed_on": "2026-12-11",
+      "language_notes": "Key rationale (D) re-translated for English master v4; approved in Domain F Rationales Language Review pt-BR/es-419, signed 2026-12-11. All other fields must equal the current staging record (dry run check).",
+      "stem": "Un supervisor añade un procedimiento de reforzamiento con fichas que el RBT nunca ha implementado. Hay un plan escrito disponible, pero el RBT no ha recibido entrenamiento ni ha demostrado el procedimiento. ¿Qué debe hacer primero?",
+      "options": {
+        "A": {
+          "text": "Leer el plan escrito con atención e implementar el procedimiento de forma independiente en la próxima sesión",
+          "rationale": "Un plan escrito por sí solo no es suficiente para establecer competencia."
+        },
+        "B": {
+          "text": "Pedir a la persona cuidadora, que ya ha visto usar el procedimiento, que lo demuestre durante la sesión",
+          "rationale": "La persona cuidadora no sustituye el entrenamiento profesional y la supervisión requeridos."
+        },
+        "C": {
+          "text": "Negarse a volver a trabajar con este cliente y pedir al supervisor que reasigne el caso",
+          "rationale": "Por lo general, la situación puede resolverse con entrenamiento. Retirarse del caso, incluso mediante una reasignación, no es el primer paso."
+        },
+        "D": {
+          "text": "Informar al supervisor que se requieren entrenamiento y verificación de competencia antes de la implementación",
+          "rationale": "Los Estándares 1.06 y 2.04 exigen un entrenamiento adecuado y que el supervisor verifique la competencia antes de que un RBT use un procedimiento desconocido. El RBT debe informar al supervisor, documentar la comunicación y completar esos pasos antes de la implementación."
+        }
+      }
+    },
+    {
+      "item_code": "F-05-002",
+      "locale": "pt-BR",
+      "version": 2,
+      "source_master_version": 3,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva, MS, BCBA, IBA",
+      "language_reviewed_on": "2026-12-11",
+      "language_notes": "Key rationale (D) re-translated for English master v3; approved in Domain F Rationales Language Review pt-BR/es-419, signed 2026-12-11. All other fields must equal the current staging record (dry run check).",
+      "stem": "O empregador do RBT exige que todas as notas de sessão sejam inseridas somente por meio de uma plataforma de software segura designada. O RBT também possui um aplicativo pessoal criptografado para anotações que não foi aprovado pelo empregador. O que o RBT deve fazer?",
+      "options": {
+        "A": {
+          "text": "Usar o aplicativo pessoal criptografado porque a criptografia, por si só, atende aos requisitos de confidencialidade",
+          "rationale": "A criptografia, por si só, não é suficiente. O Código exige o cumprimento dos requisitos do empregador, e o aplicativo não foi aprovado."
+        },
+        "B": {
+          "text": "Perguntar à família do cliente qual dos dois sistemas prefere para as anotações das sessões do filho",
+          "rationale": "O sistema de registro é determinado pelos requisitos da organização, e não pela preferência da família."
+        },
+        "C": {
+          "text": "Alternar entre os dois sistemas, conforme o dispositivo mais conveniente em cada sessão",
+          "rationale": "O uso inconsistente de sistemas contorna os controles estabelecidos pelo empregador e dispersa os dados."
+        },
+        "D": {
+          "text": "Usar a plataforma exigida pelo empregador, mesmo que o aplicativo pessoal também criptografe as anotações",
+          "rationale": "O Padrão 2.08 vincula a confidencialidade aos requisitos do BACB, do empregador e da legislação aplicável. A plataforma exigida pelo empregador é um desses requisitos; por isso, ela rege a conduta do RBT mesmo que o aplicativo alternativo ofereça criptografia."
+        }
+      }
+    },
+    {
+      "item_code": "F-05-002",
+      "locale": "es-419",
+      "version": 2,
+      "source_master_version": 3,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva, MS, BCBA, IBA",
+      "language_reviewed_on": "2026-12-11",
+      "language_notes": "Key rationale (D) re-translated for English master v3; approved in Domain F Rationales Language Review pt-BR/es-419, signed 2026-12-11. All other fields must equal the current staging record (dry run check).",
+      "stem": "El empleador del RBT exige que todas las notas de sesión se ingresen únicamente mediante una plataforma de software segura designada. El RBT también tiene una aplicación personal cifrada para notas que el empleador no ha aprobado. ¿Qué debe hacer?",
+      "options": {
+        "A": {
+          "text": "Usar la aplicación personal cifrada porque el cifrado por sí solo cumple los requisitos de confidencialidad",
+          "rationale": "El cifrado por sí solo no es suficiente. El Código exige cumplir los requisitos del empleador, y la aplicación no ha sido aprobada."
+        },
+        "B": {
+          "text": "Preguntar a la familia del cliente cuál de los dos sistemas prefiere para las notas de sesión de su hijo",
+          "rationale": "El sistema de registro lo determinan los requisitos de la organización, no la preferencia de la familia."
+        },
+        "C": {
+          "text": "Alternar entre ambos sistemas, según el dispositivo más conveniente en cada sesión",
+          "rationale": "El uso inconsistente de sistemas elude los controles establecidos por el empleador y dispersa los datos."
+        },
+        "D": {
+          "text": "Usar la plataforma exigida por el empleador, aunque la aplicación personal también cifre las notas",
+          "rationale": "El Estándar 2.08 vincula la confidencialidad con los requisitos del BACB, del empleador y de la ley aplicable. La plataforma que exige el empleador es uno de esos requisitos; por eso, rige la conducta del RBT aunque la aplicación alternativa ofrezca cifrado."
+        }
+      }
+    },
+    {
+      "item_code": "F-06-001-R",
+      "locale": "pt-BR",
+      "version": 2,
+      "source_master_version": 2,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva, MS, BCBA, IBA",
+      "language_reviewed_on": "2026-12-11",
+      "language_notes": "Key rationale (B) re-translated for English master v2; approved in Domain F Rationales Language Review pt-BR/es-419, signed 2026-12-11. All other fields must equal the current staging record (dry run check).",
+      "stem": "O perfil profissional de um RBT nas redes sociais apresenta o cargo “Behavior Analyst”. A pessoa possui certificação RBT, mas não possui outra qualificação profissional em análise do comportamento. Qual é a principal preocupação ética?",
+      "options": {
+        "A": {
+          "text": "Não há problema porque a pessoa aplica procedimentos de análise do comportamento todos os dias",
+          "rationale": "Implementar procedimentos sob supervisão faz parte do papel do RBT e não torna o título “Behavior Analyst” correto."
+        },
+        "B": {
+          "text": "O título apresenta incorretamente o status profissional; declarações públicas devem refletir com precisão a certificação RBT",
+          "rationale": "Segundo o Padrão 1.05, o RBT deve representar suas qualificações profissionais com exatidão e não pode exagerá-las. O título “Behavior Analyst” sugere qualificações ou autoridade além da certificação RBT e, portanto, representa incorretamente o status profissional, independentemente das tarefas diárias."
+        },
+        "C": {
+          "text": "O perfil só é preocupante se for possível identificar um cliente por meio dele",
+          "rationale": "A representação incorreta do status profissional é uma preocupação independentemente da possibilidade de identificar um cliente. A identificação do cliente é uma questão separada segundo o Padrão 2.09."
+        },
+        "D": {
+          "text": "Um perfil em rede social é atividade pessoal e não está sujeito ao Código de Ética do RBT",
+          "rationale": "Um perfil que apresenta um título profissional constitui uma declaração pública sobre atividade profissional e está sujeito ao Padrão 1.05 e à tarefa F.6 do TCO."
+        }
+      }
+    },
+    {
+      "item_code": "F-06-001-R",
+      "locale": "es-419",
+      "version": 2,
+      "source_master_version": 2,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva, MS, BCBA, IBA",
+      "language_reviewed_on": "2026-12-11",
+      "language_notes": "Key rationale (B) re-translated for English master v2; approved in Domain F Rationales Language Review pt-BR/es-419, signed 2026-12-11. All other fields must equal the current staging record (dry run check).",
+      "stem": "El perfil profesional de un RBT en redes sociales muestra el cargo “Behavior Analyst”. La persona tiene certificación RBT, pero no posee otra cualificación profesional en análisis de conducta. ¿Cuál es la principal preocupación ética?",
+      "options": {
+        "A": {
+          "text": "No hay problema porque la persona aplica procedimientos de análisis de conducta todos los días",
+          "rationale": "Implementar procedimientos bajo supervisión forma parte del rol del RBT y no hace correcto el título “Behavior Analyst”."
+        },
+        "B": {
+          "text": "El título representa de manera incorrecta su estatus profesional; las declaraciones públicas deben reflejar con precisión la certificación RBT",
+          "rationale": "Según el Estándar 1.05, un RBT debe representar sus cualificaciones profesionales con exactitud y no exagerarlas. El título “Behavior Analyst” sugiere cualificaciones o autoridad más allá de la certificación RBT y, por lo tanto, representa incorrectamente el estatus profesional independientemente de las funciones diarias."
+        },
+        "C": {
+          "text": "El perfil solo es preocupante si se puede identificar a un cliente a partir de él",
+          "rationale": "La representación incorrecta del estatus profesional es una preocupación independientemente de que pueda identificarse a un cliente. La identificación del cliente es una cuestión separada según el Estándar 2.09."
+        },
+        "D": {
+          "text": "Un perfil en redes sociales es actividad personal y no está cubierto por el Código de Ética del RBT",
+          "rationale": "Un perfil que presenta un título profesional constituye una declaración pública sobre actividad profesional y está sujeto al Estándar 1.05 y a la tarea F.6 del TCO."
+        }
+      }
+    },
+    {
+      "item_code": "F-08-003",
+      "locale": "es-419",
+      "version": 2,
+      "source_master_version": 3,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva, MS, BCBA, IBA",
+      "language_reviewed_on": "2026-12-11",
+      "language_notes": "Key rationale (C) re-translated for English master v3; approved in Addendum 1 to Domain F Sign-off v2 (pt-BR, es-419 approved), signed 2026-12-11. All other fields must equal the current staging record (dry run check).",
+      "stem": "Durante doce sesiones semanales consecutivas, una persona cuidadora entrega al RBT un artículo pequeño de aproximadamente US$ 5 cada vez. El empleador no tiene una política sobre regalos. Cada regalo individual está dentro del límite del Código de Ética del RBT. ¿Cómo debe evaluar el RBT la situación?",
+      "options": {
+        "A": {
+          "text": "No hay problema porque cada regalo individual está dentro del límite",
+          "rationale": "Evaluar cada regalo de forma aislada es precisamente el razonamiento que aborda la disposición sobre regalos acumulativos."
+        },
+        "B": {
+          "text": "No hay problema porque el RBT no solicitó ninguno de los regalos",
+          "rationale": "El Código regula la aceptación de regalos, no si fueron solicitados."
+        },
+        "C": {
+          "text": "Un patrón repetido de regalos puede generar una preocupación según el Código a pesar del bajo valor de cada regalo; el RBT debe discutir la situación con el supervisor",
+          "rationale": "Según el Estándar 1.11, el valor de cada regalo no es el único factor que se debe considerar. Recibir un regalo por semana durante doce semanas seguidas es un patrón regular, no un gesto ocasional. En este caso, el RBT debe hablar con el supervisor sobre ese patrón, aunque el valor de cada regalo esté por debajo del límite monetario."
+        },
+        "D": {
+          "text": "No hay problema si el RBT comparte los regalos con sus compañeros",
+          "rationale": "Entregar los regalos a otras personas no cambia el patrón repetido de aceptarlos."
+        }
+      }
+    }
+  ]
+}
