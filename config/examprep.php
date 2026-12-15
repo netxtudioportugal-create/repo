@@ -146,14 +146,14 @@ return [
             ],
             // After ptbr-corrections-v1 (step 8 checks against the pt-BR records it made).
             // Ethics update v3 (Domain F): step 7 new English masters, step 8 pt-BR and
-            // es-419, step 9 source record revisions; step 11 uk-UA and ru-UA from the
-            // v3.1 add-on. Step 10 (Yamile Diaz Yut's fairness decisions on the new
-            // masters) waits for the signed packets: they are not in these files.
+            // es-419, step 9 source record revisions, step 10 Yamile Diaz Yut's fairness
+            // decisions on the new masters (decision only: the packets are not attached,
+            // so the six checks stay null), step 11 uk-UA and ru-UA from the v3.1 add-on.
             'ethics-update-v3' => [
                 'label' => 'Ethics update v3 and v3.1 (Domain F rationales and source records)',
                 'path' => database_path('data/ethics_update_v3'),
                 'domain' => null,
-                'steps' => [7, 8, 9, 11],
+                'steps' => [7, 8, 9, 10, 11],
             ],
             // English lock notes for 10 Domain F masters, from the signed lock records.
             'domain-f-lock-notes-v1' => [

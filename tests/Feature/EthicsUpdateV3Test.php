@@ -185,4 +185,42 @@ class EthicsUpdateV3Test extends TestCase
         $other['notes'] = [array_merge($this->pilotStep(1, 'domain-f-lock-notes-v1')['lock_notes']['notes'][1], ['english_lock_note' => 'another note'])];
         $this->assertArrayHasKey('F-03-001', app(EnglishLockNotes::class)->apply($other)['held']);
     }
+
+    public function test_step_10_records_yamiles_approvals_on_the_new_masters_only(): void
+    {
+        $this->seedStaging();
+
+        // Before step 7 the new masters are not in staging: nothing is recorded.
+        $this->artisan('pilot:import', ['--batch' => 'ethics-update-v3', '--step' => 10])->assertFailed();
+        $this->assertSame(0, FairnessReview::where('round', 2)->count());
+
+        $this->artisan('pilot:import', ['--batch' => 'ethics-update-v3', '--step' => 7])->assertSuccessful();
+        $this->artisan('pilot:import', ['--batch' => 'ethics-update-v3', '--step' => 10])->assertSuccessful();
+
+        foreach (self::NEW as $code => $version) {
+            $item = $this->item($code);
+            $f = $item->currentFairnessReview();
+            $this->assertNotNull($f, $code);
+            $this->assertSame(['approve', 2, 'Yamile Diaz Yut', $version], [$f->decision, $f->round, $f->reviewer, $f->master_version]);
+            $this->assertNull($f->checks, 'checks are not invented');
+            $this->assertNull($f->independence_confirmed);
+            $this->assertStringContainsString('packet not attached', $f->packet);
+            $this->assertSame($code === 'F-08-003' ? '2026-12-11' : '2026-12-10', $f->reviewed_on->toDateString());
+            $this->assertSame('draft', $item->status->value);
+            $this->assertSame('pending', $item->currentIpClearance()?->decision ?? 'pending');
+        }
+
+        $this->actingAs(\App\Models\User::factory()->role(\App\Enums\StaffRole::Admin)->create())
+            ->get(route('staff.items.show', 'F-08-003'))->assertOk()
+            ->assertSee('Yamile Diaz Yut')->assertSee('Six checks and independence statement not transcribed');
+    }
+
+    public function test_a_decision_only_round_cannot_carry_invented_checks(): void
+    {
+        $file = $this->pilotStep(10, 'ethics-update-v3')['fairness'];
+        $file['rounds'][0]['decisions'][0]['checks'] = array_fill_keys(array_keys(FairnessReview::CHECKS), 'ok');
+
+        $this->expectException(ValidationException::class);
+        app(FairnessDecisions::class)->record($file);
+    }
 }

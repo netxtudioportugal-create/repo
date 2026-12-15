@@ -1,0 +1,68 @@
+{
+  "source": "Flow_ExamPrep_Ethics_Update_Import_v3.xlsx (sheet Import order, step 10)",
+  "batch": "ethics-update-v3",
+  "phase": 3,
+  "step": 10,
+  "contains": "Yamile Diaz Yut's fairness decisions on the new English masters: Approve on F-02-001 v4, F-05-002 v3, F-06-001-R v2 (signed 2026-12-10) and F-08-003 v3 (signed 2026-12-11). Six checks not transcribed: the packets are not attached.",
+  "fairness": {
+    "reviewer": "Yamile Diaz Yut",
+    "rounds": [
+      {
+        "round": 2,
+        "packet": "Fairness review packet, Domain F new masters, signed by Yamile Diaz Yut on 2026-12-10",
+        "signed_by": "Yamile Diaz Yut",
+        "signed_on": "2026-12-10",
+        "checks_transcribed": false,
+        "source_note": "packet not attached; decision as stated in Flow_ExamPrep_Ethics_Update_Import_v3.xlsx, sheet Import order, step 10",
+        "decisions": [
+          {
+            "item_code": "F-02-001",
+            "task_code": "F.2",
+            "english_version": "4",
+            "text_sha256": "f5e281c7f6cc",
+            "checks": null,
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "F-05-002",
+            "task_code": "F.5",
+            "english_version": "3",
+            "text_sha256": "88e60f2f622b",
+            "checks": null,
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "F-06-001-R",
+            "task_code": "F.6",
+            "english_version": "2",
+            "text_sha256": "c9332b12d481",
+            "checks": null,
+            "decision": "approve",
+            "note": null
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "packet": "Fairness review packet, F-08-003 v3, signed by Yamile Diaz Yut on 2026-12-11",
+        "signed_by": "Yamile Diaz Yut",
+        "signed_on": "2026-12-11",
+        "checks_transcribed": false,
+        "source_note": "packet not attached; decision as stated in Flow_ExamPrep_Ethics_Update_Import_v3.xlsx, sheet Import order, step 10",
+        "decisions": [
+          {
+            "item_code": "F-08-003",
+            "task_code": "F.8",
+            "english_version": "3",
+            "text_sha256": "4f7fb63a542f",
+            "checks": null,
+            "decision": "approve",
+            "note": null
+          }
+        ]
+      }
+    ]
+  }
+}

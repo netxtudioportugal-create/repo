@@ -193,8 +193,12 @@
                 @endif
                 <br>
                 ({{ $f->reviewer }}, {{ $f->reviewed_on->toDateString() }}@if ($f->fingerprint), fingerprint {{ $f->fingerprint }}@endif).
-                @php $issues = collect($f->checks)->filter(fn ($v) => $v === 'issue')->keys(); @endphp
-                {{ $issues->isEmpty() ? 'All six checks OK.' : 'Issue: '.$issues->map(fn ($k) => \App\Models\FairnessReview::CHECKS[$k])->join('; ').'.' }}
+                @if ($f->checks === null)
+                    Six checks and independence statement not transcribed: the packet was not attached.
+                @else
+                    @php $issues = collect($f->checks)->filter(fn ($v) => $v === 'issue')->keys(); @endphp
+                    {{ $issues->isEmpty() ? 'All six checks OK.' : 'Issue: '.$issues->map(fn ($k) => \App\Models\FairnessReview::CHECKS[$k])->join('; ').'.' }}
+                @endif
                 @if ($f->note)<br><span class="muted">{{ $f->note }}</span>@endif
                 <br><span class="muted">From {{ $f->packet }}.</span>
             </p>

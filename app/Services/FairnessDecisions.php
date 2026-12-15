@@ -61,6 +61,10 @@ class FairnessDecisions
                     $errors[$code][] = "The packet fingerprint {$last['fingerprint']} is not the one in staging. Nothing was recorded.";
                 }
             }
+            // The file may name the English text hash the decision was taken on.
+            if (! empty($last['text_sha256']) && ! str_starts_with((string) $items[$code]->textSha256(), $last['text_sha256'])) {
+                $errors[$code][] = "The decision is on text hash {$last['text_sha256']}, the English text in staging has ".substr((string) $items[$code]->textSha256(), 0, 12).'. Nothing was recorded.';
+            }
             $report['final'][$code] = "{$last['decision']} (round {$last['round']}, v{$last['english_version']})";
         }
         if ($errors) {
@@ -144,8 +148,15 @@ class FairnessDecisions
         $checks = array_keys(FairnessReview::CHECKS);
 
         foreach ($data['rounds'] ?? [] as $r => $round) {
-            if (empty($round['signed_by']) || empty($round['signed_on']) || ($round['independence_confirmed'] ?? false) !== true) {
-                $errors["rounds.{$r}"][] = 'Each round needs a signature, a date and the independence statement.';
+            // A round taken from a file that states only the decision (packet not attached):
+            // checks and independence stay null (not transcribed), never "ok".
+            $decisionOnly = ($round['checks_transcribed'] ?? true) === false;
+            if ($decisionOnly && empty($round['source_note'])) {
+                $errors["rounds.{$r}"][] = 'A round without transcribed checks needs a source_note saying where the decision comes from.';
+            }
+            if (empty($round['signed_by']) || empty($round['signed_on']) || empty($round['packet'])
+                || (! $decisionOnly && ($round['independence_confirmed'] ?? false) !== true)) {
+                $errors["rounds.{$r}"][] = 'Each round needs a signature, a date, the packet and the independence statement.';
             } elseif (! self::isDate($round['signed_on'])) {
                 // The signed date (on the packet) is a calendar date, separate from the record time.
                 $errors["rounds.{$r}"][] = 'The signed date must be a real date written as YYYY-MM-DD.';
@@ -155,18 +166,22 @@ class FairnessDecisions
                 if (! in_array($decision['decision'] ?? null, self::DECISIONS, true)) {
                     $errors[$where][] = 'Decision must be approve, revise or reject.';
                 }
-                if (array_keys($decision['checks'] ?? []) !== $checks || array_diff($decision['checks'], ['ok', 'issue'])) {
+                if ($decisionOnly) {
+                    if (($decision['checks'] ?? null) !== null) {
+                        $errors[$where][] = 'This round has no transcribed checks: leave checks null.';
+                    }
+                } elseif (array_keys($decision['checks'] ?? []) !== $checks || array_diff($decision['checks'], ['ok', 'issue'])) {
                     $errors[$where][] = 'All six checks must be ok or issue.';
                 }
                 if (in_array($decision['decision'] ?? null, ['revise', 'reject'], true) && empty($decision['note'])) {
                     $errors[$where][] = 'Revise or Reject needs the reviewer\'s note.';
                 }
-                $rows[] = $decision + [
+                $rows[] = $decision + ['checks' => null, 'fingerprint' => null, 'note' => null] + [
                     'round' => (int) $round['round'],
                     'reviewer' => $round['signed_by'],
                     'reviewed_on' => $round['signed_on'],
-                    'independence_confirmed' => true,
-                    'packet' => $round['packet'],
+                    'independence_confirmed' => $decisionOnly ? (($round['independence_confirmed'] ?? null) === true ?: null) : true,
+                    'packet' => $decisionOnly ? "{$round['packet']} ({$round['source_note']})" : $round['packet'],
                 ];
             }
         }
