@@ -32,7 +32,7 @@ class FairnessDecisions
     public function record(array $data, bool $dryRun = false, ?string $source = null): array
     {
         $rows = $this->rows($data);
-        $report = ['recorded' => [], 'unchanged' => [], 'final' => [], 'untouched' => true];
+        $report = ['recorded' => [], 'completed' => [], 'unchanged' => [], 'final' => [], 'untouched' => true];
         $errors = [];
 
         $items = Item::whereIn('code', collect($rows)->pluck('item_code')->unique())->with('translations')->get()->keyBy('code');
@@ -94,9 +94,22 @@ class FairnessDecisions
                 if ($existing) {
                     $stored = $existing->only(array_keys($values));
                     $stored['reviewed_on'] = $existing->reviewed_on->toDateString();
-                    $stored == $values
-                        ? $report['unchanged'][] = $id
-                        : $errors[$id][] = 'A different decision is already recorded for this round. Recorded decisions are never changed.';
+                    if ($stored == $values) {
+                        $report['unchanged'][] = $id;
+                    } elseif ($this->completes($existing, $stored, $values, $item)) {
+                        // The signed packet arrived after a decision-only entry: the same
+                        // decision gets its checks and independence statement, nothing else.
+                        $existing->forceFill([
+                            'checks' => $values['checks'],
+                            'independence_confirmed' => $values['independence_confirmed'],
+                            'note' => $values['note'],
+                            'packet' => $values['packet'],
+                            'recorded_from' => trim(($existing->recorded_from ?? '').'; checks transcribed from '.($source ?? 'the signed packet').' at '.now()->utc()->format('Y-m-d H:i').' UTC', '; '),
+                        ])->save();
+                        $report['completed'][] = $id;
+                    } else {
+                        $errors[$id][] = 'A different decision is already recorded for this round. Recorded decisions are never changed.';
+                    }
 
                     continue;
                 }
@@ -128,6 +141,23 @@ class FairnessDecisions
         }
 
         return $report;
+    }
+
+    /**
+     * A decision-only entry (checks not transcribed) is completed by the signed
+     * packet only when the decision, reviewer, date, round and English version are
+     * the same, the packet has all six checks, and the entry is on the current master.
+     */
+    private function completes(FairnessReview $existing, array $stored, array $values, Item $item): bool
+    {
+        $same = fn (string $k) => $stored[$k] == $values[$k];
+
+        return $existing->checks === null
+            && $values['checks'] !== null
+            && $values['independence_confirmed'] === true
+            && $same('decision') && $same('reviewer') && $same('reviewed_on') && $same('english_version')
+            && ($values['note'] === null || $stored['note'] === null || $same('note'))
+            && $existing->coversCurrentMaster($item);
     }
 
     private static function isDate(mixed $value): bool
@@ -214,8 +244,17 @@ class FairnessDecisions
                 $out[] = "Option {$label} has {$length} characters in the packet but not in staging.";
             }
         }
+        foreach ($printed['options'] ?? [] as $label => $text) {
+            if ($flat($text) !== $flat($english?->options[$label] ?? null)) {
+                $out[] = "Option {$label} in the packet is not option {$label} in staging.";
+            }
+        }
         if (isset($printed['key']) && $printed['key'] !== $key) {
             $out[] = "The packet's key is {$printed['key']}, staging's key is {$key}.";
+        }
+        // A packet that prints the explanation under review must match it word for word.
+        if (isset($printed['key_rationale']) && $flat($printed['key_rationale']) !== $flat($english?->rationale)) {
+            $out[] = 'The key explanation in the packet is not the English key explanation in staging (the decision is on another master).';
         }
 
         return $out;

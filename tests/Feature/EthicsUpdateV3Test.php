@@ -202,10 +202,18 @@ class EthicsUpdateV3Test extends TestCase
             $f = $item->currentFairnessReview();
             $this->assertNotNull($f, $code);
             $this->assertSame(['approve', 2, 'Yamile Diaz Yut', $version], [$f->decision, $f->round, $f->reviewer, $f->master_version]);
-            $this->assertNull($f->checks, 'checks are not invented');
-            $this->assertNull($f->independence_confirmed);
-            $this->assertStringContainsString('packet not attached', $f->packet);
-            $this->assertSame($code === 'F-08-003' ? '2026-12-11' : '2026-12-10', $f->reviewed_on->toDateString());
+            if ($code === 'F-08-003') {
+                // The signed packet of 2026-12-10 reviewed master v2; v3's packet is not attached.
+                $this->assertNull($f->checks, 'checks are not invented');
+                $this->assertNull($f->independence_confirmed);
+                $this->assertStringContainsString('packet not attached', $f->packet);
+                $this->assertSame('2026-12-11', $f->reviewed_on->toDateString());
+            } else {
+                $this->assertSame(array_fill_keys(array_keys(FairnessReview::CHECKS), 'ok'), $f->checks);
+                $this->assertTrue($f->independence_confirmed);
+                $this->assertSame('Flow_ExamPrep_DomainF_Fairness_ReReview_4_Items_Yamile_SIGNED.pdf', $f->packet);
+                $this->assertSame('2026-12-10', $f->reviewed_on->toDateString());
+            }
             $this->assertSame('draft', $item->status->value);
             $this->assertSame('pending', $item->currentIpClearance()?->decision ?? 'pending');
         }
@@ -218,9 +226,56 @@ class EthicsUpdateV3Test extends TestCase
     public function test_a_decision_only_round_cannot_carry_invented_checks(): void
     {
         $file = $this->pilotStep(10, 'ethics-update-v3')['fairness'];
-        $file['rounds'][0]['decisions'][0]['checks'] = array_fill_keys(array_keys(FairnessReview::CHECKS), 'ok');
+        $file['rounds'][1]['decisions'][0]['checks'] = array_fill_keys(array_keys(FairnessReview::CHECKS), 'ok');
 
         $this->expectException(ValidationException::class);
         app(FairnessDecisions::class)->record($file);
+    }
+
+    public function test_the_signed_packet_completes_decision_only_entries_already_recorded(): void
+    {
+        $this->seedStaging();
+        $this->artisan('pilot:import', ['--batch' => 'ethics-update-v3', '--step' => 7])->assertSuccessful();
+
+        // As recorded by the earlier step 10 (decision only, packets not attached).
+        $earlier = $this->pilotStep(10, 'ethics-update-v3')['fairness'];
+        $earlier['rounds'][0] = array_merge($earlier['rounds'][1], [
+            'signed_on' => '2026-12-10',
+            'packet' => 'Fairness review packet, Domain F new masters, signed by Yamile Diaz Yut on 2026-12-10',
+            'decisions' => array_map(fn ($d) => ['item_code' => $d['item_code'], 'task_code' => $d['task_code'], 'english_version' => $d['english_version'], 'checks' => null, 'decision' => 'approve', 'note' => null],
+                $earlier['rounds'][0]['decisions']),
+        ]);
+        app(FairnessDecisions::class)->record($earlier);
+        $this->assertSame(4, FairnessReview::where('round', 2)->whereNull('checks')->count());
+
+        $report = app(FairnessDecisions::class)->record($this->pilotStep(10, 'ethics-update-v3')['fairness'], source: 'packet');
+        $this->assertEqualsCanonicalizing(['F-02-001|round 2', 'F-05-002|round 2', 'F-06-001-R|round 2'], $report['completed']);
+        $this->assertSame(['F-08-003|round 2'], $report['unchanged']);
+        $this->assertSame(1, FairnessReview::where('round', 2)->whereNull('checks')->count());
+        $this->assertTrue($this->item('F-02-001')->currentFairnessReview()->independence_confirmed);
+    }
+
+    public function test_the_packet_page_for_f_08_003_is_refused_on_master_v3(): void
+    {
+        $this->seedStaging();
+        $this->artisan('pilot:import', ['--batch' => 'ethics-update-v3', '--step' => 7])->assertSuccessful();
+
+        // The 2026-12-10 packet printed F-08-003's master v2 explanation for C, which never reached staging.
+        $file = $this->pilotStep(10, 'ethics-update-v3')['fairness'];
+        $page = $file['rounds'][0]['decisions'][0];
+        $english = $this->current('F-08-003', 'en-US');
+        $file['rounds'] = [array_merge($file['rounds'][0], ['decisions' => [array_merge($page, [
+            'item_code' => 'F-08-003', 'english_version' => '3', 'stem' => $english->stem, 'options' => $english->options,
+            'option_lengths' => array_map('mb_strlen', $english->options), 'key' => 'C',
+            'key_rationale' => 'Standard 1.11 addresses the pattern of gift exchange, not only the value of each individual gift.',
+        ])]])];
+
+        try {
+            app(FairnessDecisions::class)->record($file);
+            $this->fail('Expected a rejection.');
+        } catch (ValidationException $e) {
+            $this->assertStringContainsString('key explanation in the packet is not', implode(' ', $e->errors()['F-08-003']));
+        }
+        $this->assertSame(0, FairnessReview::where('round', 2)->count());
     }
 }

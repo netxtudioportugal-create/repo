@@ -88,6 +88,7 @@ class PilotImport extends Command
 
         $this->table(['Fairness decisions', 'Count'], [
             ['Recorded now', count($report['recorded'])],
+            ['Checks added to a decision-only entry', count($report['completed'])],
             ['Already recorded', count($report['unchanged'])],
         ]);
         $this->table(['Item', 'Last decision'], collect($report['final'])->map(fn ($d, $code) => [$code, $d])->values()->all());
