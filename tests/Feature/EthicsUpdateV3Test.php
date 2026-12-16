@@ -79,20 +79,20 @@ class EthicsUpdateV3Test extends TestCase
         foreach (self::NEW as $code => $version) {
             foreach (['pt-BR', 'es-419', 'uk-UA', 'ru-UA'] as $locale) {
                 $record = $this->current($code, $locale);
-                if ($code === 'F-08-003' && $locale === 'pt-BR') {
-                    // Held: the file would undo the 2026-11-14 hyphen fix.
-                    $this->assertSame(2, $record->version);
-                    $this->assertTrue($record->isStale());
-
-                    continue;
-                }
                 $this->assertSame('approved', $record->language_status->value, "{$code} {$locale}");
                 $this->assertSame($version, $record->source_master_version);
-                $this->assertSame(in_array($locale, ['uk-UA', 'ru-UA'], true) ? 3 : 2, $record->version);
+                $this->assertSame(in_array($locale, ['uk-UA', 'ru-UA'], true) || ($code === 'F-08-003' && $locale === 'pt-BR') ? 3 : 2, $record->version);
                 $this->assertSame(in_array($locale, ['uk-UA', 'ru-UA'], true) ? 'Yevheniia Lobas' : 'Americo Silva, MS, BCBA, IBA', $record->language_reviewer);
             }
         }
-        $this->assertSame('Dar os presentes a outras pessoas não altera o padrão repetido de aceitá-los.', $this->current('F-08-003', 'pt-BR')->option_rationales['D']);
+        // Fix 1: pt-BR F-08-003 v3 keeps the 2026-11-14 hyphen fix; only rationale C changed from v2.
+        $v2 = ItemTranslation::whereHas('item', fn ($q) => $q->where('code', 'F-08-003'))->where('locale', 'pt-BR')->where('version', 2)->sole();
+        $v3 = $this->current('F-08-003', 'pt-BR');
+        $this->assertSame(3, $v3->version);
+        $this->assertSame('Dar os presentes a outras pessoas não altera o padrão repetido de aceitá-los.', $v3->option_rationales['D']);
+        $this->assertSame([$v2->stem, $v2->options, $v2->option_rationales], [$v3->stem, $v3->options, $v3->option_rationales]);
+        $this->assertNotSame($v2->rationale, $v3->rationale);
+        $this->assertTrue($v2->isStale());
     }
 
     public function test_step_9_revises_source_records_without_touching_text_hashes_or_decisions(): void

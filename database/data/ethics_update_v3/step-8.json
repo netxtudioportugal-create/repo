@@ -1,17 +1,9 @@
 {
-  "source": "Flow_ExamPrep_Ethics_Update_Import_v3.xlsx",
+  "source": "Flow_ExamPrep_Ethics_Update_Import_v3.xlsx; pt-BR F-08-003 from Flow_ExamPrep_Ethics_Update_Import_v3_Fix1_ptBR_F-08-003.xlsx",
   "batch": "ethics-update-v3",
   "phase": 3,
   "step": 8,
-  "contains": "7 of 8 pt-BR/es-419 language records, approved by Americo Silva, MS, BCBA, IBA, 2026-12-11. pt-BR F-08-003 v3 is held: besides the key rationale it would undo the 2026-11-14 hyphen fix in rationale D (aceitá-los).",
-  "held": [
-    {
-      "item_code": "F-08-003",
-      "locale": "pt-BR",
-      "version": 3,
-      "reason": "Option D rationale in the file is \"…de aceitá los.\" but staging v2 (pt-BR corrections v1, review r2 2026-11-14) has \"…de aceitá-los.\" The file rule says: stop and post the diff."
-    }
-  ],
+  "contains": "8 pt-BR/es-419 language records, approved by Americo Silva, MS, BCBA, IBA, 2026-12-11. pt-BR F-08-003 v3 comes from Fix 1 (2026-12-14): rationale D keeps the 2026-11-14 hyphen fix; only the key rationale C differs from pt-BR v2.",
   "masters": [],
   "languages": [
     {
@@ -185,6 +177,35 @@
         "D": {
           "text": "Un perfil en redes sociales es actividad personal y no está cubierto por el Código de Ética del RBT",
           "rationale": "Un perfil que presenta un título profesional constituye una declaración pública sobre actividad profesional y está sujeto al Estándar 1.05 y a la tarea F.6 del TCO."
+        }
+      }
+    },
+    {
+      "item_code": "F-08-003",
+      "locale": "pt-BR",
+      "version": 3,
+      "source_master_version": 3,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva, MS, BCBA, IBA",
+      "language_reviewed_on": "2026-12-11",
+      "language_notes": "Key rationale (C) re-translated for English master v3; approved in Addendum 1 to Domain F Sign-off v2 (pt-BR, es-419 approved), signed 2026-12-11. All other fields must equal the current staging record (dry run check). Fix 1 (2026-12-14): rationale D keeps the 2026-11-14 hyphen fix.",
+      "stem": "Durante doze sessões semanais consecutivas, uma pessoa cuidadora dá ao RBT, em cada sessão, um pequeno item no valor aproximado de US$ 5. O empregador não possui política sobre presentes. Cada presente individual está dentro do limite do Código de Ética do RBT. Como o RBT deve avaliar a situação?",
+      "options": {
+        "A": {
+          "text": "Não há problema porque cada presente individual está dentro do limite",
+          "rationale": "Avaliar cada presente isoladamente é exatamente o raciocínio abordado pela disposição sobre presentes cumulativos."
+        },
+        "B": {
+          "text": "Não há problema porque o RBT não pediu nenhum dos presentes",
+          "rationale": "O Código regula a aceitação de presentes, não o fato de eles terem sido solicitados."
+        },
+        "C": {
+          "text": "Um padrão repetido de presentes pode gerar preocupação segundo o Código apesar do baixo valor de cada item; o RBT deve discutir a situação com o supervisor",
+          "rationale": "Segundo o Padrão 1.11, o valor de cada presente não é o único fator a considerar. Receber um presente por semana durante doze semanas seguidas é um padrão regular, não um gesto ocasional. Neste caso, o RBT deve conversar com o supervisor sobre esse padrão, mesmo que o valor de cada presente esteja abaixo do limite monetário."
+        },
+        "D": {
+          "text": "Não há problema se o RBT compartilhar os presentes com colegas",
+          "rationale": "Dar os presentes a outras pessoas não altera o padrão repetido de aceitá-los."
         }
       }
     },
