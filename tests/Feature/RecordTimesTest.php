@@ -28,7 +28,7 @@ class RecordTimesTest extends TestCase
         $winter = Carbon::parse('2026-12-11 02:15:00', 'UTC');
         $this->assertSame('2026-12-10 21:15 EST · 01:15 CVT (Dec 11)', AuditTime::show($winter, 'Atlantic/Cape_Verde'));
         $this->assertSame('2026-12-10 21:15 EST', AuditTime::show($winter, 'America/New_York'));
-        $this->assertSame('2026-12-10 21:15 EST · 02:15 GMT (Dec 11)', AuditTime::show($winter, 'Europe/Lisbon'));
+        $this->assertSame('2026-12-10 21:15 EST · 02:15 WET (Dec 11)', AuditTime::show($winter, 'Europe/Lisbon'));
 
         $summer = Carbon::parse('2026-07-01 12:00:00', 'UTC');
         $this->assertSame('2026-07-01 08:00 EDT · 11:00 CVT', AuditTime::show($summer, 'Atlantic/Cape_Verde'));
