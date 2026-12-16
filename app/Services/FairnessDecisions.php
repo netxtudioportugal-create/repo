@@ -104,7 +104,7 @@ class FairnessDecisions
                             'independence_confirmed' => $values['independence_confirmed'],
                             'note' => $values['note'],
                             'packet' => $values['packet'],
-                            'recorded_from' => trim(($existing->recorded_from ?? '').'; checks transcribed from '.($source ?? 'the signed packet').' at '.now()->utc()->format('Y-m-d H:i').' UTC', '; '),
+                            'recorded_from' => trim(($existing->recorded_from ?? '').'; checks transcribed from '.$values['packet'].' at '.now()->utc()->format('Y-m-d H:i').' UTC', '; '),
                         ])->save();
                         $report['completed'][] = $id;
                     } else {

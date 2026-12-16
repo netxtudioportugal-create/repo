@@ -245,10 +245,16 @@ class EthicsUpdateV3Test extends TestCase
         app(FairnessDecisions::class)->record($this->decisionOnly());
         $this->assertSame(4, FairnessReview::where('round', 2)->whereNull('checks')->count());
 
-        $report = app(FairnessDecisions::class)->record($this->pilotStep(10, 'ethics-update-v3')['fairness'], source: 'packet');
+        // The same source text pilot:import passes (both packet names, batch and step): on
+        // staging this overflowed a 255-character recorded_from.
+        $file = $this->pilotStep(10, 'ethics-update-v3');
+        $report = app(FairnessDecisions::class)->record($file['fairness'], source: "{$file['source']} (batch ethics-update-v3, step 10)");
         $this->assertEqualsCanonicalizing(['F-02-001|round 2', 'F-05-002|round 2', 'F-06-001-R|round 2', 'F-08-003|round 2'], $report['completed']);
         $this->assertSame(0, FairnessReview::where('round', 2)->whereNull('checks')->count());
         $this->assertTrue($this->item('F-02-001')->currentFairnessReview()->independence_confirmed);
+        $f08 = $this->item('F-08-003')->currentFairnessReview();
+        $this->assertStringContainsString('checks transcribed from Flow_ExamPrep_F-08-003_v3_Fairness_ReReview_Yamile_SIGNED_1.pdf at ', $f08->recorded_from);
+        $this->assertStringNotContainsString('4_Items', $f08->recorded_from, 'names its own packet only');
     }
 
     public function test_the_packet_page_for_f_08_003_is_refused_on_master_v3(): void
