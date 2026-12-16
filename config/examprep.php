@@ -147,9 +147,9 @@ return [
             // After ptbr-corrections-v1 (step 8 checks against the pt-BR records it made).
             // Ethics update v3 (Domain F): step 7 new English masters, step 8 pt-BR and
             // es-419 (pt-BR F-08-003 from Fix 1), step 9 source record revisions,
-            // step 10 Yamile Diaz Yut's fairness decisions on the new masters (signed
-            // re-review packet for F-02-001, F-05-002, F-06-001-R; F-08-003 v3 decision
-            // only, its packet not attached), step 11 uk-UA and ru-UA from v3.1.
+            // step 10 Yamile Diaz Yut's fairness decisions on the new masters (her two
+            // signed re-review packets, 2026-12-10 and 2026-12-11), step 11 uk-UA and
+            // ru-UA from v3.1.
             'ethics-update-v3' => [
                 'label' => 'Ethics update v3 and v3.1 (Domain F rationales and source records)',
                 'path' => database_path('data/ethics_update_v3'),

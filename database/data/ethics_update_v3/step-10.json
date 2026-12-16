@@ -1,9 +1,9 @@
 {
-  "source": "Flow_ExamPrep_DomainF_Fairness_ReReview_4_Items_Yamile_SIGNED.pdf; F-08-003: Flow_ExamPrep_Ethics_Update_Import_v3.xlsx (sheet Import order, step 10)",
+  "source": "Flow_ExamPrep_DomainF_Fairness_ReReview_4_Items_Yamile_SIGNED.pdf; Flow_ExamPrep_F-08-003_v3_Fairness_ReReview_Yamile_SIGNED_1.pdf",
   "batch": "ethics-update-v3",
   "phase": 3,
   "step": 10,
-  "contains": "Yamile Diaz Yut's fairness decisions on the new English masters. From the signed re-review packet (2026-12-10): Approve, all six checks OK, on F-02-001 v4, F-05-002 v3, F-06-001-R v2. F-08-003 v3: Approve as stated in the import file (packet of 2026-12-11 not attached, checks not transcribed); the 2026-12-10 packet reviewed F-08-003 master v2, which never reached staging, so it is not recorded on v3.",
+  "contains": "Yamile Diaz Yut's fairness decisions on the new English masters, from her signed re-review packets: Approve, all six checks OK, independence confirmed, on F-02-001 v4, F-05-002 v3, F-06-001-R v2 (signed 2026-12-10) and F-08-003 v3 (signed 2026-12-11). Her 2026-12-10 decision on F-08-003 master v2, which never reached staging, is not recorded.",
   "fairness": {
     "reviewer": "Yamile Diaz Yut",
     "rounds": [
@@ -112,18 +112,40 @@
       },
       {
         "round": 2,
-        "packet": "Fairness review packet, F-08-003 v3, signed by Yamile Diaz Yut on 2026-12-11",
+        "packet": "Flow_ExamPrep_F-08-003_v3_Fairness_ReReview_Yamile_SIGNED_1.pdf",
+        "english_version": "3",
         "signed_by": "Yamile Diaz Yut",
         "signed_on": "2026-12-11",
-        "checks_transcribed": false,
-        "source_note": "packet not attached; decision as stated in Flow_ExamPrep_Ethics_Update_Import_v3.xlsx, sheet Import order, step 10",
+        "independence_confirmed": true,
         "decisions": [
           {
             "item_code": "F-08-003",
             "task_code": "F.8",
             "english_version": "3",
-            "text_sha256": "4f7fb63a542f",
-            "checks": null,
+            "fingerprint": null,
+            "stem": "Over twelve consecutive weekly sessions, a caregiver gives the RBT a small item worth approximately $5 each time. The RBT's employer has no gift policy. Each individual gift is within the Ethics Code limit. How should the RBT evaluate this situation?",
+            "options": {
+              "A": "No concern arises, because each gift is individually within the limit",
+              "B": "No concern arises, because the RBT never requested any of the items",
+              "C": "A repeated pattern may raise a concern under the Code despite individual values; the RBT should raise it with the supervisor",
+              "D": "No concern arises provided the RBT shares the items with colleagues"
+            },
+            "option_lengths": {
+              "A": 69,
+              "B": 67,
+              "C": 124,
+              "D": 67
+            },
+            "key": "C",
+            "key_rationale": "Under Standard 1.11, the value of each gift is not the only consideration. Receiving a gift every week for twelve weeks in a row is a regular pattern, not an occasional gesture. In this case, the RBT should discuss the pattern with the supervisor, even though each gift is below the monetary limit.",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
             "decision": "approve",
             "note": null
           }

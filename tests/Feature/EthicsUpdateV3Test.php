@@ -202,30 +202,34 @@ class EthicsUpdateV3Test extends TestCase
             $f = $item->currentFairnessReview();
             $this->assertNotNull($f, $code);
             $this->assertSame(['approve', 2, 'Yamile Diaz Yut', $version], [$f->decision, $f->round, $f->reviewer, $f->master_version]);
-            if ($code === 'F-08-003') {
-                // The signed packet of 2026-12-10 reviewed master v2; v3's packet is not attached.
-                $this->assertNull($f->checks, 'checks are not invented');
-                $this->assertNull($f->independence_confirmed);
-                $this->assertStringContainsString('packet not attached', $f->packet);
-                $this->assertSame('2026-12-11', $f->reviewed_on->toDateString());
-            } else {
-                $this->assertSame(array_fill_keys(array_keys(FairnessReview::CHECKS), 'ok'), $f->checks);
-                $this->assertTrue($f->independence_confirmed);
-                $this->assertSame('Flow_ExamPrep_DomainF_Fairness_ReReview_4_Items_Yamile_SIGNED.pdf', $f->packet);
-                $this->assertSame('2026-12-10', $f->reviewed_on->toDateString());
-            }
+            $this->assertSame(array_fill_keys(array_keys(FairnessReview::CHECKS), 'ok'), $f->checks);
+            $this->assertTrue($f->independence_confirmed);
+            $this->assertSame($code === 'F-08-003' ? 'Flow_ExamPrep_F-08-003_v3_Fairness_ReReview_Yamile_SIGNED_1.pdf' : 'Flow_ExamPrep_DomainF_Fairness_ReReview_4_Items_Yamile_SIGNED.pdf', $f->packet);
+            $this->assertSame($code === 'F-08-003' ? '2026-12-11' : '2026-12-10', $f->reviewed_on->toDateString());
             $this->assertSame('draft', $item->status->value);
             $this->assertSame('pending', $item->currentIpClearance()?->decision ?? 'pending');
         }
 
         $this->actingAs(\App\Models\User::factory()->role(\App\Enums\StaffRole::Admin)->create())
             ->get(route('staff.items.show', 'F-08-003'))->assertOk()
-            ->assertSee('Yamile Diaz Yut')->assertSee('Six checks and independence statement not transcribed');
+            ->assertSee('Yamile Diaz Yut')->assertSee('All six checks OK.');
+    }
+
+    /** Step 10 as first recorded, before the packets were attached: decision only. */
+    private function decisionOnly(): array
+    {
+        $round = fn (string $date, array $codes) => [
+            'round' => 2, 'packet' => "Fairness review packet signed by Yamile Diaz Yut on {$date}", 'signed_by' => 'Yamile Diaz Yut', 'signed_on' => $date,
+            'checks_transcribed' => false, 'source_note' => 'packet not attached; decision as stated in Flow_ExamPrep_Ethics_Update_Import_v3.xlsx, sheet Import order, step 10',
+            'decisions' => array_map(fn ($c) => ['item_code' => $c, 'english_version' => (string) self::NEW[$c], 'checks' => null, 'decision' => 'approve', 'note' => null], $codes),
+        ];
+
+        return ['reviewer' => 'Yamile Diaz Yut', 'rounds' => [$round('2026-12-10', ['F-02-001', 'F-05-002', 'F-06-001-R']), $round('2026-12-11', ['F-08-003'])]];
     }
 
     public function test_a_decision_only_round_cannot_carry_invented_checks(): void
     {
-        $file = $this->pilotStep(10, 'ethics-update-v3')['fairness'];
+        $file = $this->decisionOnly();
         $file['rounds'][1]['decisions'][0]['checks'] = array_fill_keys(array_keys(FairnessReview::CHECKS), 'ok');
 
         $this->expectException(ValidationException::class);
@@ -238,20 +242,12 @@ class EthicsUpdateV3Test extends TestCase
         $this->artisan('pilot:import', ['--batch' => 'ethics-update-v3', '--step' => 7])->assertSuccessful();
 
         // As recorded by the earlier step 10 (decision only, packets not attached).
-        $earlier = $this->pilotStep(10, 'ethics-update-v3')['fairness'];
-        $earlier['rounds'][0] = array_merge($earlier['rounds'][1], [
-            'signed_on' => '2026-12-10',
-            'packet' => 'Fairness review packet, Domain F new masters, signed by Yamile Diaz Yut on 2026-12-10',
-            'decisions' => array_map(fn ($d) => ['item_code' => $d['item_code'], 'task_code' => $d['task_code'], 'english_version' => $d['english_version'], 'checks' => null, 'decision' => 'approve', 'note' => null],
-                $earlier['rounds'][0]['decisions']),
-        ]);
-        app(FairnessDecisions::class)->record($earlier);
+        app(FairnessDecisions::class)->record($this->decisionOnly());
         $this->assertSame(4, FairnessReview::where('round', 2)->whereNull('checks')->count());
 
         $report = app(FairnessDecisions::class)->record($this->pilotStep(10, 'ethics-update-v3')['fairness'], source: 'packet');
-        $this->assertEqualsCanonicalizing(['F-02-001|round 2', 'F-05-002|round 2', 'F-06-001-R|round 2'], $report['completed']);
-        $this->assertSame(['F-08-003|round 2'], $report['unchanged']);
-        $this->assertSame(1, FairnessReview::where('round', 2)->whereNull('checks')->count());
+        $this->assertEqualsCanonicalizing(['F-02-001|round 2', 'F-05-002|round 2', 'F-06-001-R|round 2', 'F-08-003|round 2'], $report['completed']);
+        $this->assertSame(0, FairnessReview::where('round', 2)->whereNull('checks')->count());
         $this->assertTrue($this->item('F-02-001')->currentFairnessReview()->independence_confirmed);
     }
 
