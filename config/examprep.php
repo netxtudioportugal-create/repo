@@ -39,6 +39,13 @@ return [
     'release_gate_open' => (bool) env('EXAMPREP_RELEASE_GATE_OPEN', false),
 
     /*
+    | IP decisions are entered only after the IP Clearance Authorization is
+    | signed (it follows the final export). Until then the IP buttons are not
+    | shown and no IP decision can be recorded, from the screen or the console.
+    */
+    'ip_authorization_signed' => (bool) env('EXAMPREP_IP_AUTHORIZATION_SIGNED', false),
+
+    /*
     | Timed set: the same proportion as the current RBT exam (85 questions,
     | 75 scored and 10 unscored, in 90 minutes). The total time for a set is
     | round(questions x 5400 / 85) seconds: 10 questions 10:35, 25 26:28,

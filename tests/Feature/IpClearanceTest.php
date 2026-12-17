@@ -24,7 +24,7 @@ class IpClearanceTest extends TestCase
 
     private function admin(): User
     {
-        return User::factory()->role(StaffRole::Admin)->create(['email' => 'admin@example.com']);
+        return User::factory()->role(StaffRole::Admin)->create(['name' => 'Americo Silva', 'email' => 'admin@example.com']);
     }
 
     public function test_the_32_items_start_pending_and_the_import_never_clears_them(): void
@@ -138,5 +138,41 @@ class IpClearanceTest extends TestCase
         app(ItemWorkflow::class)->recordIpClearance($item, $admin, 'cleared', 'IP review 2026-12');
         $this->actingAs($admin)->get(route('staff.items.show', $item))->assertSee('Current master (master version 1, revision 1): cleared')->assertSee('Reference: IP review 2026-12');
         $this->artisan('pilot:evidence', ['--domain' => 'B'])->expectsOutputToContain('IP clearance on current master')->assertSuccessful();
+    }
+
+    public function test_nothing_is_recorded_before_the_ip_clearance_authorization_is_signed(): void
+    {
+        $this->seedBank();
+        config(['examprep.ip_authorization_signed' => false]);
+        $admin = $this->admin();
+        $item = Item::where('code', 'B-03-002')->first();
+
+        $this->actingAs($admin)->get(route('staff.items.show', $item))->assertSee('Not open yet.')->assertDontSee('Record IP cleared');
+        try {
+            app(ItemWorkflow::class)->recordIpClearance($item, $admin, 'cleared', 'IP review 2026-12');
+            $this->fail('Expected a rejection.');
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            $this->assertArrayHasKey('authorization', $e->errors());
+        }
+        $this->assertSame(0, \App\Models\IpClearance::count());
+    }
+
+    public function test_decisions_are_recorded_under_a_persons_name_not_a_generic_account(): void
+    {
+        $this->seedBank();
+        $item = Item::where('code', 'B-03-002')->first();
+        $generic = User::factory()->role(StaffRole::Admin)->create(['name' => 'Admin', 'email' => 'ops@example.com']);
+
+        $this->actingAs($generic)->get(route('staff.items.show', $item))->assertSee('does not identify a person')->assertDontSee('Record IP cleared');
+        $this->expectException(\Illuminate\Validation\ValidationException::class);
+        try {
+            app(ItemWorkflow::class)->recordIpClearance($item, $generic, 'cleared', 'IP review 2026-12');
+        } finally {
+            $this->assertSame(0, \App\Models\IpClearance::count());
+            $this->artisan('staff:name', ['email' => 'ops@example.com', 'name' => 'Admin'])->assertFailed();
+            $this->artisan('staff:name', ['email' => 'ops@example.com', 'name' => 'Americo Silva'])->assertSuccessful();
+            $entry = app(ItemWorkflow::class)->recordIpClearance($item->fresh(), $generic->fresh(), 'cleared', 'IP review 2026-12');
+            $this->assertSame('Americo Silva', $entry->decided_by_name);
+        }
     }
 }

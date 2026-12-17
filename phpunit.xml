@@ -27,5 +27,6 @@
         <env name="QUEUE_CONNECTION" value="sync"/>
         <env name="SESSION_DRIVER" value="array"/>
         <env name="EXAMPREP_RELEASE_GATE_OPEN" value="false"/>
+        <env name="EXAMPREP_IP_AUTHORIZATION_SIGNED" value="true"/>
     </php>
 </phpunit>

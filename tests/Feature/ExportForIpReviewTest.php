@@ -31,7 +31,7 @@ class ExportForIpReviewTest extends TestCase
     {
         $this->seedBank();
         Item::whereIn('code', ['A-01', 'A-02', 'B-01', 'B-02', 'C-01', 'C-02', 'D-01', 'D-02', 'E-01', 'E-02'])->update(['status' => 'retired']);
-        $admin = User::factory()->role(StaffRole::Admin)->create(['name' => 'Admin']);
+        $admin = User::factory()->role(StaffRole::Admin)->create(['name' => 'Americo Silva']);
         $test = app(ItemWorkflow::class)->recordIpClearance(Item::where('code', 'C-01-001')->first(), $admin, 'cleared', 'test. is ok');
         app(ItemWorkflow::class)->voidIpClearance($test, $admin, 'Test on a real item.');
 

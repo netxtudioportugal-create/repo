@@ -90,6 +90,12 @@ class ItemWorkflow
         if ($by->isReadOnly() || ! $by->hasRole('admin')) {
             throw new AuthorizationException('Only admin can record IP clearance.');
         }
+        if (! config('examprep.ip_authorization_signed')) {
+            throw ValidationException::withMessages(['authorization' => 'IP decisions are entered only after the IP Clearance Authorization is signed (EXAMPREP_IP_AUTHORIZATION_SIGNED). Nothing was recorded.']);
+        }
+        if (! $by->hasPersonalName()) {
+            throw ValidationException::withMessages(['name' => "The decision is recorded under the account name, and \"{$by->name}\" does not identify a person. Set your full name first (php artisan staff:name)."]);
+        }
         if (! in_array($decision, IpClearance::DECISIONS, true)) {
             throw ValidationException::withMessages(['decision' => 'Decision must be cleared or not_cleared.']);
         }
@@ -128,6 +134,9 @@ class ItemWorkflow
     {
         if ($by->isReadOnly() || ! $by->hasRole('admin')) {
             throw new AuthorizationException('Only admin can void an IP clearance entry.');
+        }
+        if (! $by->hasPersonalName()) {
+            throw ValidationException::withMessages(['name' => "The void is recorded under the account name, and \"{$by->name}\" does not identify a person. Set your full name first (php artisan staff:name)."]);
         }
         if ($entry->isVoid()) {
             throw ValidationException::withMessages(['entry' => 'This entry is already void.']);

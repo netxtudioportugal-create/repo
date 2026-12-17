@@ -20,7 +20,7 @@ class VoidIpClearanceTest extends TestCase
     private function seedWithTestEntry(): Item
     {
         $this->seedBank();
-        $this->admin = User::factory()->role(StaffRole::Admin)->create(['name' => 'Admin', 'email' => 'admin@example.com']);
+        $this->admin = User::factory()->role(StaffRole::Admin)->create(['name' => 'Americo Silva', 'email' => 'admin@example.com']);
         $item = Item::where('code', 'C-01-001')->first();
         app(ItemWorkflow::class)->recordIpClearance($item, $this->admin, 'cleared', 'test. is ok');
 
@@ -41,9 +41,9 @@ class VoidIpClearanceTest extends TestCase
 
         $item = Item::where('code', 'C-01-001')->with('ipClearances')->first();
         $entry = $item->ipClearances->sole();
-        $this->assertSame(['cleared', 'test. is ok', 'Admin'], [$entry->decision, $entry->reference, $entry->decided_by_name], 'the entry is kept as it was');
+        $this->assertSame(['cleared', 'test. is ok', 'Americo Silva'], [$entry->decision, $entry->reference, $entry->decided_by_name], 'the entry is kept as it was');
         $this->assertTrue($entry->isVoid());
-        $this->assertSame(['Admin', 'Test on a real item; not an authorized IP decision.'], [$entry->voided_by_name, $entry->void_reason]);
+        $this->assertSame(['Americo Silva', 'Test on a real item; not an authorized IP decision.'], [$entry->voided_by_name, $entry->void_reason]);
         $this->assertSame('pending', $item->ip_clearance);
         $this->assertNull($item->currentIpClearance());
         $this->assertSame(0, IpClearance::where('decision', 'not_cleared')->count(), 'voiding is not a not-cleared decision');

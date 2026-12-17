@@ -157,22 +157,29 @@
                 @endif
             </p>
         @endforeach
-        @if ($user->hasRole('admin') && ! $user->isReadOnly() && $item->status !== \App\Enums\ItemStatus::Retired)
-            <form method="POST" action="{{ route('staff.items.ip-clearance', $item) }}">
-                @csrf
-                <input type="hidden" name="version" value="{{ $item->version }}">
-                <label class="field"><span>Reference (document or record the decision rests on)</span><input name="reference" required maxlength="255"></label>
-                <label class="field"><span>Note</span><textarea name="note"></textarea></label>
-                <div class="row">
-                    <button class="btn ghost" name="decision" value="cleared">Record IP cleared (v{{ $item->version }})</button>
-                    <button class="btn ghost" name="decision" value="not_cleared">Record not cleared</button>
-                </div>
-            </form>
+        @if (! config('examprep.ip_authorization_signed'))
+            <p class="small"><strong>Not open yet.</strong> IP decisions are entered only after the IP Clearance Authorization is signed, which follows the final export. Until then no IP decision is recorded.</p>
+        @elseif ($user->hasRole('admin') && ! $user->isReadOnly() && $item->status !== \App\Enums\ItemStatus::Retired)
+            @if (! $user->hasPersonalName())
+                <p class="small"><strong>Your account name ("{{ $user->name }}") does not identify a person.</strong> IP decisions are recorded under the name of the person who takes them. Set your full name first.</p>
+            @else
+                <form method="POST" action="{{ route('staff.items.ip-clearance', $item) }}">
+                    @csrf
+                    <input type="hidden" name="version" value="{{ $item->version }}">
+                    <label class="field"><span>Reference: the signed document the decision rests on. Give the file name, where it is kept, who signed it, when, and the item's line.</span><input name="reference" required maxlength="255"></label>
+                    <label class="field"><span>Note: in a few words, which version was decided and, if not cleared, why.</span><textarea name="note"></textarea></label>
+                    <p class="muted small">Recorded under your name, {{ $user->name }}.</p>
+                    <div class="row">
+                        <button class="btn ghost" name="decision" value="cleared">Record IP cleared (v{{ $item->version }})</button>
+                        <button class="btn ghost" name="decision" value="not_cleared">Record not cleared</button>
+                    </div>
+                </form>
+            @endif
         @endif
         @if ($item->status === \App\Enums\ItemStatus::Approved && ($blockers = $item->releaseBlockers()))
             <p class="small"><strong>Release blocked:</strong> {{ implode(' ', $blockers) }}</p>
         @endif
-        <p class="muted small">Admin only. A decision covers only the master it was taken on. An entry recorded in error is voided, not changed: it stays in the history and is not a decision. Release needs IP cleared and fairness approved, both on the current master.</p>
+        <p class="muted small">"Pending" is the state of the current master: no valid IP decision on it yet. Entries below are the history; a VOID entry was recorded in error, stays visible and is not a decision. The "cleared" button records Cleared on this master only; the "not cleared" button records a negative decision. Admin only, under the admin's own name. A decision covers only the master it was taken on. Release needs IP cleared and fairness approved, both on the current master.</p>
     </section>
 
     <section class="card" style="margin-top:14px">
