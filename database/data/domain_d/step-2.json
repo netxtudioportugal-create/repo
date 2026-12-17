@@ -1,9 +1,9 @@
 {
-  "source": "Flow_ExamPrep_DomainD_Import_All_Locales_v2.xlsx (phase 1, step 2, en-US)",
+  "source": "Flow_ExamPrep_DomainD_Import_All_Locales_v2.xlsx (phase 1, step 2, en-US); claim, scope and locked version from Flow_ExamPrep_DomainD_Batch1_Masters_v2026-12-12.json",
   "batch": "domain-d",
   "phase": 1,
   "step": 2,
-  "contains": "7 English masters (D-01-001 to D-07-001), 28 options, keys A2 B2 C2 D1. Locked 2026-12-11 and 2026-12-12; full text_sha256 of each item checked against the file.",
+  "contains": "7 English masters (D-01-001 to D-07-001), 28 options, keys A2 B2 C2 D1. Each must give its approved full_record_v1 fingerprint (checked on import) and its text_sha256.",
   "masters": [
     {
       "item_code": "D-01-001",
@@ -47,6 +47,13 @@
           "is_key": false,
           "is_target_misconception": false
         }
+      },
+      "full_record": {
+        "schema": "full_record_v1",
+        "version": "1.0.1",
+        "claim": "In a stipulated contingency where the response is followed by removal of a demand, the function illustrated is escape.",
+        "scope": null,
+        "approved_fingerprint": "9ba78379766209ae358941d074fc065770dce4fea18429dc7a073c1e2ceda4bc"
       }
     },
     {
@@ -91,6 +98,13 @@
           "is_key": false,
           "is_target_misconception": false
         }
+      },
+      "full_record": {
+        "schema": "full_record_v1",
+        "version": "1.2",
+        "claim": "Under a written NCR plan, the stimulus is delivered on the stated time schedule, independent of the target response.",
+        "scope": null,
+        "approved_fingerprint": "6080414c034cd00ab1dc5cfca3bd19524ffef7d65e4116e7fbe0c486d90c9c57"
       }
     },
     {
@@ -135,6 +149,13 @@
           "is_key": true,
           "is_target_misconception": false
         }
+      },
+      "full_record": {
+        "schema": "full_record_v1",
+        "version": "1.0.1",
+        "claim": "Under the specified resetting whole-interval DRO, the target response restarts the full interval, and reinforcement follows the first full interval without it.",
+        "scope": null,
+        "approved_fingerprint": "b8c17c0d19bef5500f20776f33d6de483799453422e6573bc022bcb529cde673"
       }
     },
     {
@@ -179,6 +200,13 @@
           "is_key": false,
           "is_target_misconception": false
         }
+      },
+      "full_record": {
+        "schema": "full_record_v1",
+        "version": "1.4",
+        "claim": "Under escape extinction, the target response no longer produces the escape that previously reinforced it; plan-defined break requests and safety exceptions remain.",
+        "scope": null,
+        "approved_fingerprint": "ea1253a27fa1052726a583a99634c75028daad019ad17d99f83135150c1d6f3b"
       }
     },
     {
@@ -223,6 +251,13 @@
           "is_key": false,
           "is_target_misconception": false
         }
+      },
+      "full_record": {
+        "schema": "full_record_v1",
+        "version": "1.2",
+        "claim": "An RBT implements a documented nonexclusion time-out procedure as written, including its release criterion and maximum duration.",
+        "scope": "The stem states that the procedure is included in a documented behavior-change plan and that the supervisor verified the RBT's competence. It also provides the release criterion and maximum duration. The item tests accurate implementation. It does not ask the RBT to select the procedure or determine whether it reduced grabbing.",
+        "approved_fingerprint": "7bf8029d487010b4a62992ba1c5c39bdc4c4685d21b2408f6fe05fd1533f3db7"
       }
     },
     {
@@ -267,6 +302,13 @@
           "is_key": false,
           "is_target_misconception": false
         }
+      },
+      "full_record": {
+        "schema": "full_record_v1",
+        "version": "1.1.1",
+        "claim": "An increase in the frequency of a response soon after extinction begins, compared with the period before, is described as an extinction burst.",
+        "scope": null,
+        "approved_fingerprint": "473117baae4d5ceeb992df48698bd29999c5b66226e886d26ee5e5b249568a04"
       }
     },
     {
@@ -311,6 +353,13 @@
           "is_key": false,
           "is_target_misconception": false
         }
+      },
+      "full_record": {
+        "schema": "full_record_v1",
+        "version": "1.6",
+        "claim": "Under the specific two-part written elopement protocol in the stem, the RBT identifies which part applies (Malik left the building) and follows its timing for the alert and notifications (the alert right away, notification after trained support staff arrive), while visual contact continues.",
+        "scope": "The item tests implementation of the specific written protocol in the stem, not a universal response to elopement. Visual contact from a safe distance is part of both parts of the protocol. No restraint, physical hold, response blocking, or other physical intervention is described, keyed, or offered. The options differ in which part of the protocol is applied and when each action happens.",
+        "approved_fingerprint": "003d5da1aa30e1531e570e2a2f539685ebad35d0e1f8494ac34cac6aecbade87"
       }
     }
   ],

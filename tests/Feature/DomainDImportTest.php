@@ -54,4 +54,41 @@ class DomainDImportTest extends TestCase
         $this->assertSame('RBT Ethics Code (2.0) 2.05', $items['D-05-001']->source_ref);
         $this->assertSame(28, ItemTranslation::whereIn('item_id', $items->pluck('id'))->where('locale', '!=', 'en-US')->count());
     }
+
+    public function test_full_record_v1_matches_the_schema_test_vector(): void
+    {
+        $record = [
+            'id' => 'D-01-001', 'version' => '1.0.1', 'task' => 'D.1', 'level' => 1,
+            'claim' => 'In a stipulated contingency where the response is followed by removal of a demand, the function illustrated is escape.',
+            'stem' => 'In a fictional example, Leo screams during math tasks. Each time he screams, the adult removes the task and Leo leaves the table. Across sessions, screaming keeps occurring in this arrangement. Which common function does this contingency illustrate?',
+            'opts' => ['D' => 'Automatic reinforcement', 'A' => 'Access to attention', 'B' => 'Access to tangible items', 'C' => 'Escape from demands'],
+            'key' => 'C',
+            'rat' => [
+                'A' => 'Nothing in the contingency adds adult attention after screaming. The consequence described is removal of the task.',
+                'B' => 'No item or activity is delivered after screaming. The task is taken away, not given.',
+                'C' => "Screaming is followed by removal of the task, and screaming keeps occurring under that arrangement.\n That is the escape function (negative reinforcement).",
+                'D' => 'The consequence is delivered by another person (the adult removes the task), so the contingency is socially mediated, not automatic.',
+            ],
+            'source' => 'RBT Test Content Outline (3rd ed.), D.1. Cooper, Heron, and Heward (3rd ed.), ch. 27, Functional Behavior Assessment; section "Functions of Behavior" (title verified in the book, 2026-12-11).',
+            'scope' => null,
+        ];
+
+        $this->assertSame(1353, mb_strlen(\App\Support\FullRecordFingerprint::canonical($record)));
+        $this->assertSame('9ba78379766209ae358941d074fc065770dce4fea18429dc7a073c1e2ceda4bc', \App\Support\FullRecordFingerprint::of($record));
+    }
+
+    public function test_a_master_that_does_not_give_its_approved_fingerprint_rejects_the_file(): void
+    {
+        $this->seedTaxonomy();
+        $file = $this->pilotStep(2, 'domain-d');
+        $file['masters'][3]['options']['B']['rationale'] .= ' Changed.';
+
+        try {
+            $this->importFile($file);
+            $this->fail('Expected a rejection.');
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            $this->assertStringContainsString('D-04-001: computed full_record_v1', implode(' ', \Illuminate\Support\Arr::flatten($e->errors())));
+        }
+        $this->assertSame(0, Item::count());
+    }
 }

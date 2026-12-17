@@ -10,6 +10,7 @@ use App\Models\ItemStatusChange;
 use App\Models\ItemTranslation;
 use App\Models\ItemVersion;
 use App\Models\Task;
+use App\Support\FullRecordFingerprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
@@ -37,6 +38,9 @@ use RuntimeException;
  * - Lower master_version than the one stored: skipped (an older step re-run).
  * - Retired item: skipped, with its language records. An import never
  *   brings a retired item back.
+ * - A master may carry full_record (schema full_record_v1, locked version,
+ *   claim, scope, approved fingerprint): the whole file is refused unless the
+ *   fingerprint rebuilt from the row is the approved one.
  *
  * Steps
  * - A file may carry a "step" number. A row from a lower step than the last
@@ -430,6 +434,32 @@ class ItemImporter
                 }
                 if ($targets->count() > 1 || $targets->intersect($keys)->isNotEmpty()) {
                     $v->errors()->add("masters.{$i}.options", "{$code}: at most one distractor can be the target misconception.");
+                }
+
+                // Signed full_record_v1 fingerprint: the import goes on only if the record
+                // rebuilt from this row (plus claim, scope and locked version) gives it.
+                if (isset($row['full_record']) && $keys->count() === 1) {
+                    $fr = $row['full_record'];
+                    if (($fr['schema'] ?? null) !== FullRecordFingerprint::SCHEMA) {
+                        $v->errors()->add("masters.{$i}.full_record", "{$code}: unknown fingerprint schema; only full_record_v1 is checked.");
+                    } else {
+                        $computed = FullRecordFingerprint::of([
+                            'id' => $code,
+                            'version' => $fr['version'] ?? null,
+                            'task' => $row['task_code'] ?? null,
+                            'level' => isset($row['difficulty_author']) ? (int) $row['difficulty_author'] : null,
+                            'claim' => $fr['claim'] ?? null,
+                            'stem' => $row['stem'] ?? null,
+                            'opts' => $options->map(fn ($o) => $o['text'] ?? null)->all(),
+                            'key' => $keys[0],
+                            'rat' => $options->map(fn ($o) => $o['rationale'] ?? null)->all(),
+                            'source' => $row['authority_source'] ?? null,
+                            'scope' => $fr['scope'] ?? null,
+                        ]);
+                        if (! hash_equals((string) ($fr['approved_fingerprint'] ?? ''), $computed)) {
+                            $v->errors()->add("masters.{$i}.full_record", "{$code}: computed full_record_v1 {$computed} is not the approved fingerprint ".($fr['approved_fingerprint'] ?? '(none)').'. Nothing was written.');
+                        }
+                    }
                 }
             }
 
