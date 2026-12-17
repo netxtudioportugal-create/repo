@@ -9,7 +9,9 @@ use App\Models\ItemStatusChange;
 use App\Models\User;
 use App\Services\ItemWorkflow;
 use App\Support\AuditTime;
+use Illuminate\Database\QueryException;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
 use LogicException;
 use Tests\TestCase;
 
@@ -87,6 +89,50 @@ class RecordTimesTest extends TestCase
 
         $this->expectException(LogicException::class);
         $entry->forceFill(['voided_at' => '2026-12-12 00:00:00'])->save();
+    }
+
+    public function test_the_database_refuses_to_change_a_record_time_even_with_raw_sql(): void
+    {
+        $this->seedBank();
+        $change = ItemStatusChange::orderBy('id')->firstOrFail();
+        $was = DB::table('item_status_changes')->where('id', $change->id)->value('created_at');
+
+        $this->assertRefused(fn () => DB::table('item_status_changes')->where('id', $change->id)->update(['created_at' => '2020-01-01 00:00:00']));
+        $this->assertSame($was, DB::table('item_status_changes')->where('id', $change->id)->value('created_at'));
+
+        DB::table('item_status_changes')->where('id', $change->id)->update(['note' => 'other fields still change']);
+        $this->assertSame('other fields still change', $change->fresh()->note);
+    }
+
+    public function test_the_database_keeps_a_void_final_but_a_staff_account_can_still_be_removed(): void
+    {
+        $this->seedBank();
+        $admin = User::factory()->role(StaffRole::Admin)->create(['name' => 'Admin']);
+        $item = Item::where('code', 'C-01-001')->first();
+        $entry = app(ItemWorkflow::class)->recordIpClearance($item, $admin, 'cleared', 'test reference');
+        app(ItemWorkflow::class)->voidIpClearance($entry->fresh(), $admin, 'Recorded in error.');
+        $row = fn () => DB::table('ip_clearances')->where('id', $entry->id);
+
+        foreach ([['voided_at', '2020-01-01 00:00:00'], ['voided_at', null], ['void_reason', 'changed later'], ['voided_by_name', 'Someone else']] as [$column, $value]) {
+            $this->assertRefused(fn () => $row()->update([$column => $value]));
+        }
+        $this->assertSame('Recorded in error.', $row()->value('void_reason'));
+
+        $admin->delete();
+        $this->assertSame([null, null, 'Admin', 'Admin'], [$row()->value('decided_by'), $row()->value('voided_by'), $row()->value('decided_by_name'), $row()->value('voided_by_name')]);
+    }
+
+    /** The statement must fail; a savepoint keeps the test's transaction usable on Postgres. */
+    private function assertRefused(\Closure $statement): void
+    {
+        try {
+            DB::transaction($statement);
+        } catch (QueryException $e) {
+            $this->assertMatchesRegularExpression('/cannot be changed/', $e->getMessage());
+
+            return;
+        }
+        $this->fail('The database accepted the change.');
     }
 
     public function test_the_void_time_is_not_mass_assignable(): void
