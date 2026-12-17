@@ -1,0 +1,318 @@
+{
+  "source": "Flow_ExamPrep_DomainD_Import_All_Locales_v2.xlsx (phase 1, step 2, en-US)",
+  "batch": "domain-d",
+  "phase": 1,
+  "step": 2,
+  "contains": "7 English masters (D-01-001 to D-07-001), 28 options, keys A2 B2 C2 D1. Locked 2026-12-11 and 2026-12-12; full text_sha256 of each item checked against the file.",
+  "masters": [
+    {
+      "item_code": "D-01-001",
+      "task_code": "D.1",
+      "master_version": 1,
+      "key_concept": "Escape function: the response is followed by removal of a demand",
+      "question_type": "scenario",
+      "difficulty_author": 1,
+      "source_standard": null,
+      "authority_source": "RBT Test Content Outline (3rd ed.), D.1. Cooper, Heron, and Heward (3rd ed.), ch. 27, Functional Behavior Assessment; section \"Functions of Behavior\" (title verified in the book, 2026-12-11).",
+      "authority_version": "Cooper 3rd ed. (2020)",
+      "source_checked_on": "2026-12-11",
+      "is_rule_dependent": false,
+      "requires_reverification": false,
+      "cadence_months": null,
+      "status": "draft",
+      "language_notes": "English master v1.0.1 LOCKED 2026-12-11 (Domain D Batch 1 Final Lock, signed 2026-12-11); approved_fingerprint (full_record_v1) 9ba78379766209ae358941d074fc065770dce4fea18429dc7a073c1e2ceda4bc; text_sha256 b301d6b7c920 (stem, options, rationales; a text check, not the item fingerprint)",
+      "stem": "In a fictional example, Leo screams during math tasks. Each time he screams, the adult removes the task and Leo leaves the table. Across sessions, screaming keeps occurring in this arrangement. Which common function does this contingency illustrate?",
+      "options": {
+        "A": {
+          "text": "Access to attention",
+          "rationale": "Nothing in the contingency adds adult attention after screaming. The consequence described is removal of the task.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "B": {
+          "text": "Access to tangible items",
+          "rationale": "No item or activity is delivered after screaming. The task is taken away, not given.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "Escape from demands",
+          "rationale": "Screaming is followed by removal of the task, and screaming keeps occurring under that arrangement. That is the escape function (negative reinforcement).",
+          "is_key": true,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "Automatic reinforcement",
+          "rationale": "The consequence is delivered by another person (the adult removes the task), so the contingency is socially mediated, not automatic.",
+          "is_key": false,
+          "is_target_misconception": false
+        }
+      }
+    },
+    {
+      "item_code": "D-02-001",
+      "task_code": "D.2",
+      "master_version": 1,
+      "key_concept": "Noncontingent reinforcement: delivery on a time schedule, independent of the response",
+      "question_type": "scenario",
+      "difficulty_author": 2,
+      "source_standard": null,
+      "authority_source": "RBT Test Content Outline (3rd ed.), D.2. Cooper, Heron, and Heward (3rd ed.), ch. 26, Antecedent Interventions; section \"Noncontingent Reinforcement\" (title verified in the book, 2026-12-11).",
+      "authority_version": "Cooper 3rd ed. (2020)",
+      "source_checked_on": "2026-12-11",
+      "is_rule_dependent": false,
+      "requires_reverification": false,
+      "cadence_months": null,
+      "status": "draft",
+      "language_notes": "English master v1.2 LOCKED 2026-12-12 (Flow_ExamPrep_DomainD_D02_D07_Approve_and_Lock, signed 2026-12-12); approved_fingerprint (full_record_v1) 6080414c034cd00ab1dc5cfca3bd19524ffef7d65e4116e7fbe0c486d90c9c57; text_sha256 18ba4cca0c6e (stem, options, rationales; a text check, not the item fingerprint)",
+      "stem": "Ana's supervisor wrote a plan for hitting the table. The plan says: deliver 30 seconds of praise and conversation every 2 minutes on a fixed-time schedule, whether or not hitting has occurred. The current interval started at 1:00:00. At 1:01:20, Ana hits the table. What should the RBT do at 1:02:00?",
+      "options": {
+        "A": {
+          "text": "Deliver the praise and conversation right now",
+          "rationale": "NCR delivers the stimulus on a time schedule, independent of the target response. The plan sets delivery at 1:02:00 whether or not hitting occurred.",
+          "is_key": true,
+          "is_target_misconception": false
+        },
+        "B": {
+          "text": "Skip the praise and conversation this time",
+          "rationale": "Skipping the praise and conversation because hitting occurred makes delivery depend on the absence of hitting. That is DRO, not the NCR written in this plan.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "Hold the praise and conversation until Ana asks for it",
+          "rationale": "Waiting for an appropriate request is a differential reinforcement arrangement (such as DRA or FCT), not the fixed-time schedule in this plan.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "Hold the praise and conversation until 1:03:20",
+          "rationale": "1:03:20 restarts the 2-minute interval from the hit at 1:01:20. That is a resetting rule from DRO. This NCR plan has no resetting rule, and changing the plan is not the RBT's decision.",
+          "is_key": false,
+          "is_target_misconception": false
+        }
+      }
+    },
+    {
+      "item_code": "D-03-001",
+      "task_code": "D.3",
+      "master_version": 1,
+      "key_concept": "Resetting whole-interval DRO: the response restarts the full interval",
+      "question_type": "scenario",
+      "difficulty_author": 2,
+      "source_standard": null,
+      "authority_source": "RBT Test Content Outline (3rd ed.), D.3. Cooper, Heron, and Heward (3rd ed.), ch. 25, Differential Reinforcement; section \"Differential Reinforcement of Other Behavior (DRO)\" (title verified in the book, 2026-12-11).",
+      "authority_version": "Cooper 3rd ed. (2020)",
+      "source_checked_on": "2026-12-11",
+      "is_rule_dependent": false,
+      "requires_reverification": false,
+      "cadence_months": null,
+      "status": "draft",
+      "language_notes": "English master v1.0.1 LOCKED 2026-12-11 (Domain D Batch 1 Final Lock, signed 2026-12-11); approved_fingerprint (full_record_v1) b8c17c0d19bef5500f20776f33d6de483799453422e6573bc022bcb529cde673; text_sha256 0019e6aa0933 (stem, options, rationales; a text check, not the item fingerprint)",
+      "stem": "Ben's supervisor wrote a plan for spitting: a resetting whole-interval DRO with a 5-minute interval. If spitting occurs, the interval restarts from that moment. If 5 minutes pass with no spitting, the RBT delivers a token and starts a new interval. An interval starts at 10:00. Ben spits at 10:03, and no more spitting occurs. When should the RBT deliver the next token?",
+      "options": {
+        "A": {
+          "text": "At 10:03",
+          "rationale": "A token right after spitting would follow the target response with reinforcement, the opposite of DRO.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "B": {
+          "text": "At 10:05",
+          "rationale": "10:05 is the end of the original interval. Under this plan's resetting rule, the spit at 10:03 restarted the interval.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "At 10:06",
+          "rationale": "10:06 treats the restarted interval as 3 minutes. The plan restarts the full 5 minutes.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "At 10:08",
+          "rationale": "The spit at 10:03 restarts the 5-minute interval. With no more spitting, the interval ends at 10:08, when the token is due.",
+          "is_key": true,
+          "is_target_misconception": false
+        }
+      }
+    },
+    {
+      "item_code": "D-04-001",
+      "task_code": "D.4",
+      "master_version": 1,
+      "key_concept": "Escape extinction: the response no longer produces escape; the plan's break request remains",
+      "question_type": "scenario",
+      "difficulty_author": 2,
+      "source_standard": null,
+      "authority_source": "RBT Test Content Outline (3rd ed.), D.4. Cooper, Heron, and Heward (3rd ed.), ch. 24, Extinction; section \"Extinction of Behavior Maintained by Negative Reinforcement\" (title verified in the book, 2026-12-11).",
+      "authority_version": "Cooper 3rd ed. (2020)",
+      "source_checked_on": "2026-12-11",
+      "is_rule_dependent": false,
+      "requires_reverification": false,
+      "cadence_months": null,
+      "status": "draft",
+      "language_notes": "English master v1.4 LOCKED 2026-12-11 (approve-and-lock form for D-02 v1.1, D-04 v1.4, D-05 v1.2, D-07 v1.5, signed 2026-12-11); approved_fingerprint (full_record_v1) ea1253a27fa1052726a583a99634c75028daad019ad17d99f83135150c1d6f3b; text_sha256 a215e83039be (stem, options, rationales; a text check, not the item fingerprint)",
+      "stem": "Carlos's supervisor interpreted the assessment data as indicating that throwing materials during tabletop work is maintained by escape. Plan rules: If a thrown object hits a person, the RBT follows the safety step. If no one is hit, the RBT keeps the task available and repeats the instruction. If Carlos hands over his break card, he gets a 1-minute break, at any time. What happens: Carlos throws a pencil onto the floor. No one is hit, and Carlos does not hand over his break card. What should the RBT do next?",
+      "options": {
+        "A": {
+          "text": "Re-present the same instruction, with the task still in place",
+          "rationale": "The plan says to keep the task available and repeat the instruction when the safety step is not activated. No one was hit, so the safety step does not apply.",
+          "is_key": true,
+          "is_target_misconception": false
+        },
+        "B": {
+          "text": "Give a 1-minute break, then return to the same task",
+          "rationale": "The plan provides a break for a break-card request, not for throwing. Carlos made no request, so giving a break does not follow the plan.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "Remove the task and record the throw on the data sheet",
+          "rationale": "Recording the throw is correct, but removing the task still produces escape after throwing.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "Prompt Carlos to hand over the break card, then give the break",
+          "rationale": "The plan does not direct the RBT to prompt a break request after throwing. The break card remains available, and the RBT honors a break request as the plan specifies.",
+          "is_key": false,
+          "is_target_misconception": false
+        }
+      }
+    },
+    {
+      "item_code": "D-05-001",
+      "task_code": "D.5",
+      "master_version": 1,
+      "key_concept": "Nonexclusion time-out as written: release criterion and maximum duration",
+      "question_type": "scenario",
+      "difficulty_author": 2,
+      "source_standard": "RBT Ethics Code (2.0) 2.05",
+      "authority_source": "RBT Test Content Outline (3rd ed.), D.5. Cooper, Heron, and Heward (3rd ed.), ch. 15, Negative Punishment; sections \"Time-Out Tactics for Applied Settings\" and \"Nonexclusion Time-Out\" (term in the book: nonexclusion time-out) (title verified in the book, 2026-12-11). RBT Ethics Code (2.0), §2.05 (verified 2026-12-08); §2.04 as support.",
+      "authority_version": "Cooper 3rd ed. (2020); RBT Ethics Code 2.0",
+      "source_checked_on": "2026-12-11",
+      "is_rule_dependent": true,
+      "requires_reverification": false,
+      "cadence_months": null,
+      "status": "draft",
+      "language_notes": "English master v1.2 LOCKED 2026-12-11 (approve-and-lock form for D-02 v1.1, D-04 v1.4, D-05 v1.2, D-07 v1.5, signed 2026-12-11); approved_fingerprint (full_record_v1) 7bf8029d487010b4a62992ba1c5c39bdc4c4685d21b2408f6fe05fd1533f3db7; text_sha256 8e57af02ded5 (stem, options, rationales; a text check, not the item fingerprint); rule source: RBT Ethics Code (2.0), §2.05; review trigger: revision or replacement of the cited standard",
+      "stem": "Dana's documented plan includes nonexclusion time-out for grabbing a classmate's materials, and her supervisor verified the RBT's competence. Plan rules: During time-out, Dana stays seated and cannot earn tokens. Time-out lasts 2 minutes. If grabbing occurs in the last 10 seconds, time-out continues until 10 seconds pass without grabbing. The maximum is 4 minutes. What happens: Time-out starts at 2:00:00. Dana grabs a classmate's pencil at 2:01:55. She does not grab again. When should time-out end?",
+      "options": {
+        "A": {
+          "text": "At 2:02:00",
+          "rationale": "The grab at 2:01:55 falls in the last 10 seconds, so the plan's extension applies. Ending at 2:02:00 skips it.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "B": {
+          "text": "At 2:02:05",
+          "rationale": "After the grab at 2:01:55, 10 seconds pass without grabbing at 2:02:05. This meets the release criterion and is within the maximum duration specified in the plan. The RBT implements the procedure because it is included in Dana's documented behavior-change plan and the supervisor verified the RBT's competence (RBT Ethics Code 2.0, §2.05).",
+          "is_key": true,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "At 2:03:55",
+          "rationale": "2:03:55 restarts the full 2 minutes after the grab. The plan extends time-out only until 10 seconds pass without grabbing.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "At 2:04:00",
+          "rationale": "Four minutes is the maximum duration specified in the plan. The procedure ends earlier when the release criterion is met.",
+          "is_key": false,
+          "is_target_misconception": false
+        }
+      }
+    },
+    {
+      "item_code": "D-06-001",
+      "task_code": "D.6",
+      "master_version": 1,
+      "key_concept": "Extinction burst: an increase in response frequency soon after extinction begins",
+      "question_type": "scenario",
+      "difficulty_author": 1,
+      "source_standard": null,
+      "authority_source": "RBT Test Content Outline (3rd ed.), D.6. Cooper, Heron, and Heward (3rd ed.), ch. 24, Extinction; section \"Secondary Effects of Extinction\" (title verified in the book, 2026-12-11).",
+      "authority_version": "Cooper 3rd ed. (2020)",
+      "source_checked_on": "2026-12-11",
+      "is_rule_dependent": false,
+      "requires_reverification": false,
+      "cadence_months": null,
+      "status": "draft",
+      "language_notes": "English master v1.1.1 LOCKED 2026-12-11 (Domain D Batch 1 Final Lock, signed 2026-12-11); approved_fingerprint (full_record_v1) 473117baae4d5ceeb992df48698bd29999c5b66226e886d26ee5e5b249568a04; text_sha256 470ef679e893 (stem, options, rationales; a text check, not the item fingerprint)",
+      "stem": "Rosa's supervisor began an extinction procedure for shouting. All seven sessions were the same length. In the five sessions before extinction began, shouting occurred 4 to 6 times per session. In the first two sessions after extinction began, it occurred 11 and 13 times. Which term describes this change?",
+      "options": {
+        "A": {
+          "text": "Spontaneous recovery",
+          "rationale": "Spontaneous recovery is the reappearance of a response after a period in which it was not occurring under extinction. Here the increase came right after extinction began.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "B": {
+          "text": "Extinction burst",
+          "rationale": "An extinction burst is an increase in the frequency of the response soon after extinction begins, compared with the period before. It is a possible effect, not proof that the procedure is working.",
+          "is_key": true,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "Resurgence",
+          "rationale": "Resurgence is the return of a previously reinforced response when a more recent response is placed on extinction. No earlier response returned here.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "Response variation",
+          "rationale": "Response variation is a change in the form of the response. The data show more shouting, not a new form.",
+          "is_key": false,
+          "is_target_misconception": false
+        }
+      }
+    },
+    {
+      "item_code": "D-07-001",
+      "task_code": "D.7",
+      "master_version": 1,
+      "key_concept": "Two-part written elopement protocol: identify which part applies; the alert right away, notification after trained support staff arrive",
+      "question_type": "scenario",
+      "difficulty_author": 2,
+      "source_standard": "RBT Ethics Code (2.0) 2.07",
+      "authority_source": "RBT Test Content Outline (3rd ed.), D.7. RBT Ethics Code (2.0), §2.07 (verified 2026-12-08): protective action, organization policies, reporting to the supervisor, documentation. The two parts of the protocol and their timing come from the fictional written protocol, not from the Code. No Cooper section.",
+      "authority_version": "RBT Ethics Code 2.0",
+      "source_checked_on": "2026-12-08",
+      "is_rule_dependent": true,
+      "requires_reverification": false,
+      "cadence_months": null,
+      "status": "draft",
+      "language_notes": "English master v1.6 LOCKED 2026-12-12 (Flow_ExamPrep_DomainD_D02_D07_Approve_and_Lock, signed 2026-12-12); approved_fingerprint (full_record_v1) 003d5da1aa30e1531e570e2a2f539685ebad35d0e1f8494ac34cac6aecbade87; text_sha256 4e0461725c51 (stem, options, rationales; a text check, not the item fingerprint); rule source: RBT Ethics Code (2.0), §2.07; review trigger: revision or replacement of the cited standard. The fictional protocol, not §2.07, determines the sequence of actions",
+      "stem": "Malik's written emergency protocol has two parts. If Malik leaves the activity room but stays inside the building, the RBT keeps visual contact from a safe distance and notifies the supervisor right away. If Malik leaves the building, the RBT activates the site's emergency alert right away, keeps visual contact from a safe distance, and notifies the supervisor and caregiver after trained support staff arrive. Malik walks out the side door into the parking lot. The RBT can still see him and keeps visual contact from a safe distance. Which timing for the alert and the notifications follows this protocol?",
+      "options": {
+        "A": {
+          "text": "Now: keep visual contact and notify the supervisor. No alert is needed while Malik stays in sight.",
+          "rationale": "This is the part of the protocol for when Malik stays inside the building. Malik went out into the parking lot, so the protocol requires the alert right away, even though the RBT can still see him.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "B": {
+          "text": "Now: activate the alert and notify the supervisor and caregiver at the same time.",
+          "rationale": "The alert comes first, which is correct, but this protocol places notification of the supervisor and caregiver after trained support staff arrive, not at the same time as the alert.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "Now: activate the alert. After support arrives: notify the supervisor and caregiver.",
+          "rationale": "Malik left the building, so the second part of the protocol applies: the alert right away, with visual contact from a safe distance, and notification of the supervisor and caregiver after trained support staff arrive. Section 2.07 of the RBT Ethics Code (2.0) supports taking necessary protective action, following organization policies, reporting to the supervisor, and documenting the response.",
+          "is_key": true,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "Now: activate the alert. After the episode ends: notify the supervisor and caregiver.",
+          "rationale": "The alert comes first, which is correct, but this protocol places notification after trained support staff arrive, not after the episode ends. Waiting until the end delays notice to the supervisor and caregiver.",
+          "is_key": false,
+          "is_target_misconception": false
+        }
+      }
+    }
+  ],
+  "languages": []
+}
