@@ -57,9 +57,10 @@ class FairnessDecisions
                 if (! preg_match('/\bv'.preg_quote($last['english_version'], '/').'\b/', $notes)) {
                     $errors[$code][] = "The last decision is on English v{$last['english_version']}, but the English text in staging is not marked v{$last['english_version']} (notes: \"{$notes}\"). Nothing was recorded.";
                 }
-                if ($last['fingerprint'] && ! str_contains($notes, $last['fingerprint'])) {
-                    $errors[$code][] = "The packet fingerprint {$last['fingerprint']} is not the one in staging. Nothing was recorded.";
-                }
+            }
+            // A fingerprint printed in the packet must be the one in the English lock note.
+            if (! empty($last['fingerprint']) && ! str_contains((string) $english?->language_notes, $last['fingerprint'])) {
+                $errors[$code][] = "The packet fingerprint {$last['fingerprint']} is not the one in staging. Nothing was recorded.";
             }
             // The file may name the English text hash the decision was taken on.
             if (! empty($last['text_sha256']) && ! str_starts_with((string) $items[$code]->textSha256(), $last['text_sha256'])) {

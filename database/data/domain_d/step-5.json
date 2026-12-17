@@ -1,0 +1,84 @@
+{
+  "source": "Flow_ExamPrep_DomainD_Fairness_Review_2_Revised_Items_Yamile_FILLABLE.pdf",
+  "batch": "domain-d",
+  "phase": 1,
+  "step": 5,
+  "contains": "Yamile Diaz Yut's fairness decisions on Domain D from her signed packets. Attached so far: 2 Revised Items packet (signed 2026-12-12): Approve, all six checks OK, on D-02-001 v1.2 and D-07-001 v1.6 (round 3, after Revise in round 2 on v1.1 and v1.5). D-01, D-03, D-04, D-05, D-06 wait for their packets.",
+  "fairness": {
+    "reviewer": "Yamile Diaz Yut",
+    "rounds": [
+      {
+        "round": 3,
+        "packet": "Flow_ExamPrep_DomainD_Fairness_Review_2_Revised_Items_Yamile_FILLABLE.pdf",
+        "english_version": "as listed per item",
+        "signed_by": "Yamile Diaz Yut",
+        "signed_on": "2026-12-12",
+        "independence_confirmed": true,
+        "decisions": [
+          {
+            "item_code": "D-02-001",
+            "task_code": "D.2",
+            "english_version": "1.2",
+            "fingerprint": "6080414c034c",
+            "stem": "Ana's supervisor wrote a plan for hitting the table. The plan says: deliver 30 seconds of praise and conversation every 2 minutes on a fixed-time schedule, whether or not hitting has occurred. The current interval started at 1:00:00. At 1:01:20, Ana hits the table. What should the RBT do at 1:02:00?",
+            "options": {
+              "A": "Deliver the praise and conversation right now",
+              "B": "Skip the praise and conversation this time",
+              "C": "Hold the praise and conversation until Ana asks for it",
+              "D": "Hold the praise and conversation until 1:03:20"
+            },
+            "option_lengths": {
+              "A": 45,
+              "B": 42,
+              "C": 54,
+              "D": 46
+            },
+            "key": "A",
+            "key_rationale": "NCR delivers the stimulus on a time schedule, independent of the target response. The plan sets delivery at 1:02:00 whether or not hitting occurred.",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "D-07-001",
+            "task_code": "D.7",
+            "english_version": "1.6",
+            "fingerprint": "003d5da1aa30",
+            "stem": "Malik's written emergency protocol has two parts. If Malik leaves the activity room but stays inside the building, the RBT keeps visual contact from a safe distance and notifies the supervisor right away. If Malik leaves the building, the RBT activates the site's emergency alert right away, keeps visual contact from a safe distance, and notifies the supervisor and caregiver after trained support staff arrive. Malik walks out the side door into the parking lot. The RBT can still see him and keeps visual contact from a safe distance. Which timing for the alert and the notifications follows this protocol?",
+            "options": {
+              "A": "Now: keep visual contact and notify the supervisor. No alert is needed while Malik stays in sight.",
+              "B": "Now: activate the alert and notify the supervisor and caregiver at the same time.",
+              "C": "Now: activate the alert. After support arrives: notify the supervisor and caregiver.",
+              "D": "Now: activate the alert. After the episode ends: notify the supervisor and caregiver."
+            },
+            "option_lengths": {
+              "A": 98,
+              "B": 81,
+              "C": 84,
+              "D": 85
+            },
+            "key": "C",
+            "key_rationale": "Malik left the building, so the second part of the protocol applies: the alert right away, with visual contact from a safe distance, and notification of the supervisor and caregiver after trained support staff arrive. Section 2.07 of the RBT Ethics Code (2.0) supports taking necessary protective action, following organization policies, reporting to the supervisor, and documenting the response.",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          }
+        ]
+      }
+    ]
+  }
+}

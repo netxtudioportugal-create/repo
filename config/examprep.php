@@ -165,13 +165,14 @@ return [
             ],
             // Domain D, batch 1, all locales v2: step 2 (English masters), step 3 (28
             // rationale-only translations, Mirror Mode). Step 4 (retire D-01, D-02) is
-            // already done. Step 5 (Yamile Diaz Yut's fairness decisions) waits for the
-            // signed packets. No IP decision: D is outside the 43-item IP authorization.
+            // already done. Step 5: Yamile Diaz Yut's fairness decisions from her signed
+            // packets (D-02, D-07 so far; the others when their packets arrive).
+            // No IP decision: D is outside the 43-item IP authorization.
             'domain-d' => [
                 'label' => 'Domain D, batch 1, all locales v2',
                 'path' => database_path('data/domain_d'),
                 'domain' => 'D',
-                'steps' => [2, 3],
+                'steps' => [2, 3, 5],
             ],
         ],
     ],

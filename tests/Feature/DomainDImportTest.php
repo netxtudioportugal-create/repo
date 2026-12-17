@@ -91,4 +91,33 @@ class DomainDImportTest extends TestCase
         }
         $this->assertSame(0, Item::count());
     }
+
+    public function test_step_5_records_yamiles_approvals_on_d_02_and_d_07_from_the_signed_packet(): void
+    {
+        $this->seedTaxonomy();
+        $this->artisan('pilot:import', ['--batch' => 'domain-d', '--step' => 5])->assertFailed(); // items not imported yet
+
+        $this->artisan('pilot:import', ['--batch' => 'domain-d', '--step' => 2])->assertSuccessful();
+        $this->artisan('pilot:import', ['--batch' => 'domain-d', '--step' => 5])->assertSuccessful();
+
+        foreach (['D-02-001' => '1.2', 'D-07-001' => '1.6'] as $code => $version) {
+            $f = Item::where('code', $code)->with('fairnessReviews', 'translations')->sole()->currentFairnessReview();
+            $this->assertSame(['approve', 3, 'Yamile Diaz Yut', '2026-12-12', $version, true],
+                [$f->decision, $f->round, $f->reviewer, $f->reviewed_on->toDateString(), $f->english_version, $f->independence_confirmed]);
+            $this->assertSame(array_fill_keys(array_keys(\App\Models\FairnessReview::CHECKS), 'ok'), $f->checks);
+            $this->assertSame('Flow_ExamPrep_DomainD_Fairness_Review_2_Revised_Items_Yamile_FILLABLE.pdf', $f->packet);
+        }
+        $this->assertSame(2, \App\Models\FairnessReview::count());
+    }
+
+    public function test_a_packet_fingerprint_that_is_not_in_the_lock_note_is_refused(): void
+    {
+        $this->seedTaxonomy();
+        $this->artisan('pilot:import', ['--batch' => 'domain-d', '--step' => 2])->assertSuccessful();
+        $file = $this->pilotStep(5, 'domain-d')['fairness'];
+        $file['rounds'][0]['decisions'][0]['fingerprint'] = '000000000000';
+
+        $this->expectException(\Illuminate\Validation\ValidationException::class);
+        app(\App\Services\FairnessDecisions::class)->record($file);
+    }
 }
