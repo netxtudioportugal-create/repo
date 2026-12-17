@@ -146,7 +146,7 @@
                 : __('app.itemMetaStaffNoTask', ['id' => $item->code, 'v' => $si->item_version]) }}
             {{ __('app.reviewState', [
                 'status' => __('app.state.'.$rs['status']),
-                'bcba' => __('app.state.'.$rs['bcba']),
+                'bcba' => $rs['bcba_reference'] ? __('app.bcbaApprovedRef', ['ref' => $rs['bcba_reference']]) : __('app.state.'.$rs['bcba']),
                 'fairness' => __('app.state.'.$rs['fairness']),
                 'ip' => __('app.state.'.$rs['ip']),
             ]) }}

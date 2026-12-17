@@ -75,12 +75,17 @@ class Item extends Model
      */
     public function reviewState(): array
     {
-        $this->loadMissing('fairnessReviews', 'ipClearances');
+        $this->loadMissing('fairnessReviews', 'ipClearances', 'translations');
+        $approval = null;
 
         return [
             'status' => $this->status->value,
-            // BCBA review is entered in staging through the status flow.
-            'bcba' => in_array($this->status, [ItemStatus::Draft, ItemStatus::BcbaReview], true) ? 'pending' : 'done',
+            // BCBA review: done once the status flow is past it; otherwise approved when
+            // the English row carries a signed BCBA record for this exact text.
+            'bcba' => ! in_array($this->status, [ItemStatus::Draft, ItemStatus::BcbaReview], true)
+                ? 'done'
+                : (($approval = $this->bcbaApproval()) ? 'approve' : 'pending'),
+            'bcba_reference' => $approval['reference'] ?? null,
             'fairness' => $this->currentFairnessReview()?->decision ?? 'pending',
             'ip' => $this->currentIpClearance()?->decision ?? 'pending',
         ];
@@ -121,6 +126,30 @@ class Item extends Model
     public function currentFairnessReview(): ?FairnessReview
     {
         return $this->fairnessReviews->filter(fn (FairnessReview $f) => $f->coversCurrentMaster($this))->sortBy('round')->last();
+    }
+
+    /**
+     * The signed BCBA content approval of the current English text, read from the
+     * English row's lock note, e.g. "English master v1 APPROVED 2026-10-29 (BCBA
+     * Review Record 2026-10-29, signed); ... content hash sha256 7a9cc212d109".
+     * It counts only while the note names a signed record and the text hash it
+     * quotes is the hash of the text in staging: when the text changes, the
+     * approval no longer covers it. Null when there is none.
+     *
+     * @return array{label: string, approved_on: string, reference: string}|null
+     */
+    public function bcbaApproval(): ?array
+    {
+        $en = $this->translations->where('locale', config('examprep.fallback_locale'))->sortByDesc('version')->first();
+        $notes = (string) $en?->language_notes;
+
+        if (! preg_match('/English master (v[\d.]+) (?:APPROVED|LOCKED) (\d{4}-\d{2}-\d{2}) \(([^()]*\bsigned\b[^()]*)\)/', $notes, $m)
+            || ! preg_match('/content hash sha256 ([0-9a-f]{12,64})\b/', $notes, $h)
+            || ! str_starts_with((string) $this->textSha256(), $h[1])) {
+            return null;
+        }
+
+        return ['label' => $m[1], 'approved_on' => $m[2], 'reference' => $m[3]];
     }
 
     /** Dated revisions of the source record, newest first. */

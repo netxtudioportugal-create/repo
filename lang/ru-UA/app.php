@@ -81,6 +81,8 @@ return [
     'itemMetaStaff' => 'Задание :id, версия :v, задача :task (:label).',
     'itemMetaStaffNoTask' => 'Задание :id, версия :v.',
     'reviewState' => ':status. Проверка BCBA: :bcba. Проверка на непредвзятость: :fairness. Согласование IP: :ip.',
+    // BCBA approved by a signed record (record name kept as written).
+    'bcbaApprovedRef' => 'одобрена (:ref)',
     'state' => [
         'draft' => 'Черновик',
         'bcba_review' => 'На проверке BCBA',

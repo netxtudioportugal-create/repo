@@ -80,6 +80,8 @@ return [
     'itemMetaStaff' => 'Item :id, version :v, task :task (:label).',
     'itemMetaStaffNoTask' => 'Item :id, version :v.',
     'reviewState' => ':status. BCBA review: :bcba. Fairness review: :fairness. IP clearance: :ip.',
+    // BCBA approved by a signed record (record name kept as written).
+    'bcbaApprovedRef' => 'approved (:ref)',
     'state' => [
         'draft' => 'Draft',
         'bcba_review' => 'In BCBA review',

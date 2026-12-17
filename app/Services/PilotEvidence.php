@@ -125,6 +125,7 @@ class PilotEvidence
                     'content_revision' => $i->version,
                     'text_sha256' => $hash ? substr($hash, 0, 12) : null,
                     'lock_note' => $notes === '' ? 'none' : (isset($m[1]) ? (str_starts_with((string) $hash, $m[1]) ? 'yes, hash matches text' : 'yes, hash DIFFERS from text') : 'yes, no hash in note'),
+                    'bcba' => ($b = $i->bcbaApproval()) ? "approved {$b['approved_on']} ({$b['reference']})" : ($i->reviewState()['bcba']),
                     'content_hash_matches_text' => hash_equals((string) $i->content_hash, app(ItemImporter::class)->recomputedHash($i)) ? 'yes' : 'NO',
                     'source_revisions' => $last ? $i->sourceRevisions->count()." (last: {$last->approved_on})" : '0',
                 ];

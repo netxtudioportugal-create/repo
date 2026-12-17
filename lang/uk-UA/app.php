@@ -81,6 +81,8 @@ return [
     'itemMetaStaff' => 'Завдання :id, версія :v, задача :task (:label).',
     'itemMetaStaffNoTask' => 'Завдання :id, версія :v.',
     'reviewState' => ':status. Перевірка BCBA: :bcba. Перевірка на неупередженість: :fairness. Погодження IP: :ip.',
+    // BCBA approved by a signed record (record name kept as written).
+    'bcbaApprovedRef' => 'схвалено (:ref)',
     'state' => [
         'draft' => 'Чернетка',
         'bcba_review' => 'На перевірці BCBA',

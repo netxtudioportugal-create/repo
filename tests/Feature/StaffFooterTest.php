@@ -31,7 +31,7 @@ class StaffFooterTest extends TestCase
         $page = $this->footer('pt-BR');
 
         $this->assertStringContainsString('Item C-01-001, versão 1, tarefa C.1', $page);
-        $this->assertStringContainsString('Rascunho. Revisão de BCBA: pendente. Revisão de equidade: aprovada. Liberação de PI: pendente.', $page);
+        $this->assertStringContainsString('Rascunho. Revisão de BCBA: aprovada (Content Review and Lock, signed 2026-12-03). Revisão de equidade: aprovada. Liberação de PI: pendente.', $page);
         $this->assertStringNotContainsString('revisão de equidade e liberação de PI pendentes', $page);
     }
 
@@ -63,5 +63,52 @@ class StaffFooterTest extends TestCase
         \App\Models\FairnessReview::query()->delete();
 
         $this->assertStringContainsString('Fairness review: pending.', $this->footer('en-US'));
+    }
+
+    public static function signedBcba(): array
+    {
+        return [
+            'en-US' => ['en-US', 'BCBA review: approved (BCBA Review Record 2026-10-29, signed).'],
+            'pt-BR' => ['pt-BR', 'Revisão de BCBA: aprovada (BCBA Review Record 2026-10-29, signed).'],
+            'es-419' => ['es-419', 'Revisión de BCBA: aprobada (BCBA Review Record 2026-10-29, signed).'],
+            'uk-UA' => ['uk-UA', 'Перевірка BCBA: схвалено (BCBA Review Record 2026-10-29, signed).'],
+            'ru-UA' => ['ru-UA', 'Проверка BCBA: одобрена (BCBA Review Record 2026-10-29, signed).'],
+        ];
+    }
+
+    /** A Domain F master signed in the BCBA Review Record shows approved with that reference, not pending. */
+    #[\PHPUnit\Framework\Attributes\DataProvider('signedBcba')]
+    public function test_a_signed_bcba_record_shows_approved_with_its_reference(string $locale, string $text): void
+    {
+        $this->seedBank();
+        Item::where('domain_id', \App\Models\Domain::where('code', 'F')->value('id'))->where('code', '!=', 'F-01-001')->update(['status' => 'retired']);
+        Item::whereIn('code', ['A-01', 'A-02', 'B-01', 'B-02', 'C-01', 'C-02', 'D-01', 'D-02', 'E-01', 'E-02'])->update(['status' => 'retired']);
+
+        $page = $this->footer($locale, 'F');
+
+        $this->assertStringContainsString('F-01-001', $page);
+        $this->assertStringContainsString($text, $page);
+    }
+
+    public function test_the_signed_record_stops_counting_when_the_text_changes(): void
+    {
+        $this->seedBank();
+        $item = Item::where('code', 'F-01-001')->with('translations')->first();
+        $this->assertSame('approve', $item->reviewState()['bcba']);
+        $this->assertSame('BCBA Review Record 2026-10-29, signed', $item->bcbaApproval()['reference']);
+
+        $item->translations->firstWhere('locale', 'en-US')->update(['stem' => $item->translations->firstWhere('locale', 'en-US')->stem.' Changed.']);
+        $item = $item->fresh('translations');
+        $this->assertNull($item->bcbaApproval());
+        $this->assertSame('pending', $item->reviewState()['bcba']);
+    }
+
+    public function test_a_lock_note_without_a_signed_record_stays_pending(): void
+    {
+        $this->seedBank();
+        // Domain A notes name a lock and a fingerprint, but no signed record and no text hash.
+        $item = Item::where('code', 'A-01-001')->with('translations')->first();
+        $this->assertNull($item->bcbaApproval());
+        $this->assertSame('pending', $item->reviewState()['bcba']);
     }
 }
