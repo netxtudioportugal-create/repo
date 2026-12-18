@@ -6,7 +6,9 @@ use App\Models\DecisionCarryOver;
 use App\Models\FairnessReview;
 use App\Models\IpClearance;
 use App\Models\Item;
+use App\Enums\StaffRole;
 use App\Models\ItemTranslation;
+use App\Models\User;
 use App\Services\FairnessDecisions;
 use App\Services\MasterSourceCorrections;
 use App\Services\TerminologyImporter;
@@ -29,6 +31,21 @@ class CitedStandardsCorrectionTest extends TestCase
         $fairness = $this->pilotStep(1, 'fairness-f-a-b-v1')['fairness'];
         $fairness['rounds'][0]['decisions'] = array_values(array_filter($fairness['rounds'][0]['decisions'], fn ($d) => str_starts_with($d['item_code'], 'B-')));
         app(FairnessDecisions::class)->record($fairness);
+        User::factory()->create(['role' => StaffRole::Admin, 'name' => 'Ana Costa', 'email' => 'ana.costa@example.com']);
+    }
+
+    public function test_carry_overs_need_an_admin_with_a_real_name(): void
+    {
+        $this->seedB();
+        User::factory()->create(['role' => StaffRole::Admin, 'name' => 'Admin', 'email' => 'admin@example.com']);
+
+        $this->artisan('pilot:import', ['--batch' => 'b-cited-standards-v1', '--step' => 1])
+            ->expectsOutputToContain('Import rejected')->assertFailed();
+        $this->artisan('pilot:import', ['--batch' => 'b-cited-standards-v1', '--step' => 1, '--by' => 'admin@example.com'])
+            ->expectsOutputToContain('Import rejected')->assertFailed();
+
+        $this->assertSame(0, DecisionCarryOver::count());
+        $this->assertSame(1, $this->item('B-02-002')->master_version);
     }
 
     private function item(string $code): Item
@@ -41,7 +58,7 @@ class CitedStandardsCorrectionTest extends TestCase
         $this->seedB();
         $before = [DB::table('items')->orderBy('id')->get()->toJson(), DB::table('item_translations')->orderBy('id')->get()->toJson()];
 
-        $this->artisan('pilot:import', ['--batch' => 'b-cited-standards-v1', '--step' => 1, '--dry-run' => true])
+        $this->artisan('pilot:import', ['--batch' => 'b-cited-standards-v1', '--step' => 1, '--dry-run' => true, '--by' => 'ana.costa@example.com'])
             ->expectsOutputToContain('B-02-002: master_version 1 → 2, content revision 1 → 2')
             ->expectsOutputToContain('(unchanged)')
             ->assertSuccessful();
@@ -55,7 +72,7 @@ class CitedStandardsCorrectionTest extends TestCase
         $this->seedB();
         $text = collect(self::CODES)->mapWithKeys(fn ($c) => [$c => $this->item($c)->textSha256()]);
 
-        $this->artisan('pilot:import', ['--batch' => 'b-cited-standards-v1', '--step' => 1])->assertSuccessful();
+        $this->artisan('pilot:import', ['--batch' => 'b-cited-standards-v1', '--step' => 1, '--by' => 'ana.costa@example.com'])->assertSuccessful();
 
         foreach (self::CODES as $code) {
             $item = $this->item($code);
@@ -68,6 +85,10 @@ class CitedStandardsCorrectionTest extends TestCase
             $this->assertSame(['approve', 1, 'Yamile Diaz Yut', 1], [$f->decision, $f->round, $f->reviewer, $f->master_version], 'the decision itself is not changed');
             $co = $item->fairnessCarryOver($f);
             $this->assertSame([1, 2, 'Americo Silva, MS, BCBA, IBA', '2026-12-17'], [$co->from_master_version, $co->to_master_version, $co->decided_by, $co->decided_on->toDateString()]);
+            $this->assertSame('Flow_ExamPrep_B-02-002_B-03-003_Cited_Standards_Approve_and_Lock_SIGNED.pdf (Domain B card), signed 2026-12-17', $co->reference);
+            $this->assertSame(['Ana Costa', User::where('email', 'ana.costa@example.com')->value('id')], [$co->recorded_by_name, $co->recorded_by]);
+            $this->actingAs(User::where('email', 'ana.costa@example.com')->first())->get(route('staff.items.show', $code))
+                ->assertSee('Approve_and_Lock_SIGNED.pdf (Domain B card)')->assertSee('Recorded by Ana Costa');
 
             foreach ($item->currentTranslations()->reject(fn ($t) => $t->locale === 'en-US') as $t) {
                 $this->assertSame('approved', $t->language_status->value);
@@ -80,7 +101,7 @@ class CitedStandardsCorrectionTest extends TestCase
         $this->assertSame(8, FairnessReview::count(), 'no new fairness decision');
 
         // Re-run: nothing to do.
-        $this->artisan('pilot:import', ['--batch' => 'b-cited-standards-v1', '--step' => 1])->expectsOutputToContain('already applied')->assertSuccessful();
+        $this->artisan('pilot:import', ['--batch' => 'b-cited-standards-v1', '--step' => 1, '--by' => 'ana.costa@example.com'])->expectsOutputToContain('already applied')->assertSuccessful();
         $this->assertSame(10, DecisionCarryOver::count());
     }
 

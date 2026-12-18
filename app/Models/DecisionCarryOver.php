@@ -15,7 +15,7 @@ class DecisionCarryOver extends Model
 
     protected $fillable = [
         'item_id', 'kind', 'source_id', 'from_master_version', 'from_item_version', 'from_content_hash',
-        'to_master_version', 'to_item_version', 'to_content_hash', 'text_sha256', 'basis', 'decided_by', 'decided_on', 'recorded_from',
+        'to_master_version', 'to_item_version', 'to_content_hash', 'text_sha256', 'basis', 'reference', 'decided_by', 'decided_on', 'recorded_by', 'recorded_by_name', 'recorded_from',
     ];
 
     protected function casts(): array

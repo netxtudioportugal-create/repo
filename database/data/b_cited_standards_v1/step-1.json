@@ -27,7 +27,8 @@
         "carry_over": {
           "fairness": true,
           "translations": true,
-          "basis": "Kept with unchanged text (text_sha256 equal); BCBA decision of 2026-12-17"
+          "basis": "Kept with unchanged text (text_sha256 equal); BCBA decision of 2026-12-17",
+          "reference": "Flow_ExamPrep_B-02-002_B-03-003_Cited_Standards_Approve_and_Lock_SIGNED.pdf (Domain B card), signed 2026-12-17"
         }
       },
       {
@@ -51,7 +52,8 @@
         "carry_over": {
           "fairness": true,
           "translations": true,
-          "basis": "Kept with unchanged text (text_sha256 equal); BCBA decision of 2026-12-17"
+          "basis": "Kept with unchanged text (text_sha256 equal); BCBA decision of 2026-12-17",
+          "reference": "Flow_ExamPrep_B-02-002_B-03-003_Cited_Standards_Approve_and_Lock_SIGNED.pdf (Domain B card), signed 2026-12-17"
         }
       }
     ]

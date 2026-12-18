@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Models\User;
 use App\Services\EnglishLockNotes;
 use App\Services\FairnessDecisions;
 use App\Services\ItemImporter;
@@ -17,7 +18,8 @@ class PilotImport extends Command
     protected $signature = 'pilot:import
         {--batch= : Content batch: ethics (default) or domain-b}
         {--step= : Step of that batch to run}
-        {--dry-run : Validate and report without writing}';
+        {--dry-run : Validate and report without writing}
+        {--by= : Email of the admin account running the step (needed where a step records carry-overs; the account must carry a full name)}';
 
     protected $description = 'Run one import step of a content batch in one transaction, then print the evidence. Run the steps in order, one at a time.';
 
@@ -100,7 +102,17 @@ class PilotImport extends Command
 
     private function masterSourceCorrections(MasterSourceCorrections $service, array $data, string $source): void
     {
-        $report = $service->apply($data, (bool) $this->option('dry-run'), $source);
+        // Carry-overs are recorded under the admin who runs the step, by their real name.
+        $recorder = User::where('email', (string) $this->option('by'))->first();
+        $carries = collect($data['corrections'] ?? [])->contains(fn ($r) => ($r['carry_over']['fairness'] ?? false) || ($r['carry_over']['translations'] ?? false));
+        if ($carries && ! $recorder) {
+            throw ValidationException::withMessages(['by' => 'This step records carry-overs: give your admin account with --by=<email>; it must carry your full name.']);
+        }
+
+        $report = $service->apply($data, (bool) $this->option('dry-run'), $source, $recorder);
+        if ($recorder) {
+            $this->line("  carry-overs recorded by {$recorder->name} ({$recorder->email})");
+        }
 
         foreach ($report['items'] as $line) {
             $this->info("{$line['item']}: master_version {$line['master_version']}, content revision {$line['content_revision']}, content_hash {$line['content_hash']}");
@@ -114,6 +126,9 @@ class PilotImport extends Command
         }
         foreach ($report['unchanged'] as $code) {
             $this->line("  {$code}: already applied, nothing to do");
+        }
+        foreach ($report['earlier_carry_overs'] as $code => $n) {
+            $this->warn("  {$code}: {$n} carry-over(s) recorded earlier without the form reference or recorder; left as written");
         }
         foreach ($report['lock_notes'] as $n) {
             $this->info("{$n['item']}: already applied; English lock note replaced (no new version)");

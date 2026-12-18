@@ -9,6 +9,7 @@ use App\Models\Item;
 use App\Models\ItemSourceRevision;
 use App\Models\ItemStatusChange;
 use App\Models\ItemVersion;
+use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -36,14 +37,21 @@ class MasterSourceCorrections
 
     public function __construct(private ItemImporter $importer) {}
 
-    public function apply(array $data, bool $dryRun = false, ?string $source = null): array
+    /**
+     * $recorder is the admin who runs the import; each carry-over keeps that
+     * account and its name as written then. It must be a person's name.
+     */
+    public function apply(array $data, bool $dryRun = false, ?string $source = null, ?User $recorder = null): array
     {
         $rows = $this->rows($data);
-        $report = ['items' => [], 'unchanged' => [], 'lock_notes' => [], 'untouched' => []];
+        if ($recorder && (! $recorder->hasRole('admin') || $recorder->isReadOnly() || ! $recorder->hasPersonalName())) {
+            throw ValidationException::withMessages(['by' => "Carry-overs are recorded under an admin account with a person's full name; {$recorder->email} is named \"{$recorder->name}\"."]);
+        }
+        $report = ['items' => [], 'unchanged' => [], 'lock_notes' => [], 'earlier_carry_overs' => [], 'untouched' => []];
         $errors = [];
 
         try {
-            DB::transaction(function () use ($rows, $dryRun, $source, &$report, &$errors) {
+            DB::transaction(function () use ($rows, $dryRun, $source, $recorder, &$report, &$errors) {
                 $ids = Item::whereIn('code', array_column($rows, 'item_code'))->pluck('id')->all();
                 $before = $this->fingerprints($ids);
 
@@ -62,6 +70,11 @@ class MasterSourceCorrections
                     $english = $item->translations->firstWhere('locale', config('examprep.fallback_locale'));
                     if ($item->master_version === (int) $row['to_master_version']
                         && hash_equals($row['text_sha256'], (string) $text) && $item->source_ref === $row['fields']['source_standard']) {
+                        // Carry-overs written before the reference and recorder were kept stay as written.
+                        $earlier = $item->carryOvers->filter(fn (DecisionCarryOver $c) => $c->to_master_version === $item->master_version && (! $c->reference || ! $c->recorded_by_name));
+                        if ($earlier->isNotEmpty()) {
+                            $report['earlier_carry_overs'][$code] = $earlier->count();
+                        }
                         if ($english?->language_notes === $row['lock_note']) {
                             $report['unchanged'][] = $code;
 
@@ -171,11 +184,13 @@ class MasterSourceCorrections
                         'from_master_version' => $from['master_version'], 'from_item_version' => $from['version'], 'from_content_hash' => $from['content_hash'],
                         'to_master_version' => $item->master_version, 'to_item_version' => $item->version, 'to_content_hash' => $item->content_hash,
                         'text_sha256' => $text, 'basis' => $row['carry_over']['basis'], 'decided_by' => $row['approved_by'], 'decided_on' => $row['approved_on'],
+                        'reference' => $row['carry_over']['reference'], 'recorded_by' => $recorder?->id, 'recorded_by_name' => $recorder?->name,
                         'recorded_from' => $source,
                     ]);
                     if ($row['carry_over']['fairness'] ?? false) {
                         $carry('fairness', $fairness->id, $old);
-                        $line['fairness'] = "{$fairness->decision} (round {$fairness->round}, {$fairness->reviewer}, {$fairness->reviewed_on->toDateString()}) kept for master v{$item->master_version}";
+                        $line['fairness'] = "{$fairness->decision} (round {$fairness->round}, {$fairness->reviewer}, {$fairness->reviewed_on->toDateString()}) kept for master v{$item->master_version}"
+                            ."; {$row['carry_over']['reference']}; recorded by ".($recorder?->name ?? 'nobody named');
                     }
                     if ($row['carry_over']['translations'] ?? false) {
                         foreach ($translations as $t) {
@@ -237,6 +252,9 @@ class MasterSourceCorrections
             }
             if ((($row['carry_over']['fairness'] ?? false) || ($row['carry_over']['translations'] ?? false)) && empty($row['carry_over']['basis'])) {
                 $errors[$where][] = 'A carry-over needs its basis (the BCBA decision).';
+            }
+            if ((($row['carry_over']['fairness'] ?? false) || ($row['carry_over']['translations'] ?? false)) && empty($row['carry_over']['reference'])) {
+                $errors[$where][] = 'A carry-over needs its reference (the signed form).';
             }
         }
         if (empty($data['corrections'])) {
