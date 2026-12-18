@@ -70,7 +70,7 @@ class IpReviewExport
             $rows[] = [
                 $item->code, $item->domain->code, $item->task?->code, $item->task?->label('en-US'), $item->master_version, $item->version,
                 $item->status->value, $item->currentIpClearance()?->decision ?? 'pending',
-                $fairness ? "{$fairness->decision} (round {$fairness->round}, {$fairness->reviewer}, {$fairness->reviewed_on->toDateString()})" : 'pending',
+                $fairness ? "{$fairness->decision} (round {$fairness->round}, {$fairness->reviewer}, {$fairness->reviewed_on->toDateString()})".(($co = $item->fairnessCarryOver($fairness)) ? "; kept for master v{$co->to_master_version}, text unchanged (BCBA {$co->decided_on->toDateString()})" : '') : 'pending',
                 $en->language_notes,
                 $en->stem, $en->options['A'], $en->options['B'], $en->options['C'], $en->options['D'], $key,
                 $rationale('A'), $rationale('B'), $rationale('C'), $rationale('D'),

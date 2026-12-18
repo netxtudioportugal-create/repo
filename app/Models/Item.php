@@ -125,7 +125,24 @@ class Item extends Model
     /** The latest fairness decision taken on this item's current master, or null if it needs one. */
     public function currentFairnessReview(): ?FairnessReview
     {
-        return $this->fairnessReviews->filter(fn (FairnessReview $f) => $f->coversCurrentMaster($this))->sortBy('round')->last();
+        return $this->fairnessReviews->filter(fn (FairnessReview $f) => $f->coversCurrentMaster($this) || $this->fairnessCarryOver($f))->sortBy('round')->last();
+    }
+
+    public function carryOvers(): HasMany
+    {
+        return $this->hasMany(DecisionCarryOver::class)->orderBy('id');
+    }
+
+    /**
+     * The carry-over that keeps this fairness decision for the current master
+     * (unchanged text, BCBA decision), or null. Shown as such, never as a new decision.
+     */
+    public function fairnessCarryOver(FairnessReview $review): ?DecisionCarryOver
+    {
+        $this->loadMissing('carryOvers');
+
+        return $this->carryOvers->first(fn (DecisionCarryOver $c) => $c->kind === 'fairness'
+            && (int) $c->source_id === $review->id && $c->coversCurrentMaster($this));
     }
 
     /**

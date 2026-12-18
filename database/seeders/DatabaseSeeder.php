@@ -50,6 +50,12 @@ class DatabaseSeeder extends Seeder
 
                 continue;
             }
+            if (isset($data['master_source_corrections'])) {
+                $r = app(\App\Services\MasterSourceCorrections::class)->apply($data['master_source_corrections']);
+                $this->command?->info(sprintf('%s: %d masters corrected.', basename(dirname($file)).'/'.basename($file), count($r['items'])));
+
+                continue;
+            }
             if (isset($data['source_revisions'])) {
                 $r = app(\App\Services\SourceRevisions::class)->apply($data['source_revisions']);
                 $this->command?->info(sprintf('%s: %d source record revisions.', basename(dirname($file)).'/'.basename($file), count($r['recorded'])));

@@ -195,6 +195,8 @@
                 <strong>Round {{ $f->round }}, English v{{ $f->english_version }}: {{ ucfirst($f->decision) }}</strong>
                 @if ($f->coversCurrentMaster($item))
                     · on the current master
+                @elseif ($co = $item->fairnessCarryOver($f))
+                    · taken on master version {{ $co->from_master_version }}; kept for the current master (version {{ $co->to_master_version }}) with the text unchanged (text_sha256 {{ substr($co->text_sha256, 0, 12) }}): {{ $co->basis }}, {{ $co->decided_by }}, {{ $co->decided_on->toDateString() }}. Not a new decision.
                 @elseif ($f->master_version !== null)
                     · on master version {{ $f->master_version }}, revision {{ $f->item_version }} (earlier master; does not cover the current text)
                 @else

@@ -170,6 +170,15 @@ return [
                 'domain' => 'F',
                 'steps' => [1],
             ],
+            // B-02-002 and B-03-003: cited standards corrected (BCBA, 2026-12-17), master
+            // v1 → v2, candidate text unchanged; fairness and language records kept for
+            // master v2 as carry-overs. Run only after the BCBA has checked the dry run.
+            'b-cited-standards-v1' => [
+                'label' => 'B-02-002 and B-03-003 cited standards correction v1',
+                'path' => database_path('data/b_cited_standards_v1'),
+                'domain' => 'B',
+                'steps' => [1],
+            ],
             // Domain D, batch 1, all locales v2: step 2 (English masters), step 3 (28
             // rationale-only translations, Mirror Mode). Step 4 (retire D-01, D-02) is
             // already done. Step 5: Yamile Diaz Yut's fairness decisions from her signed

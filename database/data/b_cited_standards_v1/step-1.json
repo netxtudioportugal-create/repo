@@ -1,0 +1,53 @@
+{
+  "source": "B-02-002 and B-03-003 cited standards correction, signed by Americo Silva, MS, BCBA, IBA, 2026-12-17 (as transcribed in the request of 2026-12-19)",
+  "batch": "b-cited-standards-v1",
+  "phase": 1,
+  "step": 1,
+  "contains": "B-02-002 and B-03-003: source_standard 1.03; 2.06, source record updated, master_version 1 → 2, candidate text unchanged. Fairness (Yamile Diaz Yut, Approve, 2026-11-26) and approved language records kept for master v2 on the BCBA decision of 2026-12-17. No IP decision.",
+  "master_source_corrections": {
+    "corrections": [
+      {
+        "item_code": "B-02-002",
+        "text_sha256": "120914451e8b9621c1b9328cb0a51f053d10c89677d263de9bdcfc74342bb308",
+        "fields": {
+          "source_standard": "1.03; 2.06",
+          "authority_source": "RBT Test Content Outline, 3rd ed., B.2; RBT Ethics Code 2.0, Standards 1.03 and 2.06.",
+          "authority_version": "RBT Ethics Code (2.0), updated 08/2024",
+          "source_checked_on": "2026-12-17"
+        },
+        "from_master_version": 1,
+        "to_master_version": 2,
+        "lock_note": "English v3.1 LOCKED 2026-12-17 (cited standards correction, signed 2026-12-17); candidate text unchanged",
+        "approval": "cited standards correction, signed 2026-12-17",
+        "approved_by": "Americo Silva, MS, BCBA, IBA",
+        "approved_on": "2026-12-17",
+        "carry_over": {
+          "fairness": true,
+          "translations": true,
+          "basis": "Kept with unchanged text (text_sha256 equal); BCBA decision of 2026-12-17"
+        }
+      },
+      {
+        "item_code": "B-03-003",
+        "text_sha256": "a34ad9a58218b411b82b08481f74d6788b39d6cc4758e40966706be0f1575be0",
+        "fields": {
+          "source_standard": "1.03; 2.06",
+          "authority_source": "RBT Test Content Outline, 3rd ed., B.3; Cooper, 3rd ed., ch. 27, “Descriptive Functional Behavior Assessment,” including interpretation, limitations, and hypothesis development (descriptive data show which events occur together; they cannot confirm function); RBT Ethics Code 2.0, Standards 1.03 and 2.06.",
+          "authority_version": "Cooper 3rd ed. (2020); RBT Ethics Code (2.0), updated 08/2024",
+          "source_checked_on": "2026-12-17"
+        },
+        "from_master_version": 1,
+        "to_master_version": 2,
+        "lock_note": "English v3.1 LOCKED 2026-12-17 (cited standards correction, signed 2026-12-17); candidate text unchanged",
+        "approval": "cited standards correction, signed 2026-12-17",
+        "approved_by": "Americo Silva, MS, BCBA, IBA",
+        "approved_on": "2026-12-17",
+        "carry_over": {
+          "fairness": true,
+          "translations": true,
+          "basis": "Kept with unchanged text (text_sha256 equal); BCBA decision of 2026-12-17"
+        }
+      }
+    ]
+  }
+}

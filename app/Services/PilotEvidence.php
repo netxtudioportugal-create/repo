@@ -30,6 +30,7 @@ class PilotEvidence
                 ...($d['corrections']['text_changes'] ?? []),
                 ...($d['corrections']['language_status'] ?? []),
                 ...($d['source_revisions']['revisions'] ?? []),
+                ...($d['master_source_corrections']['corrections'] ?? []),
                 ...($d['lock_notes']['notes'] ?? []),
                 ...collect($d['fairness']['rounds'] ?? [])->flatMap(fn ($r) => $r['decisions'])->all(),
             ])
@@ -52,7 +53,7 @@ class PilotEvidence
         $items = Item::query()
             ->when($domain !== null, fn ($q) => $q->whereHas('domain', fn ($q) => $q->where('code', $domain)))
             ->when($codes !== null, fn ($q) => $q->whereIn('code', $codes))
-            ->with('domain', 'task', 'translations', 'fairnessReviews', 'ipClearances', 'sourceRevisions')->orderBy('code')->get();
+            ->with('domain', 'task', 'translations', 'fairnessReviews', 'ipClearances', 'sourceRevisions', 'carryOvers')->orderBy('code')->get();
 
         $languages = [];
         foreach (array_diff($allowed, [$fallback]) as $locale) {
@@ -107,7 +108,7 @@ class PilotEvidence
                 'ip_clearance' => $i->currentIpClearance()?->decision ?? 'pending',
                 'key' => $i->getAttribute('key'),
                 'fairness' => ($f = $i->currentFairnessReview())
-                    ? "{$f->decision} (round {$f->round})"
+                    ? "{$f->decision} (round {$f->round})".(($co = $i->fairnessCarryOver($f)) ? ", kept for master v{$co->to_master_version}: text unchanged, BCBA {$co->decided_on->toDateString()}" : '')
                     : ($i->fairnessReviews->isEmpty() ? 'none' : 'needed: master changed'),
                 'stale' => $i->currentTranslations()->filter->isStale()->keys()->join(', '),
             ])->all(),
