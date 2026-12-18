@@ -92,7 +92,7 @@ class DomainDImportTest extends TestCase
         $this->assertSame(0, Item::count());
     }
 
-    public function test_step_5_records_yamiles_approvals_on_d_02_and_d_07_from_the_signed_packet(): void
+    public function test_step_5_records_yamiles_decisions_from_her_signed_packets(): void
     {
         $this->seedTaxonomy();
         $this->artisan('pilot:import', ['--batch' => 'domain-d', '--step' => 5])->assertFailed(); // items not imported yet
@@ -100,14 +100,27 @@ class DomainDImportTest extends TestCase
         $this->artisan('pilot:import', ['--batch' => 'domain-d', '--step' => 2])->assertSuccessful();
         $this->artisan('pilot:import', ['--batch' => 'domain-d', '--step' => 5])->assertSuccessful();
 
-        foreach (['D-02-001' => '1.2', 'D-07-001' => '1.6'] as $code => $version) {
+        $expected = [
+            'D-01-001' => [1, '1.0.1', '2026-12-11', 'Flow_ExamPrep_DomainD_Fairness_Review_Packet_Yamile_FILLABLE.pdf'],
+            'D-02-001' => [3, '1.2', '2026-12-12', 'Flow_ExamPrep_DomainD_Fairness_Review_2_Revised_Items_Yamile_FILLABLE.pdf'],
+            'D-03-001' => [1, '1.0.1', '2026-12-11', 'Flow_ExamPrep_DomainD_Fairness_Review_Packet_Yamile_FILLABLE.pdf'],
+            'D-04-001' => [2, '1.4', '2026-12-12', 'Flow_ExamPrep_DomainD_Fairness_Review_4_Revised_Items_Yamile_FILLABLE.pdf'],
+            'D-05-001' => [2, '1.2', '2026-12-12', 'Flow_ExamPrep_DomainD_Fairness_Review_4_Revised_Items_Yamile_FILLABLE.pdf'],
+            'D-06-001' => [1, '1.1.1', '2026-12-11', 'Flow_ExamPrep_DomainD_Fairness_Review_Packet_Yamile_FILLABLE.pdf'],
+            'D-07-001' => [3, '1.6', '2026-12-12', 'Flow_ExamPrep_DomainD_Fairness_Review_2_Revised_Items_Yamile_FILLABLE.pdf'],
+        ];
+        foreach ($expected as $code => [$round, $version, $date, $packet]) {
             $f = Item::where('code', $code)->with('fairnessReviews', 'translations')->sole()->currentFairnessReview();
-            $this->assertSame(['approve', 3, 'Yamile Diaz Yut', '2026-12-12', $version, true],
-                [$f->decision, $f->round, $f->reviewer, $f->reviewed_on->toDateString(), $f->english_version, $f->independence_confirmed]);
+            $this->assertSame(['approve', $round, 'Yamile Diaz Yut', $date, $version, true, $packet],
+                [$f->decision, $f->round, $f->reviewer, $f->reviewed_on->toDateString(), $f->english_version, $f->independence_confirmed, $f->packet], $code);
             $this->assertSame(array_fill_keys(array_keys(\App\Models\FairnessReview::CHECKS), 'ok'), $f->checks);
-            $this->assertSame('Flow_ExamPrep_DomainD_Fairness_Review_2_Revised_Items_Yamile_FILLABLE.pdf', $f->packet);
         }
-        $this->assertSame(2, \App\Models\FairnessReview::count());
+
+        // Earlier rounds are history: decisions on texts that never reached staging.
+        $history = \App\Models\FairnessReview::whereNull('master_version')->get();
+        $this->assertCount(6, $history);
+        $this->assertSame(['revise'], $history->pluck('decision')->unique()->values()->all());
+        $this->assertSame(13, \App\Models\FairnessReview::count());
     }
 
     public function test_a_packet_fingerprint_that_is_not_in_the_lock_note_is_refused(): void
