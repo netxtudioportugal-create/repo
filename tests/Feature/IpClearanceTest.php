@@ -182,13 +182,19 @@ class IpClearanceTest extends TestCase
         $admin = $this->admin();
         $workflow = app(ItemWorkflow::class);
         $first = $workflow->recordIpClearance(Item::where('code', 'B-03-002')->first(), $admin, 'not_cleared', 'Test entry');
-        $workflow->recordIpClearance(Item::where('code', 'C-01-001')->first(), $admin, 'cleared', 'IP review 2026-12');
+        $kept = $workflow->recordIpClearance(Item::where('code', 'C-01-001')->first(), $admin, 'cleared', 'IP review 2026-12');
         $first->delete();
 
-        $this->artisan('items:ip-history')
-            ->expectsOutputToContain('C-01-001')
-            ->expectsOutputToContain('Numbers not in the table: '.$first->id)
-            ->assertSuccessful();
+        $this->assertSame(0, \Illuminate\Support\Facades\Artisan::call('items:ip-history'));
+        $output = \Illuminate\Support\Facades\Artisan::output();
+        $this->assertStringContainsString('C-01-001', $output);
+
+        // Numbers used by rolled-back inserts (other tests, on PostgreSQL) may be listed
+        // too, so check the list holds the deleted entry and not the kept one.
+        $this->assertSame(1, preg_match('/Numbers not in the table: ([\d, ]+) \(/', $output, $m), $output);
+        $missing = array_map('intval', explode(', ', $m[1]));
+        $this->assertContains($first->id, $missing);
+        $this->assertNotContains($kept->id, $missing);
 
         $this->actingAs($admin)->get(route('staff.items.show', 'C-01-001'))->assertSee('(entry numbers are shared by all items)');
     }
