@@ -77,8 +77,9 @@ return [
     'timeAnd' => 'e',
     'timeWarning' => 'Tempo restante: :time.',
     // Staff test view: the line is built from the item's real review state.
-    'itemMetaStaff' => 'Item :id, versão :v, tarefa :task (:label).',
-    'itemMetaStaffNoTask' => 'Item :id, versão :v.',
+    // Staff only: master_version (declared by the import file) and content revision.
+    'itemMetaStaff' => 'Item :id, master v:mv, revisão :rev, tarefa :task (:label).',
+    'itemMetaStaffNoTask' => 'Item :id, master v:mv, revisão :rev.',
     'reviewState' => ':status. Revisão de BCBA: :bcba. Revisão de equidade: :fairness. Liberação de PI: :ip.',
     // BCBA approved by a signed record (record name kept as written).
     'bcbaApprovedRef' => 'aprovada (:ref)',

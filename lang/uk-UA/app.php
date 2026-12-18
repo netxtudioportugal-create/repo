@@ -78,8 +78,9 @@ return [
     'timeAnd' => 'і',
     'timeWarning' => 'Залишилось часу: :time.',
     // Staff test view: the line is built from the item's real review state.
-    'itemMetaStaff' => 'Завдання :id, версія :v, задача :task (:label).',
-    'itemMetaStaffNoTask' => 'Завдання :id, версія :v.',
+    // Staff only: master_version (declared by the import file) and content revision.
+    'itemMetaStaff' => 'Завдання :id, master v:mv, редакція :rev, задача :task (:label).',
+    'itemMetaStaffNoTask' => 'Завдання :id, master v:mv, редакція :rev.',
     'reviewState' => ':status. Перевірка BCBA: :bcba. Перевірка на неупередженість: :fairness. Погодження IP: :ip.',
     // BCBA approved by a signed record (record name kept as written).
     'bcbaApprovedRef' => 'схвалено (:ref)',

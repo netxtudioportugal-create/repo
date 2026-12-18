@@ -153,6 +153,21 @@ class Item extends Model
         return ['label' => $m[1], 'approved_on' => $m[2], 'reference' => $m[3]];
     }
 
+    /**
+     * The master_version of a content revision: the current one for the current
+     * revision, otherwise the one in that revision's snapshot (null if unknown).
+     */
+    public function masterVersionAt(int $revision): ?int
+    {
+        if ($revision === $this->version) {
+            return $this->master_version;
+        }
+        $snapshot = $this->versions()->where('version', $revision)->value('snapshot');
+        $snapshot = is_string($snapshot) ? json_decode($snapshot, true) : $snapshot;
+
+        return isset($snapshot['master_version']) ? (int) $snapshot['master_version'] : null;
+    }
+
     /** Dated revisions of the source record, newest first. */
     public function sourceRevisions(): HasMany
     {

@@ -142,8 +142,8 @@
         @if ($staffView)
             @php $rs = $item->reviewState(); @endphp
             {{ $item->task
-                ? __('app.itemMetaStaff', ['id' => $item->code, 'v' => $si->item_version, 'task' => $item->task->code, 'label' => $item->task->label()])
-                : __('app.itemMetaStaffNoTask', ['id' => $item->code, 'v' => $si->item_version]) }}
+                ? __('app.itemMetaStaff', ['id' => $item->code, 'mv' => $item->masterVersionAt($si->item_version) ?? '?', 'rev' => $si->item_version, 'task' => $item->task->code, 'label' => $item->task->label()])
+                : __('app.itemMetaStaffNoTask', ['id' => $item->code, 'mv' => $item->masterVersionAt($si->item_version) ?? '?', 'rev' => $si->item_version]) }}
             {{ __('app.reviewState', [
                 'status' => __('app.state.'.$rs['status']),
                 'bcba' => $rs['bcba_reference'] ? __('app.bcbaApprovedRef', ['ref' => $rs['bcba_reference']]) : __('app.state.'.$rs['bcba']),

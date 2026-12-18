@@ -30,7 +30,7 @@ class StaffFooterTest extends TestCase
 
         $page = $this->footer('pt-BR');
 
-        $this->assertStringContainsString('Item C-01-001, versão 1, tarefa C.1', $page);
+        $this->assertStringContainsString('Item C-01-001, master v1, revisão 1, tarefa C.1', $page);
         $this->assertStringContainsString('Rascunho. Revisão de BCBA: aprovada (Content Review and Lock, signed 2026-12-03). Revisão de equidade: aprovada. Liberação de PI: pendente.', $page);
         $this->assertStringNotContainsString('revisão de equidade e liberação de PI pendentes', $page);
     }
@@ -110,5 +110,18 @@ class StaffFooterTest extends TestCase
         $item = Item::where('code', 'A-01-001')->with('translations')->first();
         $this->assertNull($item->bcbaApproval());
         $this->assertSame('pending', $item->reviewState()['bcba']);
+    }
+
+    public function test_the_line_names_master_version_and_revision_separately(): void
+    {
+        $this->seedBank();
+        Item::where('domain_id', \App\Models\Domain::where('code', 'F')->value('id'))->where('code', '!=', 'F-02-001')->update(['status' => 'retired']);
+        $item = Item::where('code', 'F-02-001')->first();
+        $this->assertNotSame($item->master_version, $item->version, 'the seed gives F-02-001 a master version other than its revision');
+
+        $page = $this->footer('en-US', 'F');
+
+        $this->assertStringContainsString("Item F-02-001, master v{$item->master_version}, revision {$item->version}, task F.2", $page);
+        $this->assertStringNotContainsString('version '.$item->version.',', $page);
     }
 }
