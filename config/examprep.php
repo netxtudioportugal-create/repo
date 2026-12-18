@@ -172,7 +172,9 @@ return [
             ],
             // B-02-002 and B-03-003: cited standards corrected (BCBA, 2026-12-17), master
             // v1 → v2, candidate text unchanged; fairness and language records kept for
-            // master v2 as carry-overs. Run only after the BCBA has checked the dry run.
+            // master v2 as carry-overs (signed approve-and-lock form of 2026-12-17).
+            // Run after ethics-update-v3 step 9: this later signature then supersedes
+            // the B-03-003 authority_source set there, and both stay in its history.
             'b-cited-standards-v1' => [
                 'label' => 'B-02-002 and B-03-003 cited standards correction v1',
                 'path' => database_path('data/b_cited_standards_v1'),
