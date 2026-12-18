@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Concerns\ServerRecordTimes;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 /** One IP clearance decision by an admin, on one master of one item. Never changed once written. */
 class IpClearance extends Model
@@ -37,6 +38,12 @@ class IpClearance extends Model
     public function item(): BelongsTo
     {
         return $this->belongsTo(Item::class);
+    }
+
+    /** Correction notes: they explain the entry and never change it. */
+    public function notes(): HasMany
+    {
+        return $this->hasMany(IpClearanceNote::class)->orderBy('id');
     }
 
     /** True while the decision was taken on the item's current master and is not void. */

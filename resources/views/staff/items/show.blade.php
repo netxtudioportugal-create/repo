@@ -148,6 +148,9 @@
                     · {{ $c->coversCurrentMaster($item) ? 'on the current master' : "on master version {$c->master_version}, revision {$c->item_version} (earlier master; does not cover the current text)" }}
                 @endif
                 <br><span class="muted">Entry {{ $c->id }} (entry numbers are shared by all items). Reference: {{ $c->reference }}@if ($c->note). {{ $c->note }}@endif</span>
+                @foreach ($c->notes as $n)
+                    <br><span class="muted">Correction note by {{ $n->written_by_name }}, {{ \App\Support\AuditTime::show($n->created_at) }}: {{ $n->note }} (The entry above is kept as recorded.)</span>
+                @endforeach
                 @if (! $c->isVoid() && $user->hasRole('admin') && ! $user->isReadOnly())
                     <form method="POST" action="{{ route('staff.items.ip-clearance.void', [$item, $c->id]) }}" class="row">
                         @csrf
@@ -179,7 +182,7 @@
         @if ($item->status === \App\Enums\ItemStatus::Approved && ($blockers = $item->releaseBlockers()))
             <p class="small"><strong>Release blocked:</strong> {{ implode(' ', $blockers) }}</p>
         @endif
-        <p class="muted small">"Pending" is the state of the current master: no valid IP decision on it yet. Entries below are the history; a VOID entry was recorded in error, stays visible and is not a decision. The "cleared" button records Cleared on this master only; the "not cleared" button records a negative decision. Admin only, under the admin's own name. A decision covers only the master it was taken on. Release needs IP cleared and fairness approved, both on the current master.</p>
+        <p class="muted small">"Pending" is the state of the current master: no valid IP decision on it yet. Entries below are the history; a VOID entry was recorded in error, stays visible and is not a decision. A correction note explains an entry and never changes it. The "cleared" button records Cleared on this master only; the "not cleared" button records a negative decision. Admin only, under the admin's own name. A decision covers only the master it was taken on. Release needs IP cleared and fairness approved, both on the current master.</p>
     </section>
 
     <section class="card" style="margin-top:14px">

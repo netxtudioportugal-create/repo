@@ -162,6 +162,46 @@ class ItemWorkflow
         });
     }
 
+    /**
+     * Adds a correction note to IP clearance entries, all or none. The entries
+     * are not changed: decision, "By" name and void reason stay as recorded;
+     * the note is kept next to them, under the writer's name. Admin only. Not
+     * an IP decision, so it does not wait for the IP Clearance Authorization.
+     * An entry that already has this exact note is left as it is.
+     *
+     * @param  iterable<IpClearance>  $entries
+     * @return int the number of notes added
+     */
+    public function noteIpClearances(iterable $entries, User $by, string $note): int
+    {
+        if ($by->isReadOnly() || ! $by->hasRole('admin')) {
+            throw new AuthorizationException('Only admin can add a note to an IP clearance entry.');
+        }
+        if (! $by->hasPersonalName()) {
+            throw ValidationException::withMessages(['name' => "The note is recorded under the account name, and \"{$by->name}\" does not identify a person. Set your full name first (php artisan staff:name)."]);
+        }
+        $note = trim($note);
+        if ($note === '') {
+            throw ValidationException::withMessages(['note' => 'Write the note.']);
+        }
+        if (mb_strlen($note) > 1000) {
+            throw ValidationException::withMessages(['note' => 'Keep the note under 1000 characters.']);
+        }
+
+        return DB::transaction(function () use ($entries, $by, $note) {
+            $added = 0;
+            foreach ($entries as $entry) {
+                if ($entry->notes()->where('note', $note)->exists()) {
+                    continue;
+                }
+                $entry->notes()->create(['note' => $note, 'written_by' => $by->id, 'written_by_name' => $by->name]);
+                $added++;
+            }
+
+            return $added;
+        });
+    }
+
     private function move(Item $item, ItemStatus $to, User $by, ?string $note): Item
     {
         return DB::transaction(function () use ($item, $to, $by, $note) {

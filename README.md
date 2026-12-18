@@ -228,6 +228,13 @@ php artisan items:ip-clearance-void C-01-001 --by=admin@exemplo.com --reason="..
 php artisan items:ip-clearance-void C-01-001 --by=admin@exemplo.com --reason="..."
 ```
 
+Uma entrada e a sua anulação nunca se reescrevem: o nome em "By", a decisão e o motivo da anulação ficam como foram registados (a base de dados recusa a alteração). Para explicar uma entrada (por exemplo, quem pediu a anulação e onde), um admin com nome de pessoa acrescenta uma **nota de correção**. A nota fica ao lado da entrada, na página do item e em `items:ip-history`, com quem a escreveu e quando, e também não se altera nem se apaga. Não é uma decisão de PI. Os números das entradas são os de `items:ip-history`:
+
+```bash
+php artisan items:ip-clearance-note 1-11 --by=admin@exemplo.com --note="..." --dry-run
+php artisan items:ip-clearance-note 1-11 --by=admin@exemplo.com --note="..."
+```
+
 ### Retirar os itens de protótipo antes do piloto
 
 Os 10 itens do banco de protótipo (`database/data/items.json`, A-01 a E-02) ficam ao lado dos itens dos lotes; o B-01 testa o mesmo que o B-01-001 (MSWO). Antes do piloto, um admin retira-os:

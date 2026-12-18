@@ -46,7 +46,7 @@ class ItemReviewController extends Controller
 
     public function show(Item $item)
     {
-        $item->load('domain', 'task', 'translations', 'versions', 'statusChanges.user', 'fairnessReviews', 'ipClearances', 'sourceRevisions', 'carryOvers');
+        $item->load('domain', 'task', 'translations', 'versions', 'statusChanges.user', 'fairnessReviews', 'ipClearances.notes', 'sourceRevisions', 'carryOvers');
 
         return view('staff.items.show', ['item' => $item, 'key' => $item->getAttribute('key')]);
     }
