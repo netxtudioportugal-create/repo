@@ -175,4 +175,21 @@ class IpClearanceTest extends TestCase
             $this->assertSame('Americo Silva', $entry->decided_by_name);
         }
     }
+
+    public function test_ip_history_lists_every_entry_and_the_missing_numbers(): void
+    {
+        $this->seedBank();
+        $admin = $this->admin();
+        $workflow = app(ItemWorkflow::class);
+        $first = $workflow->recordIpClearance(Item::where('code', 'B-03-002')->first(), $admin, 'not_cleared', 'Test entry');
+        $workflow->recordIpClearance(Item::where('code', 'C-01-001')->first(), $admin, 'cleared', 'IP review 2026-12');
+        $first->delete();
+
+        $this->artisan('items:ip-history')
+            ->expectsOutputToContain('C-01-001')
+            ->expectsOutputToContain('Numbers not in the table: '.$first->id)
+            ->assertSuccessful();
+
+        $this->actingAs($admin)->get(route('staff.items.show', 'C-01-001'))->assertSee('(entry numbers are shared by all items)');
+    }
 }

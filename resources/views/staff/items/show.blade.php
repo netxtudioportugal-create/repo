@@ -147,7 +147,7 @@
                     <strong>{{ str_replace('_', ' ', ucfirst($c->decision)) }}</strong> by {{ $c->decided_by_name }}, {{ \App\Support\AuditTime::show($c->created_at) }}
                     · {{ $c->coversCurrentMaster($item) ? 'on the current master' : "on master version {$c->master_version}, revision {$c->item_version} (earlier master; does not cover the current text)" }}
                 @endif
-                <br><span class="muted">Entry {{ $c->id }}. Reference: {{ $c->reference }}@if ($c->note). {{ $c->note }}@endif</span>
+                <br><span class="muted">Entry {{ $c->id }} (entry numbers are shared by all items). Reference: {{ $c->reference }}@if ($c->note). {{ $c->note }}@endif</span>
                 @if (! $c->isVoid() && $user->hasRole('admin') && ! $user->isReadOnly())
                     <form method="POST" action="{{ route('staff.items.ip-clearance.void', [$item, $c->id]) }}" class="row">
                         @csrf
