@@ -241,6 +241,8 @@ class Item extends Model
      *
      * A rationale-only record (Mirror Mode) is shown as the English stem and
      * options with its own rationales; questionInEnglish is set on that text.
+     * In the Mirror Mode locales (uk-UA, ru-UA) every record is shown that way,
+     * even a full translation.
      */
     public function contentFor(string $locale): array
     {
@@ -251,7 +253,8 @@ class Item extends Model
         if (! $hit || $hit->isStale()) {
             return [$english, true];
         }
-        if (! $hit->isRationaleOnly()) {
+        // Full translation, outside the Mirror Mode locales: shown as it is.
+        if (! $hit->isRationaleOnly() && ! in_array($locale, config('examprep.mirror_mode_locales', []), true)) {
             return [$hit, false];
         }
 

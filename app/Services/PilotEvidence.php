@@ -137,7 +137,8 @@ class PilotEvidence
                     'item' => $i->code,
                     'locale' => $t->locale,
                     'version' => $t->version,
-                    'text' => $t->isRationaleOnly() ? 'rationales only (Mirror Mode)' : 'full',
+                    'text' => $t->isRationaleOnly() ? 'rationales only (Mirror Mode)'
+                        : (in_array($t->locale, config('examprep.mirror_mode_locales', []), true) ? 'full; shown in Mirror Mode (question and options in English)' : 'full'),
                     'status' => $t->language_status->value,
                     'reviewer' => $t->language_reviewer,
                     'reviewed_on' => $t->language_reviewed_on?->toDateString(),

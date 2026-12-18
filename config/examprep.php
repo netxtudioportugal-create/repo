@@ -39,6 +39,15 @@ return [
     'release_gate_open' => (bool) env('EXAMPREP_RELEASE_GATE_OPEN', false),
 
     /*
+    | Mirror Mode locales (decision of Americo Silva, 2026-12-18): in these
+    | languages the question and options are always shown in English, from the
+    | English master, and only the explanations are in the chosen language. For
+    | every item and domain, on the question, answer and timed screens. A full
+    | translation's stem and options stay stored but are not shown.
+    */
+    'mirror_mode_locales' => ['uk-UA', 'ru-UA'],
+
+    /*
     | IP decisions are entered only after the IP Clearance Authorization is
     | signed (it follows the final export). Until then the IP buttons are not
     | shown and no IP decision can be recorded, from the screen or the console.
