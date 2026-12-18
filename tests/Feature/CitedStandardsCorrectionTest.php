@@ -84,6 +84,34 @@ class CitedStandardsCorrectionTest extends TestCase
         $this->assertSame(10, DecisionCarryOver::count());
     }
 
+    public function test_a_lock_note_applied_before_is_replaced_without_a_new_version(): void
+    {
+        $this->seedB();
+        $file = $this->pilotStep(1, 'b-cited-standards-v1')['master_source_corrections'];
+        $earlier = $file;
+        foreach ($earlier['corrections'] as &$row) {
+            $row['lock_note'] = $row['replaces_lock_note'][0];
+        }
+        unset($row);
+        app(MasterSourceCorrections::class)->apply($earlier);
+        $before = collect(self::CODES)->mapWithKeys(fn ($c) => [$c => [$this->item($c)->master_version, $this->item($c)->version, $this->item($c)->content_hash]]);
+        $carried = DecisionCarryOver::count();
+
+        $report = app(MasterSourceCorrections::class)->apply($file);
+
+        $this->assertCount(2, $report['lock_notes']);
+        foreach (self::CODES as $code) {
+            $item = $this->item($code);
+            $this->assertSame($before[$code], [$item->master_version, $item->version, $item->content_hash], 'no new version');
+            $this->assertStringContainsString('Approve_and_Lock_SIGNED.pdf (Domain B card)', $item->translations->firstWhere('locale', 'en-US')->language_notes);
+            $this->assertStringContainsString('Was: "English v3.1 LOCKED', $item->statusChanges()->first()->note);
+        }
+        $this->assertSame($carried, DecisionCarryOver::count());
+
+        // Again: nothing to do.
+        $this->assertSame(self::CODES, app(MasterSourceCorrections::class)->apply($file)['unchanged']);
+    }
+
     public function test_a_different_text_hash_stops_everything(): void
     {
         $this->seedB();

@@ -17,7 +17,10 @@
         },
         "from_master_version": 1,
         "to_master_version": 2,
-        "lock_note": "English v3.1 LOCKED 2026-12-17 (cited standards correction, signed 2026-12-17); candidate text unchanged",
+        "lock_note": "English v3.1 LOCKED 2026-12-17 (Flow_ExamPrep_B-02-002_B-03-003_Cited_Standards_Approve_and_Lock_SIGNED.pdf (Domain B card), signed 2026-12-17); candidate text unchanged",
+        "replaces_lock_note": [
+          "English v3.1 LOCKED 2026-12-17 (cited standards correction, signed 2026-12-17); candidate text unchanged"
+        ],
         "approval": "Flow_ExamPrep_B-02-002_B-03-003_Cited_Standards_Approve_and_Lock_SIGNED.pdf, approve v3.1 and lock, signed 2026-12-17",
         "approved_by": "Americo Silva, MS, BCBA, IBA",
         "approved_on": "2026-12-17",
@@ -38,7 +41,10 @@
         },
         "from_master_version": 1,
         "to_master_version": 2,
-        "lock_note": "English v3.1 LOCKED 2026-12-17 (cited standards correction, signed 2026-12-17); candidate text unchanged",
+        "lock_note": "English v3.1 LOCKED 2026-12-17 (Flow_ExamPrep_B-02-002_B-03-003_Cited_Standards_Approve_and_Lock_SIGNED.pdf (Domain B card), signed 2026-12-17); candidate text unchanged",
+        "replaces_lock_note": [
+          "English v3.1 LOCKED 2026-12-17 (cited standards correction, signed 2026-12-17); candidate text unchanged"
+        ],
         "approval": "Flow_ExamPrep_B-02-002_B-03-003_Cited_Standards_Approve_and_Lock_SIGNED.pdf, approve v3.1 and lock, signed 2026-12-17",
         "approved_by": "Americo Silva, MS, BCBA, IBA",
         "approved_on": "2026-12-17",

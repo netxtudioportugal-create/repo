@@ -39,7 +39,7 @@ class MasterSourceCorrections
     public function apply(array $data, bool $dryRun = false, ?string $source = null): array
     {
         $rows = $this->rows($data);
-        $report = ['items' => [], 'unchanged' => [], 'untouched' => []];
+        $report = ['items' => [], 'unchanged' => [], 'lock_notes' => [], 'untouched' => []];
         $errors = [];
 
         try {
@@ -58,11 +58,29 @@ class MasterSourceCorrections
                     $text = $item->textSha256();
                     $line = ['item' => $code, 'text_sha256' => $text];
 
-                    // Re-run after it was applied: nothing to do.
+                    // Re-run after it was applied: nothing to do, except a corrected lock note.
                     $english = $item->translations->firstWhere('locale', config('examprep.fallback_locale'));
-                    if ($item->master_version === (int) $row['to_master_version'] && $english?->language_notes === $row['lock_note']
+                    if ($item->master_version === (int) $row['to_master_version']
                         && hash_equals($row['text_sha256'], (string) $text) && $item->source_ref === $row['fields']['source_standard']) {
-                        $report['unchanged'][] = $code;
+                        if ($english?->language_notes === $row['lock_note']) {
+                            $report['unchanged'][] = $code;
+
+                            continue;
+                        }
+                        // The lock note is outside the hashes: replacing it makes no new version. Only the
+                        // note this file names in replaces_lock_note is replaced, and the old text is logged.
+                        if (! $english || ! in_array($english->language_notes, (array) ($row['replaces_lock_note'] ?? []), true)) {
+                            $errors[$code][] = 'Already corrected, but the English lock note is "'.$english?->language_notes.'", not one this file replaces. Nothing was written.';
+
+                            continue;
+                        }
+                        DB::table('item_translations')->where('id', $english->id)->update(['language_notes' => $row['lock_note'], 'updated_at' => now()]);
+                        ItemStatusChange::create([
+                            'item_id' => $item->id, 'item_version' => $item->version,
+                            'from_status' => $item->status->value, 'to_status' => $item->status->value,
+                            'note' => "English lock note now cites the signed file; no new version. Was: \"{$english->language_notes}\"",
+                        ]);
+                        $report['lock_notes'][] = ['item' => $code, 'old' => $english->language_notes, 'new' => $row['lock_note']];
 
                         continue;
                     }

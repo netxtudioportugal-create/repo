@@ -115,6 +115,11 @@ class PilotImport extends Command
         foreach ($report['unchanged'] as $code) {
             $this->line("  {$code}: already applied, nothing to do");
         }
+        foreach ($report['lock_notes'] as $n) {
+            $this->info("{$n['item']}: already applied; English lock note replaced (no new version)");
+            $this->line("  was: {$n['old']}");
+            $this->line("  now: {$n['new']}");
+        }
         foreach ($report['untouched'] as $what => $same) {
             $this->line(($same ? '  unchanged: ' : '  CHANGED: ').$what);
         }
