@@ -131,7 +131,8 @@ class Item extends Model
     /**
      * The signed BCBA content approval of the current English text, read from the
      * English row's lock note, e.g. "English master v1 APPROVED 2026-10-29 (BCBA
-     * Review Record 2026-10-29, signed); ... content hash sha256 7a9cc212d109".
+     * Review Record 2026-10-29, signed); ... content hash sha256 7a9cc212d109"
+     * (Domains F and C) or "...; text_sha256 b301d6b7c920" (Domain D onward).
      * It counts only while the note names a signed record and the text hash it
      * quotes is the hash of the text in staging: when the text changes, the
      * approval no longer covers it. Null when there is none.
@@ -144,7 +145,7 @@ class Item extends Model
         $notes = (string) $en?->language_notes;
 
         if (! preg_match('/English master (v[\d.]+) (?:APPROVED|LOCKED) (\d{4}-\d{2}-\d{2}) \(([^()]*\bsigned\b[^()]*)\)/', $notes, $m)
-            || ! preg_match('/content hash sha256 ([0-9a-f]{12,64})\b/', $notes, $h)
+            || ! preg_match('/(?:content hash sha256|text_sha256) ([0-9a-f]{12,64})\b/', $notes, $h)
             || ! str_starts_with((string) $this->textSha256(), $h[1])) {
             return null;
         }

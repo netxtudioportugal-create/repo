@@ -133,4 +133,30 @@ class DomainDImportTest extends TestCase
         $this->expectException(\Illuminate\Validation\ValidationException::class);
         app(\App\Services\FairnessDecisions::class)->record($file);
     }
+
+    public function test_the_signed_lock_record_shows_bcba_approved_for_every_d_item(): void
+    {
+        $this->seedTaxonomy();
+        $this->artisan('pilot:import', ['--batch' => 'domain-d', '--step' => 2])->assertSuccessful();
+
+        $references = [
+            'D-01-001' => 'Domain D Batch 1 Final Lock, signed 2026-12-11',
+            'D-02-001' => 'Flow_ExamPrep_DomainD_D02_D07_Approve_and_Lock, signed 2026-12-12',
+            'D-03-001' => 'Domain D Batch 1 Final Lock, signed 2026-12-11',
+            'D-04-001' => 'approve-and-lock form for D-02 v1.1, D-04 v1.4, D-05 v1.2, D-07 v1.5, signed 2026-12-11',
+            'D-05-001' => 'approve-and-lock form for D-02 v1.1, D-04 v1.4, D-05 v1.2, D-07 v1.5, signed 2026-12-11',
+            'D-06-001' => 'Domain D Batch 1 Final Lock, signed 2026-12-11',
+            'D-07-001' => 'Flow_ExamPrep_DomainD_D02_D07_Approve_and_Lock, signed 2026-12-12',
+        ];
+        foreach ($references as $code => $reference) {
+            $item = Item::where('code', $code)->with('translations', 'fairnessReviews', 'ipClearances')->sole();
+            $this->assertSame('approve', $item->reviewState()['bcba'], $code);
+            $this->assertSame($reference, $item->reviewState()['bcba_reference'], $code);
+        }
+
+        // A change to the text takes the approval away.
+        $en = Item::where('code', 'D-01-001')->sole()->translations()->where('locale', 'en-US')->sole();
+        $en->update(['rationale' => $en->rationale.' Changed.']);
+        $this->assertSame('pending', Item::where('code', 'D-01-001')->with('translations')->sole()->reviewState()['bcba']);
+    }
 }
