@@ -107,7 +107,7 @@ class RecordTimesTest extends TestCase
     public function test_the_database_keeps_a_void_final_but_a_staff_account_can_still_be_removed(): void
     {
         $this->seedBank();
-        $admin = User::factory()->role(StaffRole::Admin)->create(['name' => 'Admin']);
+        $admin = User::factory()->role(StaffRole::Admin)->create(['name' => 'Americo Silva']);
         $item = Item::where('code', 'C-01-001')->first();
         $entry = app(ItemWorkflow::class)->recordIpClearance($item, $admin, 'cleared', 'test reference');
         app(ItemWorkflow::class)->voidIpClearance($entry->fresh(), $admin, 'Recorded in error.');
@@ -119,7 +119,7 @@ class RecordTimesTest extends TestCase
         $this->assertSame('Recorded in error.', $row()->value('void_reason'));
 
         $admin->delete();
-        $this->assertSame([null, null, 'Admin', 'Admin'], [$row()->value('decided_by'), $row()->value('voided_by'), $row()->value('decided_by_name'), $row()->value('voided_by_name')]);
+        $this->assertSame([null, null, 'Americo Silva', 'Americo Silva'], [$row()->value('decided_by'), $row()->value('voided_by'), $row()->value('decided_by_name'), $row()->value('voided_by_name')]);
     }
 
     /** The statement must fail; a savepoint keeps the test's transaction usable on Postgres. */
