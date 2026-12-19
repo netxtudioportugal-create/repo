@@ -48,4 +48,28 @@ class User extends Authenticatable
 
         return $this->role === StaffRole::Admin || $this->role->value === $role;
     }
+
+    /**
+     * True when the account name is a person's full name (at least two words,
+     * not an e-mail address, not a role or generic word such as "Admin").
+     * Decisions are recorded under this name, so it must identify the person.
+     */
+    public function hasPersonalName(): bool
+    {
+        return self::isPersonalName((string) $this->name);
+    }
+
+    /** The same check for a name given on its own (for example who decided, or who entered a record). */
+    public static function isPersonalName(string $name): bool
+    {
+        $name = trim($name);
+        $generic = ['admin', 'administrator', 'staff', 'user', 'test', 'tester', 'root', 'console', 'system', 'reviewer', 'viewer'];
+        foreach (\App\Enums\StaffRole::cases() as $role) {
+            $generic[] = str_replace('_', ' ', $role->value);
+        }
+
+        return ! str_contains($name, '@')
+            && ! in_array(mb_strtolower($name), $generic, true)
+            && preg_match_all('/\p{L}{2,}/u', $name) >= 2;
+    }
 }

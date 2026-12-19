@@ -113,7 +113,8 @@ class PracticeFlowTest extends TestCase
 
         $this->post(route('practice.timed'));
         $session = PracticeSession::firstOrFail();
-        $this->assertEquals(4, (int) round($session->started_at->diffInMinutes($session->ends_at)));
+        // 3 questions: round(3 x 5400 / 85) = 191 seconds.
+        $this->assertSame(191, (int) round($session->started_at->diffInSeconds($session->ends_at)));
 
         $this->post(route('practice.answer', [$session, 1]), ['action' => 'next', 'option' => 'A']);
         $this->assertSame(0, ItemResponse::count()); // logged on submit, not on every click
@@ -173,18 +174,71 @@ class PracticeFlowTest extends TestCase
 
     public function test_translated_items_are_shown_in_the_chosen_language(): void
     {
+        // Outside the Mirror Mode locales a full translation is shown as it is.
         $this->seedBank();
         $this->release('F-01-001');
         $this->learner();
-        $this->post(route('locale'), ['locale' => 'uk-UA']);
+        $this->post(route('locale'), ['locale' => 'pt-BR']);
         $this->post(route('practice.domain', 'F'));
         $session = PracticeSession::firstOrFail();
-        $current = Item::where('code', 'F-01-001')->first()->currentTranslations()->get('uk-UA');
+        $current = Item::where('code', 'F-01-001')->first()->currentTranslations()->get('pt-BR');
 
-        $this->assertSame(2, $current->version);
         $this->get(route('practice.question', [$session, 1]))
             ->assertSee($current->stem)
-            ->assertDontSee(__('app.pending', [], 'uk-UA'));
+            ->assertSee($current->options['A'])
+            ->assertDontSee(__('app.pending', [], 'pt-BR'));
+    }
+
+    public static function mirrorLocales(): array
+    {
+        return ['uk-UA, F-01-001' => ['uk-UA', 'F', 'F-01-001'], 'ru-UA, F-01-001' => ['ru-UA', 'F', 'F-01-001'], 'uk-UA, B-01-001' => ['uk-UA', 'B', 'B-01-001'], 'ru-UA, B-01-001' => ['ru-UA', 'B', 'B-01-001']];
+    }
+
+    /** Mirror Mode (Americo Silva, 2026-12-18): question and options in English, explanations in uk-UA / ru-UA. */
+    #[\PHPUnit\Framework\Attributes\DataProvider('mirrorLocales')]
+    public function test_in_ukrainian_and_russian_the_question_and_options_are_english_and_the_explanations_translated(string $locale, string $domain, string $code): void
+    {
+        $this->seedBank();
+        $this->release($code);
+        $this->learner();
+        $this->post(route('locale'), ['locale' => $locale]);
+        $this->post(route('practice.domain', $domain));
+        $session = PracticeSession::firstOrFail();
+        $item = Item::where('code', $code)->first();
+        $translated = $item->currentTranslations()->get($locale);
+        $english = $item->currentTranslations()->get('en-US');
+        $this->assertFalse($translated->isRationaleOnly(), 'a full translation is stored');
+
+        $this->get(route('practice.question', [$session, 1]))
+            ->assertSee($english->stem)->assertSee($english->options['A'])
+            ->assertDontSee($translated->stem)->assertDontSee($translated->options['A'])
+            ->assertDontSee(__('app.pending', [], $locale));
+
+        $key = $item->getAttribute('key');
+        $this->post(route('practice.answer', [$session, 1]), ['action' => 'check', 'option' => $key]);
+        $this->get(route('practice.question', [$session, 1]))
+            ->assertSee($english->stem)->assertDontSee($translated->stem)
+            ->assertSee($translated->rationale)->assertDontSee($english->rationale);
+    }
+
+    public function test_the_timed_set_and_its_review_follow_mirror_mode(): void
+    {
+        $this->seedBank();
+        $this->release('B-01-001');
+        $this->learner();
+        $this->post(route('locale'), ['locale' => 'ru-UA']);
+        $this->post(route('practice.timed'));
+        $session = PracticeSession::firstOrFail();
+        $item = Item::where('code', 'B-01-001')->first();
+        $ru = $item->currentTranslations()->get('ru-UA');
+        $en = $item->currentTranslations()->get('en-US');
+
+        $this->get(route('practice.question', [$session, 1]))->assertSee($en->stem)->assertDontSee($ru->stem);
+        // A wrong answer, so the item is in the review of missed questions.
+        $wrong = collect(['A', 'B', 'C', 'D'])->first(fn ($l) => $l !== $item->getAttribute('key'));
+        $this->post(route('practice.answer', [$session, 1]), ['action' => 'next', 'option' => $wrong]);
+        $this->get(route('practice.review', [$session, 1]))->assertOk()
+            ->assertSee($en->stem)->assertDontSee($ru->stem)->assertSee($ru->rationale);
     }
 
     public function test_a_stale_translation_is_not_shown(): void

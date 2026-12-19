@@ -2,7 +2,7 @@
 
 // Draft translation, pending native-speaker review.
 return [
-    'appName' => 'Flow Exam Prep',
+    'appName' => 'Flow ABA Exam Prep',
     'sub' => 'Подготовка к экзамену техника по поведению',
     'obTitle' => 'Прежде чем начать',
     'ob1' => 'Это независимая подготовка к экзамену от AS Behavioral and Mental Health Services.',
@@ -15,7 +15,7 @@ return [
     'homeSub' => 'Задания сгруппированы по шести доменам содержания RBT® Test Content Outline (3-е изд.), действующего с 1 января 2026 года.',
     'answered' => 'Выполнено :n из :t',
     'timedTitle' => 'Тренировка на время',
-    'timedBody' => 'Выполните :t :items за :m :mins. Для сравнения: на реальном экзамене отводится 90 минут на 85 вопросов. Правильные ответы вы увидите после завершения.',
+    'timedBody' => 'Выполните :t :items за :time. Один таймер действует на всю попытку, включая просмотр ответов. Когда время закончится, попытка закроется, а ответы будут отправлены автоматически. Правильные ответы вы увидите после завершения.',
     'itemForms' => 'задание|задания|заданий',
     'minuteForms' => 'минуту|минуты|минут',
     'timedStart' => 'Начать тренировку',
@@ -32,7 +32,6 @@ return [
     'keyed' => 'Правильный ответ',
     'yours' => 'Ваш ответ',
     'why' => 'Почему',
-    'itemMeta' => 'Задание :id. Черновик, ожидает содержательной проверки BCBA.',
     'resTitle' => 'Тренировка завершена',
     'resScore' => 'Верно :c из :t',
     'resLimits' => 'Это подсчёт ваших ответов на тренировочные задания в этом приложении. Он не измеряет компетентность, не прогнозирует результат экзамена и не заменяет 40-часовое обучение, супервизию или Первичную оценку компетентности.',
@@ -66,11 +65,38 @@ return [
     'whyYours' => 'Почему ваш ответ неверен. ',
     'source' => 'Источник',
     'pending' => 'Перевод ожидается. Это задание показано на английском.',
-    'itemMeta2' => 'Задание :id, версия :v, задача :task (:label). Черновик: проверка BCBA, проверка на непредвзятость и согласование IP ожидаются.',
     'emptyTitle' => 'Пока нет практических заданий',
     'emptyBody' => 'Задания появятся здесь после проверки содержания и проверки на непредвзятость. Загляните позже.',
     'expired' => 'Время вышло. Сохранённые ответы оценены.',
     'itemMetaPublic' => 'Задание :id, версия :v.',
     'reviewOf' => 'Ошибка :i из :t',
     'yourAnswerNone' => 'Вы не ответили на это задание.',
+    // Timed set: duration words and warnings (see App\Support\Duration).
+    'minuteFormsLeft' => 'минута|минуты|минут',
+    'secondForms' => 'секунду|секунды|секунд',
+    'secondFormsLeft' => 'секунда|секунды|секунд',
+    'timeAnd' => 'и',
+    'timeWarning' => 'Осталось времени: :time.',
+    // Staff test view: the line is built from the item's real review state.
+    // Staff only: master_version (declared by the import file) and content revision.
+    'itemMetaStaff' => 'Задание :id, master v:mv, редакция :rev, задача :task (:label).',
+    'itemMetaStaffNoTask' => 'Задание :id, master v:mv, редакция :rev.',
+    'reviewState' => ':status. Проверка BCBA: :bcba. Проверка на непредвзятость: :fairness. Согласование IP: :ip.',
+    // BCBA approved by a signed record (record name kept as written).
+    'bcbaApprovedRef' => 'одобрена (:ref)',
+    'state' => [
+        'draft' => 'Черновик',
+        'bcba_review' => 'На проверке BCBA',
+        'fairness_review' => 'На проверке на непредвзятость',
+        'approved' => 'Одобрено',
+        'released' => 'Опубликовано',
+        'retired' => 'Снято',
+        'done' => 'завершена',
+        'pending' => 'ожидается',
+        'approve' => 'одобрено',
+        'revise' => 'нужна доработка',
+        'reject' => 'отклонено',
+        'cleared' => 'предоставлено',
+        'not_cleared' => 'не предоставлено',
+    ],
 ];

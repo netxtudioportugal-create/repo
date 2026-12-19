@@ -1,0 +1,365 @@
+{
+  "source": "Yamile Diaz Yut signed fairness packets: Flow_ExamPrep_DomainD_D-07-001_v1.4_Fairness_Review_Yamile_FILLABLE.pdf; Flow_ExamPrep_DomainD_Fairness_Review_2_Revised_Items_Yamile_FILLABLE.pdf; Flow_ExamPrep_DomainD_Fairness_Review_4_Revised_Items_Yamile_FILLABLE.pdf; Flow_ExamPrep_DomainD_Fairness_Review_Packet_Yamile_FILLABLE.pdf",
+  "batch": "domain-d",
+  "phase": 1,
+  "step": 5,
+  "contains": "Yamile Diaz Yut's fairness decisions on Domain D, all rounds from her signed packets. Current masters, all Approve with six checks OK: D-01-001 v1.0.1, D-03-001 v1.0.1, D-06-001 v1.1.1 (round 1, 2026-12-11); D-04-001 v1.4, D-05-001 v1.2 (round 2, 2026-12-12); D-02-001 v1.2, D-07-001 v1.6 (round 3, 2026-12-12). History (texts that never reached staging): Revise on D-02 v1.0.1, D-04 v1.3, D-05 v1.1.1 and D-07 v1.4 (round 1), D-02 v1.1 and D-07 v1.5 (round 2).",
+  "fairness": {
+    "reviewer": "Yamile Diaz Yut",
+    "rounds": [
+      {
+        "round": 1,
+        "packet": "Flow_ExamPrep_DomainD_Fairness_Review_Packet_Yamile_FILLABLE.pdf",
+        "english_version": "as listed per item",
+        "signed_by": "Yamile Diaz Yut",
+        "signed_on": "2026-12-11",
+        "independence_confirmed": true,
+        "decisions": [
+          {
+            "item_code": "D-01-001",
+            "task_code": "D.1",
+            "english_version": "1.0.1",
+            "fingerprint": "9ba783797662",
+            "stem": "In a fictional example, Leo screams during math tasks. Each time he screams, the adult removes the task and Leo leaves the table. Across sessions, screaming keeps occurring in this arrangement. Which common function does this contingency illustrate?",
+            "options": {
+              "A": "Access to attention",
+              "B": "Access to tangible items",
+              "C": "Escape from demands",
+              "D": "Automatic reinforcement"
+            },
+            "option_lengths": {
+              "A": 19,
+              "B": 24,
+              "C": 19,
+              "D": 23
+            },
+            "key": "C",
+            "key_rationale": "Screaming is followed by removal of the task, and screaming keeps occurring under that arrangement. That is the escape function (negative reinforcement).",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "D-02-001",
+            "task_code": "D.2",
+            "english_version": "1.0.1",
+            "fingerprint": "38d2155e816f",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "issue",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "issue",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "revise",
+            "note": "Only option A repeats the stem’s exact description of what is delivered, which can cue the answer without applying the schedule. Use consistent wording across the options and format all clock times the same way. Keep the fixed-time rule and the keyed answer."
+          },
+          {
+            "item_code": "D-03-001",
+            "task_code": "D.3",
+            "english_version": "1.0.1",
+            "fingerprint": "b8c17c0d19be",
+            "stem": "Ben's supervisor wrote a plan for spitting: a resetting whole-interval DRO with a 5-minute interval. If spitting occurs, the interval restarts from that moment. If 5 minutes pass with no spitting, the RBT delivers a token and starts a new interval. An interval starts at 10:00. Ben spits at 10:03, and no more spitting occurs. When should the RBT deliver the next token?",
+            "options": {
+              "A": "At 10:03",
+              "B": "At 10:05",
+              "C": "At 10:06",
+              "D": "At 10:08"
+            },
+            "option_lengths": {
+              "A": 8,
+              "B": 8,
+              "C": 8,
+              "D": 8
+            },
+            "key": "D",
+            "key_rationale": "The spit at 10:03 restarts the 5-minute interval. With no more spitting, the interval ends at 10:08, when the token is due.",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "D-04-001",
+            "task_code": "D.4",
+            "english_version": "1.3",
+            "fingerprint": "3ffa34273eb1",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "issue",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "revise",
+            "note": "The stem presents the assessment finding, the safety condition, and the break request rule in one dense paragraph. Separate the plan rules from the event and state explicitly that no break-card request occurred. Preserve the safety exception and the learner’s access to a requested break."
+          },
+          {
+            "item_code": "D-05-001",
+            "task_code": "D.5",
+            "english_version": "1.1.1",
+            "fingerprint": "836cc1c78269",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "issue",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "revise",
+            "note": "The stem combines the standard duration, the extension rule, the maximum duration, and several clock times in one paragraph. Separate the plan rules from the event timeline so the item tests application of the release criterion. Keep the safety limit and supervisor verification."
+          },
+          {
+            "item_code": "D-06-001",
+            "task_code": "D.6",
+            "english_version": "1.1.1",
+            "fingerprint": "473117baae4d",
+            "stem": "Rosa's supervisor began an extinction procedure for shouting. All seven sessions were the same length. In the five sessions before extinction began, shouting occurred 4 to 6 times per session. In the first two sessions after extinction began, it occurred 11 and 13 times. Which term describes this change?",
+            "options": {
+              "A": "Spontaneous recovery",
+              "B": "Extinction burst",
+              "C": "Resurgence",
+              "D": "Response variation"
+            },
+            "option_lengths": {
+              "A": 20,
+              "B": 16,
+              "C": 10,
+              "D": 18
+            },
+            "key": "B",
+            "key_rationale": "An extinction burst is an increase in the frequency of the response soon after extinction begins, compared with the period before. It is a possible effect, not proof that the procedure is working.",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          }
+        ]
+      },
+      {
+        "round": 1,
+        "packet": "Flow_ExamPrep_DomainD_D-07-001_v1.4_Fairness_Review_Yamile_FILLABLE.pdf",
+        "english_version": "1.4",
+        "signed_by": "Yamile Diaz Yut",
+        "signed_on": "2026-12-11",
+        "independence_confirmed": true,
+        "decisions": [
+          {
+            "item_code": "D-07-001",
+            "task_code": "D.7",
+            "english_version": "1.4",
+            "fingerprint": "a4d41c396c71",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "issue",
+              "every_distractor_is_plausible": "issue",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "revise",
+            "note": "Option C closely repeats the sequence already stated in the stem, so a candidate can select it by matching wording rather than applying the protocol. Option D is also easy to eliminate because it places incident documentation during the immediate response. Keep C as the only defensible answer, but reduce the wording overlap and make D a more plausible sequencing error."
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "packet": "Flow_ExamPrep_DomainD_Fairness_Review_4_Revised_Items_Yamile_FILLABLE.pdf",
+        "english_version": "as listed per item",
+        "signed_by": "Yamile Diaz Yut",
+        "signed_on": "2026-12-12",
+        "independence_confirmed": true,
+        "decisions": [
+          {
+            "item_code": "D-02-001",
+            "task_code": "D.2",
+            "english_version": "1.1",
+            "fingerprint": "b09c6dacf29e",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "issue",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "revise",
+            "note": "The delivery wording and clock format are now consistent. However, A is the only option that repeats the exact time asked about, 1:02:00. Remove that cue by expressing A as the action to take now, without repeating the time. Keep A as the key."
+          },
+          {
+            "item_code": "D-04-001",
+            "task_code": "D.4",
+            "english_version": "1.4",
+            "fingerprint": "ea1253a27fa1",
+            "stem": "Carlos's supervisor interpreted the assessment data as indicating that throwing materials during tabletop work is maintained by escape. Plan rules: If a thrown object hits a person, the RBT follows the safety step. If no one is hit, the RBT keeps the task available and repeats the instruction. If Carlos hands over his break card, he gets a 1-minute break, at any time. What happens: Carlos throws a pencil onto the floor. No one is hit, and Carlos does not hand over his break card. What should the RBT do next?",
+            "options": {
+              "A": "Re-present the same instruction, with the task still in place",
+              "B": "Give a 1-minute break, then return to the same task",
+              "C": "Remove the task and record the throw on the data sheet",
+              "D": "Prompt Carlos to hand over the break card, then give the break"
+            },
+            "option_lengths": {
+              "A": 61,
+              "B": 51,
+              "C": 54,
+              "D": 62
+            },
+            "key": "A",
+            "key_rationale": "The plan says to keep the task available and repeat the instruction when the safety step is not activated. No one was hit, so the safety step does not apply.",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "D-05-001",
+            "task_code": "D.5",
+            "english_version": "1.2",
+            "fingerprint": "7bf8029d4870",
+            "stem": "Dana's documented plan includes nonexclusion time-out for grabbing a classmate's materials, and her supervisor verified the RBT's competence. Plan rules: During time-out, Dana stays seated and cannot earn tokens. Time-out lasts 2 minutes. If grabbing occurs in the last 10 seconds, time-out continues until 10 seconds pass without grabbing. The maximum is 4 minutes. What happens: Time-out starts at 2:00:00. Dana grabs a classmate's pencil at 2:01:55. She does not grab again. When should time-out end?",
+            "options": {
+              "A": "At 2:02:00",
+              "B": "At 2:02:05",
+              "C": "At 2:03:55",
+              "D": "At 2:04:00"
+            },
+            "option_lengths": {
+              "A": 10,
+              "B": 10,
+              "C": 10,
+              "D": 10
+            },
+            "key": "B",
+            "key_rationale": "After the grab at 2:01:55, 10 seconds pass without grabbing at 2:02:05. This meets the release criterion and is within the maximum duration specified in the plan. The RBT implements the procedure because it is included in Dana's documented behavior-change plan and the supervisor verified the RBT's competence (RBT Ethics Code 2.0, §2.05).",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "D-07-001",
+            "task_code": "D.7",
+            "english_version": "1.5",
+            "fingerprint": "4e798468cdac",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "issue"
+            },
+            "decision": "revise",
+            "note": "The two branches now require the candidate to identify which part of the protocol applies, and D is a plausible sequencing error. C is the intended answer, but it does not mention maintaining visual contact from a safe distance. The question asks which sequence follows the protocol without specifying that it is testing only the timing of the alert and notifications. Narrow the question to that timing and make clear that visual contact continues. Keep C as the key."
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "packet": "Flow_ExamPrep_DomainD_Fairness_Review_2_Revised_Items_Yamile_FILLABLE.pdf",
+        "english_version": "as listed per item",
+        "signed_by": "Yamile Diaz Yut",
+        "signed_on": "2026-12-12",
+        "independence_confirmed": true,
+        "decisions": [
+          {
+            "item_code": "D-02-001",
+            "task_code": "D.2",
+            "english_version": "1.2",
+            "fingerprint": "6080414c034c",
+            "stem": "Ana's supervisor wrote a plan for hitting the table. The plan says: deliver 30 seconds of praise and conversation every 2 minutes on a fixed-time schedule, whether or not hitting has occurred. The current interval started at 1:00:00. At 1:01:20, Ana hits the table. What should the RBT do at 1:02:00?",
+            "options": {
+              "A": "Deliver the praise and conversation right now",
+              "B": "Skip the praise and conversation this time",
+              "C": "Hold the praise and conversation until Ana asks for it",
+              "D": "Hold the praise and conversation until 1:03:20"
+            },
+            "option_lengths": {
+              "A": 45,
+              "B": 42,
+              "C": 54,
+              "D": 46
+            },
+            "key": "A",
+            "key_rationale": "NCR delivers the stimulus on a time schedule, independent of the target response. The plan sets delivery at 1:02:00 whether or not hitting occurred.",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "D-07-001",
+            "task_code": "D.7",
+            "english_version": "1.6",
+            "fingerprint": "003d5da1aa30",
+            "stem": "Malik's written emergency protocol has two parts. If Malik leaves the activity room but stays inside the building, the RBT keeps visual contact from a safe distance and notifies the supervisor right away. If Malik leaves the building, the RBT activates the site's emergency alert right away, keeps visual contact from a safe distance, and notifies the supervisor and caregiver after trained support staff arrive. Malik walks out the side door into the parking lot. The RBT can still see him and keeps visual contact from a safe distance. Which timing for the alert and the notifications follows this protocol?",
+            "options": {
+              "A": "Now: keep visual contact and notify the supervisor. No alert is needed while Malik stays in sight.",
+              "B": "Now: activate the alert and notify the supervisor and caregiver at the same time.",
+              "C": "Now: activate the alert. After support arrives: notify the supervisor and caregiver.",
+              "D": "Now: activate the alert. After the episode ends: notify the supervisor and caregiver."
+            },
+            "option_lengths": {
+              "A": 98,
+              "B": 81,
+              "C": 84,
+              "D": 85
+            },
+            "key": "C",
+            "key_rationale": "Malik left the building, so the second part of the protocol applies: the alert right away, with visual contact from a safe distance, and notification of the supervisor and caregiver after trained support staff arrive. Section 2.07 of the RBT Ethics Code (2.0) supports taking necessary protective action, following organization policies, reporting to the supervisor, and documenting the response.",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          }
+        ]
+      }
+    ]
+  }
+}

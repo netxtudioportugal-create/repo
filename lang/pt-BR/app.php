@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'appName' => 'Flow Exam Prep',
+    'appName' => 'Flow ABA Exam Prep',
     'sub' => 'Estudo para o exame de Técnico do Comportamento',
     'obTitle' => 'Antes de começar',
     'ob1' => 'Esta é uma preparação independente para o exame, feita pela AS Behavioral and Mental Health Services.',
@@ -14,7 +14,7 @@ return [
     'homeSub' => 'Os itens estão agrupados nos seis domínios de conteúdo do RBT® Test Content Outline (3ª ed.), em vigor desde 1º de janeiro de 2026.',
     'answered' => ':n de :t respondidas',
     'timedTitle' => 'Simulado cronometrado',
-    'timedBody' => 'Responda :t :items em :m :mins. Para comparação, o exame real prevê 90 minutos para 85 questões. Você vê as respostas corretas ao terminar.',
+    'timedBody' => 'Responda :t :items em :time. Um único cronômetro vale para a tentativa inteira, incluindo a revisão das respostas. Quando chega a zero, a tentativa fecha e suas respostas são enviadas. Você vê as respostas corretas ao terminar.',
     'itemForms' => 'item|itens',
     'minuteForms' => 'minuto|minutos',
     'timedStart' => 'Começar simulado',
@@ -31,7 +31,6 @@ return [
     'keyed' => 'Resposta correta',
     'yours' => 'Sua resposta',
     'why' => 'Por quê',
-    'itemMeta' => 'Item :id. Rascunho, aguardando revisão de conteúdo por BCBA.',
     'resTitle' => 'Conjunto de prática concluído',
     'resScore' => ':c de :t corretas',
     'resLimits' => 'Isto conta suas respostas aos itens de prática deste app. Não mede competência, não prevê o resultado do exame e não substitui o treinamento de 40 horas, a supervisão nem a Avaliação Inicial de Competência.',
@@ -65,11 +64,38 @@ return [
     'whyYours' => 'Por que a sua resposta não está correta. ',
     'source' => 'Fonte',
     'pending' => 'Tradução pendente. Este item aparece em inglês.',
-    'itemMeta2' => 'Item :id, versão :v, tarefa :task (:label). Rascunho: revisão de BCBA, revisão de equidade e liberação de PI pendentes.',
     'emptyTitle' => 'Ainda não há itens de prática',
     'emptyBody' => 'Os itens aparecem aqui depois da revisão de conteúdo e da revisão de equidade. Volte em breve.',
     'expired' => 'O tempo acabou. Suas respostas salvas foram corrigidas.',
     'itemMetaPublic' => 'Item :id, versão :v.',
     'reviewOf' => 'Item errado :i de :t',
     'yourAnswerNone' => 'Você não respondeu a este item.',
+    // Timed set: duration words and warnings (see App\Support\Duration).
+    'minuteFormsLeft' => 'minuto|minutos',
+    'secondForms' => 'segundo|segundos',
+    'secondFormsLeft' => 'segundo|segundos',
+    'timeAnd' => 'e',
+    'timeWarning' => 'Tempo restante: :time.',
+    // Staff test view: the line is built from the item's real review state.
+    // Staff only: master_version (declared by the import file) and content revision.
+    'itemMetaStaff' => 'Item :id, master v:mv, revisão :rev, tarefa :task (:label).',
+    'itemMetaStaffNoTask' => 'Item :id, master v:mv, revisão :rev.',
+    'reviewState' => ':status. Revisão de BCBA: :bcba. Revisão de equidade: :fairness. Liberação de PI: :ip.',
+    // BCBA approved by a signed record (record name kept as written).
+    'bcbaApprovedRef' => 'aprovada (:ref)',
+    'state' => [
+        'draft' => 'Rascunho',
+        'bcba_review' => 'Em revisão de BCBA',
+        'fairness_review' => 'Em revisão de equidade',
+        'approved' => 'Aprovado',
+        'released' => 'Liberado',
+        'retired' => 'Retirado',
+        'done' => 'concluída',
+        'pending' => 'pendente',
+        'approve' => 'aprovada',
+        'revise' => 'revisão pedida',
+        'reject' => 'rejeitada',
+        'cleared' => 'concedida',
+        'not_cleared' => 'negada',
+    ],
 ];

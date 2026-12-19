@@ -23,7 +23,7 @@ class OnboardingController extends Controller
         $learner = $request->attributes->get('learner')
             ?? Learner::create(['locale' => app()->getLocale()]);
 
-        $learner->update(['acknowledged_at' => now(), 'locale' => app()->getLocale()]);
+        $learner->forceFill(['acknowledged_at' => now(), 'locale' => app()->getLocale()])->save();
 
         return redirect()->route('home')->withCookie(cookie(
             config('examprep.learner_cookie'),

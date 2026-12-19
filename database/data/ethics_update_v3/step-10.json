@@ -1,0 +1,156 @@
+{
+  "source": "Flow_ExamPrep_DomainF_Fairness_ReReview_4_Items_Yamile_SIGNED.pdf; Flow_ExamPrep_F-08-003_v3_Fairness_ReReview_Yamile_SIGNED_1.pdf",
+  "batch": "ethics-update-v3",
+  "phase": 3,
+  "step": 10,
+  "contains": "Yamile Diaz Yut's fairness decisions on the new English masters, from her signed re-review packets: Approve, all six checks OK, independence confirmed, on F-02-001 v4, F-05-002 v3, F-06-001-R v2 (signed 2026-12-10) and F-08-003 v3 (signed 2026-12-11). Her 2026-12-10 decision on F-08-003 master v2, which never reached staging, is not recorded.",
+  "fairness": {
+    "reviewer": "Yamile Diaz Yut",
+    "rounds": [
+      {
+        "round": 2,
+        "packet": "Flow_ExamPrep_DomainF_Fairness_ReReview_4_Items_Yamile_SIGNED.pdf",
+        "english_version": "as listed per item",
+        "signed_by": "Yamile Diaz Yut",
+        "signed_on": "2026-12-10",
+        "independence_confirmed": true,
+        "decisions": [
+          {
+            "item_code": "F-02-001",
+            "task_code": "F.2",
+            "english_version": "4",
+            "fingerprint": null,
+            "stem": "A supervisor adds a token economy procedure that the RBT has never implemented. The written plan is available, but the RBT has not received training or demonstrated the procedure. What should the RBT do first?",
+            "options": {
+              "A": "Read the written plan carefully and implement the procedure independently at the next session",
+              "B": "Ask the caregiver, who has seen the procedure used before, to demonstrate it during the session",
+              "C": "Refuse to work with this client again and ask the supervisor to reassign the case",
+              "D": "Tell the supervisor that training and competency verification are needed before implementation"
+            },
+            "option_lengths": {
+              "A": 93,
+              "B": 95,
+              "C": 81,
+              "D": 94
+            },
+            "key": "D",
+            "key_rationale": "Standards 1.06 and 2.04 require appropriate training and supervisor verification of competence before an RBT uses an unfamiliar procedure. The RBT should notify the supervisor, document the communication, and complete those steps before implementation.",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "F-05-002",
+            "task_code": "F.5",
+            "english_version": "3",
+            "fingerprint": null,
+            "stem": "An RBT's employer requires all session notes to be entered only through a specific secure software platform. The RBT also owns a personal encrypted note-taking application that is not approved by the employer. What should the RBT do?",
+            "options": {
+              "A": "Use the personal encrypted app, since it independently satisfies confidentiality requirements",
+              "B": "Ask the client's family which of the two systems they prefer for their child's session notes",
+              "C": "Alternate between both systems, depending on which device is more convenient during each session",
+              "D": "Use the employer's required platform, even though the personal app also encrypts notes"
+            },
+            "option_lengths": {
+              "A": 93,
+              "B": 92,
+              "C": 96,
+              "D": 86
+            },
+            "key": "D",
+            "key_rationale": "Standard 2.08 ties confidentiality to the requirements of the BACB, the employer, and applicable law. The employer's required platform is one of those requirements, so it governs the RBT's conduct even if the alternative application provides encryption.",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "F-06-001-R",
+            "task_code": "F.6",
+            "english_version": "2",
+            "fingerprint": null,
+            "stem": "An RBT's professional social media profile lists her title as \"Behavior Analyst.\" She holds RBT certification and no other behavior-analytic credential. What is the primary ethical concern?",
+            "options": {
+              "A": "None, because she implements behavior-analytic procedures every workday",
+              "B": "The title misrepresents her professional credentials; her public statements should describe her RBT certification accurately",
+              "C": "The profile is a concern only if a client can be identified from it",
+              "D": "Her social media profile is personal activity and falls outside the RBT Ethics Code"
+            },
+            "option_lengths": {
+              "A": 71,
+              "B": 124,
+              "C": 67,
+              "D": 83
+            },
+            "key": "B",
+            "key_rationale": "Under Standard 1.05, an RBT must represent professional qualifications accurately and must not overstate them. The title \"Behavior Analyst\" suggests qualifications or authority beyond her RBT certification. Listing it misrepresents her qualifications regardless of her daily duties.",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "packet": "Flow_ExamPrep_F-08-003_v3_Fairness_ReReview_Yamile_SIGNED_1.pdf",
+        "english_version": "3",
+        "signed_by": "Yamile Diaz Yut",
+        "signed_on": "2026-12-11",
+        "independence_confirmed": true,
+        "decisions": [
+          {
+            "item_code": "F-08-003",
+            "task_code": "F.8",
+            "english_version": "3",
+            "fingerprint": null,
+            "stem": "Over twelve consecutive weekly sessions, a caregiver gives the RBT a small item worth approximately $5 each time. The RBT's employer has no gift policy. Each individual gift is within the Ethics Code limit. How should the RBT evaluate this situation?",
+            "options": {
+              "A": "No concern arises, because each gift is individually within the limit",
+              "B": "No concern arises, because the RBT never requested any of the items",
+              "C": "A repeated pattern may raise a concern under the Code despite individual values; the RBT should raise it with the supervisor",
+              "D": "No concern arises provided the RBT shares the items with colleagues"
+            },
+            "option_lengths": {
+              "A": 69,
+              "B": 67,
+              "C": 124,
+              "D": 67
+            },
+            "key": "C",
+            "key_rationale": "Under Standard 1.11, the value of each gift is not the only consideration. Receiving a gift every week for twelve weeks in a row is a regular pattern, not an occasional gesture. In this case, the RBT should discuss the pattern with the supervisor, even though each gift is below the monetary limit.",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          }
+        ]
+      }
+    ]
+  }
+}

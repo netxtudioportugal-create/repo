@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'appName' => 'Flow Exam Prep',
+    'appName' => 'Flow ABA Exam Prep',
     'sub' => 'Behavior Technician exam study',
     'obTitle' => 'Before you start',
     'ob1' => 'This is independent exam preparation made by AS Behavioral and Mental Health Services.',
@@ -14,7 +14,7 @@ return [
     'homeSub' => 'Practice items are grouped under the six content domains of the RBT® Test Content Outline (3rd ed.), used since January 1, 2026.',
     'answered' => ':n of :t answered',
     'timedTitle' => 'Timed practice set',
-    'timedBody' => 'Complete :t :items in :m :mins. For comparison, the real exam allows 90 minutes for 85 questions. You see the correct answers when you finish.',
+    'timedBody' => 'Answer :t :items in :time. One timer covers the whole attempt, including reviewing your answers. When it reaches zero, the attempt closes and your answers are submitted. You see the correct answers when you finish.',
     'itemForms' => 'item|items',
     'minuteForms' => 'minute|minutes',
     'timedStart' => 'Start timed set',
@@ -31,7 +31,6 @@ return [
     'keyed' => 'Keyed answer',
     'yours' => 'Your answer',
     'why' => 'Why',
-    'itemMeta' => 'Item :id. Draft, pending BCBA content review.',
     'resTitle' => 'Practice set complete',
     'resScore' => ':c of :t correct',
     'resLimits' => 'This counts your answers to practice items inside this app. It does not measure competence, predict your exam result, or replace your 40-hour training, supervision, or Initial Competency Assessment.',
@@ -65,11 +64,38 @@ return [
     'whyYours' => 'Why your answer is not correct. ',
     'source' => 'Source',
     'pending' => 'Translation pending. This item is shown in English.',
-    'itemMeta2' => 'Item :id, version :v, task :task (:label). Draft: BCBA review, fairness review, and IP clearance pending.',
     'emptyTitle' => 'No practice items yet',
     'emptyBody' => 'Items open here after content review and fairness review. Check back soon.',
     'expired' => 'Time is up. Your saved answers were scored.',
     'itemMetaPublic' => 'Item :id, version :v.',
     'reviewOf' => 'Missed item :i of :t',
     'yourAnswerNone' => 'You did not answer this item.',
+    // Timed set: duration words and warnings (see App\Support\Duration).
+    'minuteFormsLeft' => 'minute|minutes',
+    'secondForms' => 'second|seconds',
+    'secondFormsLeft' => 'second|seconds',
+    'timeAnd' => 'and',
+    'timeWarning' => 'Time left: :time.',
+    // Staff test view: the line is built from the item's real review state.
+    // Staff only: master_version (declared by the import file) and content revision.
+    'itemMetaStaff' => 'Item :id, master v:mv, revision :rev, task :task (:label).',
+    'itemMetaStaffNoTask' => 'Item :id, master v:mv, revision :rev.',
+    'reviewState' => ':status. BCBA review: :bcba. Fairness review: :fairness. IP clearance: :ip.',
+    // BCBA approved by a signed record (record name kept as written).
+    'bcbaApprovedRef' => 'approved (:ref)',
+    'state' => [
+        'draft' => 'Draft',
+        'bcba_review' => 'In BCBA review',
+        'fairness_review' => 'In fairness review',
+        'approved' => 'Approved',
+        'released' => 'Released',
+        'retired' => 'Retired',
+        'done' => 'done',
+        'pending' => 'pending',
+        'approve' => 'approved',
+        'revise' => 'revision requested',
+        'reject' => 'rejected',
+        'cleared' => 'cleared',
+        'not_cleared' => 'not cleared',
+    ],
 ];
