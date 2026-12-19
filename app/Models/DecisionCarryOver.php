@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasRecorderNotes;
 use App\Models\Concerns\ServerRecordTimes;
 use Illuminate\Database\Eloquent\Model;
 use LogicException;
@@ -9,7 +10,7 @@ use LogicException;
 /** A decision kept, on a BCBA decision, for a new master with unchanged candidate text. Never changed. */
 class DecisionCarryOver extends Model
 {
-    use ServerRecordTimes;
+    use HasRecorderNotes, ServerRecordTimes;
 
     public const UPDATED_AT = null;
 

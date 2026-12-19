@@ -141,15 +141,18 @@
         @foreach ($item->ipClearances->reverse() as $c)
             <p class="small">
                 @if ($c->isVoid())
-                    <span class="pill stale">VOID</span> <s>{{ str_replace('_', ' ', ucfirst($c->decision)) }}</s> by {{ $c->decided_by_name }}, {{ \App\Support\AuditTime::show($c->created_at) }}
+                    <span class="pill stale">VOID</span> <s>{{ str_replace('_', ' ', ucfirst($c->decision)) }}</s> decided by {{ $c->decided_by_name }}, {{ \App\Support\AuditTime::show($c->created_at) }}
                     · voided by {{ $c->voided_by_name }}, {{ \App\Support\AuditTime::show($c->voided_at) }}: {{ $c->void_reason }}. Not a decision.
                 @else
-                    <strong>{{ str_replace('_', ' ', ucfirst($c->decision)) }}</strong> by {{ $c->decided_by_name }}, {{ \App\Support\AuditTime::show($c->created_at) }}
+                    <strong>{{ str_replace('_', ' ', ucfirst($c->decision)) }}</strong> decided by {{ $c->decided_by_name }}, {{ \App\Support\AuditTime::show($c->created_at) }}
                     · {{ $c->coversCurrentMaster($item) ? 'on the current master' : "on master version {$c->master_version}, revision {$c->item_version} (earlier master; does not cover the current text)" }}
                 @endif
-                <br><span class="muted">Entry {{ $c->id }} (entry numbers are shared by all items). Reference: {{ $c->reference }}@if ($c->note). {{ $c->note }}@endif</span>
+                <br><span class="muted">Entry {{ $c->id }} (entry numbers are shared by all items). Recorded by {{ $c->recordedByText() }}. Reference: {{ $c->reference }}@if ($c->note). {{ $c->note }}@endif</span>
                 @foreach ($c->notes as $n)
                     <br><span class="muted">Correction note by {{ $n->written_by_name }}, {{ \App\Support\AuditTime::show($n->created_at) }}: {{ $n->note }} (The entry above is kept as recorded.)</span>
+                    @if ($n->recorderNotes->isNotEmpty())
+                        <br><span class="muted">Note {{ $n->id }} entered by {{ $n->recordedByFromNotes() }}. (The note is kept as written.)</span>
+                    @endif
                 @endforeach
                 @if (! $c->isVoid() && $user->hasRole('admin') && ! $user->isReadOnly())
                     <form method="POST" action="{{ route('staff.items.ip-clearance.void', [$item, $c->id]) }}" class="row">
@@ -170,8 +173,9 @@
                     @csrf
                     <input type="hidden" name="version" value="{{ $item->version }}">
                     <label class="field"><span>Reference: the signed document the decision rests on. Give the file name, where it is kept, who signed it, when, and the item's line.</span><input name="reference" required maxlength="255"></label>
+                    <label class="field"><span>Decided by: the full name of who took the decision, as on the signed document.</span><input name="decided_by" required maxlength="255" value="{{ old('decided_by', $user->name) }}"></label>
                     <label class="field"><span>Note: in a few words, which version was decided and, if not cleared, why.</span><textarea name="note"></textarea></label>
-                    <p class="muted small">Recorded under your name, {{ $user->name }}.</p>
+                    <p class="muted small">Recorded by you, {{ $user->name }}. When someone else decided, the entry shows "recorded by {{ $user->name }} (authorized by ...)".</p>
                     <div class="row">
                         <button class="btn ghost" name="decision" value="cleared">Record IP cleared (v{{ $item->version }})</button>
                         <button class="btn ghost" name="decision" value="not_cleared">Record not cleared</button>
@@ -182,7 +186,7 @@
         @if ($item->status === \App\Enums\ItemStatus::Approved && ($blockers = $item->releaseBlockers()))
             <p class="small"><strong>Release blocked:</strong> {{ implode(' ', $blockers) }}</p>
         @endif
-        <p class="muted small">"Pending" is the state of the current master: no valid IP decision on it yet. Entries below are the history; a VOID entry was recorded in error, stays visible and is not a decision. A correction note explains an entry and never changes it. The "cleared" button records Cleared on this master only; the "not cleared" button records a negative decision. Admin only, under the admin's own name. A decision covers only the master it was taken on. Release needs IP cleared and fairness approved, both on the current master.</p>
+        <p class="muted small">"Pending" is the state of the current master: no valid IP decision on it yet. Entries below are the history; a VOID entry was recorded in error, stays visible and is not a decision. A correction note explains an entry and never changes it. The "cleared" button records Cleared on this master only; the "not cleared" button records a negative decision. Who decided and who entered it are kept apart: "decided by" is the person who took the decision, "recorded by" the account that entered it. A decision covers only the master it was taken on. Release needs IP cleared and fairness approved, both on the current master.</p>
     </section>
 
     <section class="card" style="margin-top:14px">
@@ -199,7 +203,7 @@
                 @if ($f->coversCurrentMaster($item))
                     · on the current master
                 @elseif ($co = $item->fairnessCarryOver($f))
-                    · taken on master version {{ $co->from_master_version }}; kept for the current master (version {{ $co->to_master_version }}) with the text unchanged (text_sha256 {{ substr($co->text_sha256, 0, 12) }}): {{ $co->basis }}, {{ $co->decided_by }}, {{ $co->decided_on->toDateString() }}@if ($co->reference); {{ $co->reference }}@endif. Recorded by {{ $co->recorded_by_name ?? 'no named person (recorded before names were kept)' }}, {{ $co->created_at?->toDateString() }}. Not a new decision.
+                    · taken on master version {{ $co->from_master_version }}; kept for the current master (version {{ $co->to_master_version }}) with the text unchanged (text_sha256 {{ substr($co->text_sha256, 0, 12) }}): {{ $co->basis }}, {{ $co->decided_by }}, {{ $co->decided_on->toDateString() }}@if ($co->reference); {{ $co->reference }}@endif. Recorded by {{ $co->recorded_by_name ?? $co->recordedByFromNotes() ?? 'no named person (recorded before names were kept)' }}, {{ $co->created_at?->toDateString() }}. Not a new decision.
                 @elseif ($f->master_version !== null)
                     · on master version {{ $f->master_version }}, revision {{ $f->item_version }} (earlier master; does not cover the current text)
                 @else

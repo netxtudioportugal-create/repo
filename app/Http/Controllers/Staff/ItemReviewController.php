@@ -46,7 +46,7 @@ class ItemReviewController extends Controller
 
     public function show(Item $item)
     {
-        $item->load('domain', 'task', 'translations', 'versions', 'statusChanges.user', 'fairnessReviews', 'ipClearances.notes', 'sourceRevisions', 'carryOvers');
+        $item->load('domain', 'task', 'translations', 'versions', 'statusChanges.user', 'fairnessReviews', 'ipClearances.notes.recorderNotes', 'ipClearances.recorderNotes', 'sourceRevisions', 'carryOvers.recorderNotes');
 
         return view('staff.items.show', ['item' => $item, 'key' => $item->getAttribute('key')]);
     }
@@ -118,6 +118,7 @@ class ItemReviewController extends Controller
         $data = $request->validate([
             'decision' => ['required', Rule::in(\App\Models\IpClearance::DECISIONS)],
             'reference' => ['required', 'string', 'max:255'],
+            'decided_by' => ['nullable', 'string', 'max:255'],
             'note' => ['nullable', 'string', 'max:2000'],
             'version' => ['required', 'integer'],
         ]);
@@ -126,7 +127,7 @@ class ItemReviewController extends Controller
             return back()->withErrors(['status' => 'This item changed while you were reading it. Read the new version first.']);
         }
 
-        $workflow->recordIpClearance($item, $request->user(), $data['decision'], $data['reference'], $data['note'] ?? null);
+        $workflow->recordIpClearance($item, $request->user(), $data['decision'], $data['reference'], $data['note'] ?? null, $data['decided_by'] ?? null);
 
         return redirect()->route('staff.items.show', $item)->with('status', "{$item->code}: IP clearance {$data['decision']} recorded.");
     }

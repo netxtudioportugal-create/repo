@@ -56,7 +56,13 @@ class User extends Authenticatable
      */
     public function hasPersonalName(): bool
     {
-        $name = trim((string) $this->name);
+        return self::isPersonalName((string) $this->name);
+    }
+
+    /** The same check for a name given on its own (for example who decided, or who entered a record). */
+    public static function isPersonalName(string $name): bool
+    {
+        $name = trim($name);
         $generic = ['admin', 'administrator', 'staff', 'user', 'test', 'tester', 'root', 'console', 'system', 'reviewer', 'viewer'];
         foreach (\App\Enums\StaffRole::cases() as $role) {
             $generic[] = str_replace('_', ' ', $role->value);

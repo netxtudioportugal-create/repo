@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\HasRecorderNotes;
 use App\Models\Concerns\ServerRecordTimes;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -14,7 +15,7 @@ use LogicException;
  */
 class IpClearanceNote extends Model
 {
-    use ServerRecordTimes;
+    use HasRecorderNotes, ServerRecordTimes;
 
     public const UPDATED_AT = null;
 

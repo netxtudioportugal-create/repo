@@ -70,7 +70,7 @@ class IpReviewExport
             $rows[] = [
                 $item->code, $item->domain->code, $item->task?->code, $item->task?->label('en-US'), $item->master_version, $item->version,
                 $item->status->value, $item->currentIpClearance()?->decision ?? 'pending',
-                $fairness ? "{$fairness->decision} (round {$fairness->round}, {$fairness->reviewer}, {$fairness->reviewed_on->toDateString()})".(($co = $item->fairnessCarryOver($fairness)) ? "; kept for master v{$co->to_master_version}, text unchanged (BCBA {$co->decided_on->toDateString()}".($co->reference ? "; {$co->reference}" : '')."; recorded by ".($co->recorded_by_name ?? 'no named person').")" : '') : 'pending',
+                $fairness ? "{$fairness->decision} (round {$fairness->round}, {$fairness->reviewer}, {$fairness->reviewed_on->toDateString()})".(($co = $item->fairnessCarryOver($fairness)) ? "; kept for master v{$co->to_master_version}, text unchanged (BCBA {$co->decided_on->toDateString()}".($co->reference ? "; {$co->reference}" : '')."; recorded by ".($co->recorded_by_name ?? $co->loadMissing('recorderNotes')->recordedByFromNotes() ?? 'no named person').")" : '') : 'pending',
                 $en->language_notes,
                 $en->stem, $en->options['A'], $en->options['B'], $en->options['C'], $en->options['D'], $key,
                 $rationale('A'), $rationale('B'), $rationale('C'), $rationale('D'),

@@ -43,7 +43,7 @@ class NoteIpClearance extends Command
             return self::FAILURE;
         }
 
-        $this->table(['Entry', 'Item', 'Decision', 'By', 'State', 'Notes already on it'], $entries->map(fn ($c) => [
+        $this->table(['Entry', 'Item', 'Decision', 'Decided by', 'State', 'Notes already on it'], $entries->map(fn ($c) => [
             $c->id, $c->item?->code, $c->decision, $c->decided_by_name,
             $c->isVoid() ? "void ({$c->voided_by_name}): {$c->void_reason}" : 'valid',
             $c->notes->count(),

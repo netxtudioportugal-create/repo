@@ -14,13 +14,14 @@ class RecordIpClearance extends Command
 {
     protected $signature = 'items:ip-clearance
         {codes* : Item codes}
-        {--by= : Email of the admin account that takes the decision}
+        {--by= : Email of the admin account that enters the decision}
+        {--decided-by= : Full name of who took the decision, as on the signed document (default: the account's name)}
         {--decision=cleared : cleared or not_cleared}
         {--reference= : Document or record the decision rests on (required)}
         {--note= : Optional note}
         {--dry-run : Show the items without writing}';
 
-    protected $description = 'Record an IP clearance decision, as an admin, on the current master of each item, in one transaction. Does not change status.';
+    protected $description = 'Record an IP clearance decision (who decided and who entered it, kept apart) on the current master of each item, in one transaction. Does not change status.';
 
     public function handle(ItemWorkflow $workflow): int
     {
@@ -52,7 +53,7 @@ class RecordIpClearance extends Command
 
         try {
             DB::transaction(fn () => $items->each(fn (Item $i) => $workflow->recordIpClearance(
-                $i, $admin, (string) $this->option('decision'), (string) $this->option('reference'), $this->option('note'),
+                $i, $admin, (string) $this->option('decision'), (string) $this->option('reference'), $this->option('note'), $this->option('decided-by'),
             )));
         } catch (AuthorizationException|ValidationException $e) {
             $this->error('Nothing was changed. '.($e instanceof ValidationException ? implode(' ', $e->validator->errors()->all()) : $e->getMessage()));
@@ -60,7 +61,7 @@ class RecordIpClearance extends Command
             return self::FAILURE;
         }
 
-        $this->info($items->count()." item(s): IP clearance {$this->option('decision')} on the current master, by {$admin->email}.");
+        $this->info($items->count()." item(s): IP clearance {$this->option('decision')} on the current master, decided by ".($this->option('decided-by') ?: $admin->name).", recorded by {$admin->name} ({$admin->email}).");
 
         return self::SUCCESS;
     }

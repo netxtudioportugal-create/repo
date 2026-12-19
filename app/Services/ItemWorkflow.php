@@ -6,6 +6,7 @@ use App\Enums\ItemStatus;
 use App\Models\IpClearance;
 use App\Models\Item;
 use App\Models\ItemStatusChange;
+use App\Models\RecorderNote;
 use App\Models\User;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Support\Facades\DB;
@@ -81,11 +82,13 @@ class ItemWorkflow
     }
 
     /**
-     * Records an IP clearance decision on the item's current master. Admin
-     * only, with the reference of the document the decision rests on. It does
-     * not change the item's status.
+     * Records an IP clearance decision on the item's current master, with the
+     * reference of the document the decision rests on. Admin only. Who decided
+     * ($decidedBy, e.g. Americo Silva with the signed document; by default the
+     * account's own name) and who entered it (the admin account $by) are kept
+     * apart. It does not change the item's status.
      */
-    public function recordIpClearance(Item $item, User $by, string $decision, string $reference, ?string $note = null): IpClearance
+    public function recordIpClearance(Item $item, User $by, string $decision, string $reference, ?string $note = null, ?string $decidedBy = null): IpClearance
     {
         if ($by->isReadOnly() || ! $by->hasRole('admin')) {
             throw new AuthorizationException('Only admin can record IP clearance.');
@@ -94,7 +97,11 @@ class ItemWorkflow
             throw ValidationException::withMessages(['authorization' => 'IP decisions are entered only after the IP Clearance Authorization is signed (EXAMPREP_IP_AUTHORIZATION_SIGNED). Nothing was recorded.']);
         }
         if (! $by->hasPersonalName()) {
-            throw ValidationException::withMessages(['name' => "The decision is recorded under the account name, and \"{$by->name}\" does not identify a person. Set your full name first (php artisan staff:name)."]);
+            throw ValidationException::withMessages(['name' => "The entry is recorded under the account name, and \"{$by->name}\" does not identify a person. Set your full name first (php artisan staff:name)."]);
+        }
+        $decider = trim($decidedBy ?? $by->name);
+        if (! User::isPersonalName($decider)) {
+            throw ValidationException::withMessages(['decided_by' => "\"{$decider}\" does not identify a person. Give the full name of who took the decision, as on the signed document."]);
         }
         if (! in_array($decision, IpClearance::DECISIONS, true)) {
             throw ValidationException::withMessages(['decision' => 'Decision must be cleared or not_cleared.']);
@@ -106,7 +113,7 @@ class ItemWorkflow
             throw ValidationException::withMessages(['status' => 'This item is retired.']);
         }
 
-        return DB::transaction(function () use ($item, $by, $decision, $reference, $note) {
+        return DB::transaction(function () use ($item, $by, $decision, $reference, $note, $decider) {
             $clearance = IpClearance::create([
                 'item_id' => $item->id,
                 'master_version' => $item->master_version,
@@ -115,8 +122,10 @@ class ItemWorkflow
                 'decision' => $decision,
                 'reference' => trim($reference),
                 'note' => $note,
-                'decided_by' => $by->id,
-                'decided_by_name' => $by->name,
+                'decided_by' => $decider === $by->name ? $by->id : User::where('name', $decider)->value('id'),
+                'decided_by_name' => $decider,
+                'recorded_by' => $by->id,
+                'recorded_by_name' => $by->name,
             ]);
             $item->update(['ip_clearance' => $decision]);
 
@@ -195,6 +204,59 @@ class ItemWorkflow
                     continue;
                 }
                 $entry->notes()->create(['note' => $note, 'written_by' => $by->id, 'written_by_name' => $by->name]);
+                $added++;
+            }
+
+            return $added;
+        });
+    }
+
+    /**
+     * Adds a recorder note to records entered before "decided by" and "recorded
+     * by" were kept apart: who actually entered each one and who authorized it.
+     * The records are not changed. Admin with a person's name; all or none. A
+     * record that already has the same recorder note is left as it is.
+     *
+     * @param  iterable<\Illuminate\Database\Eloquent\Model>  $records
+     * @return int the number of notes added
+     */
+    public function addRecorderNotes(iterable $records, User $by, string $recordedBy, ?string $authorizedBy = null, ?string $note = null): int
+    {
+        if ($by->isReadOnly() || ! $by->hasRole('admin')) {
+            throw new AuthorizationException('Only admin can add a recorder note.');
+        }
+        if (! $by->hasPersonalName()) {
+            throw ValidationException::withMessages(['name' => "The recorder note is recorded under the account name, and \"{$by->name}\" does not identify a person. Set your full name first (php artisan staff:name)."]);
+        }
+        $recordedBy = trim($recordedBy);
+        $authorizedBy = trim((string) $authorizedBy) ?: null;
+        $note = trim((string) $note) ?: null;
+        if (! User::isPersonalName($recordedBy)) {
+            throw ValidationException::withMessages(['recorded_by' => "\"{$recordedBy}\" does not identify a person. Give the full name of who entered the records."]);
+        }
+        if ($authorizedBy !== null && ! User::isPersonalName($authorizedBy)) {
+            throw ValidationException::withMessages(['authorized_by' => "\"{$authorizedBy}\" does not identify a person. Give the full name of who authorized it."]);
+        }
+        if ($note !== null && mb_strlen($note) > 1000) {
+            throw ValidationException::withMessages(['note' => 'Keep the note under 1000 characters.']);
+        }
+
+        return DB::transaction(function () use ($records, $by, $recordedBy, $authorizedBy, $note) {
+            $added = 0;
+            foreach ($records as $record) {
+                if (! in_array($record->getTable(), RecorderNote::SUBJECTS, true)) {
+                    throw new \InvalidArgumentException('A recorder note cannot be added to '.$record->getTable().'.');
+                }
+                $same = RecorderNote::where('subject_table', $record->getTable())->where('subject_id', $record->getKey())
+                    ->where('recorded_by_name', $recordedBy)->where('authorized_by_name', $authorizedBy)->exists();
+                if ($same) {
+                    continue;
+                }
+                RecorderNote::create([
+                    'subject_table' => $record->getTable(), 'subject_id' => $record->getKey(),
+                    'recorded_by_name' => $recordedBy, 'authorized_by_name' => $authorizedBy, 'note' => $note,
+                    'written_by' => $by->id, 'written_by_name' => $by->name,
+                ]);
                 $added++;
             }
 

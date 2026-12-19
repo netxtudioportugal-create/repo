@@ -29,7 +29,7 @@ class VoidIpClearance extends Command
             return self::FAILURE;
         }
 
-        $this->table(['Entry', 'Decision', 'By', 'Recorded', 'Reference', 'Master version', 'State'], $item->ipClearances->map(fn ($c) => [
+        $this->table(['Entry', 'Decision', 'Decided by', 'Recorded', 'Reference', 'Master version', 'State'], $item->ipClearances->map(fn ($c) => [
             $c->id, $c->decision, $c->decided_by_name, $c->created_at?->format('Y-m-d H:i'), $c->reference, $c->master_version,
             $c->isVoid() ? "void ({$c->voided_by_name}, {$c->voided_at->format('Y-m-d')})" : 'valid',
         ])->all());

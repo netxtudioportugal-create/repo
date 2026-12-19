@@ -108,7 +108,7 @@ class PilotEvidence
                 'ip_clearance' => $i->currentIpClearance()?->decision ?? 'pending',
                 'key' => $i->getAttribute('key'),
                 'fairness' => ($f = $i->currentFairnessReview())
-                    ? "{$f->decision} (round {$f->round})".(($co = $i->fairnessCarryOver($f)) ? ", kept for master v{$co->to_master_version}: text unchanged, BCBA {$co->decided_on->toDateString()}".($co->reference ? ", {$co->reference}" : '').", recorded by ".($co->recorded_by_name ?? 'no named person') : '')
+                    ? "{$f->decision} (round {$f->round})".(($co = $i->fairnessCarryOver($f)) ? ", kept for master v{$co->to_master_version}: text unchanged, BCBA {$co->decided_on->toDateString()}".($co->reference ? ", {$co->reference}" : '').", recorded by ".($co->recorded_by_name ?? $co->loadMissing('recorderNotes')->recordedByFromNotes() ?? 'no named person') : '')
                     : ($i->fairnessReviews->isEmpty() ? 'none' : 'needed: master changed'),
                 'stale' => $i->currentTranslations()->filter->isStale()->keys()->join(', '),
             ])->all(),

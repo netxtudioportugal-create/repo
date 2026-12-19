@@ -235,6 +235,23 @@ php artisan items:ip-clearance-note 1-11 --by=admin@exemplo.com --note="..." --d
 php artisan items:ip-clearance-note 1-11 --by=admin@exemplo.com --note="..."
 ```
 
+#### Quem decidiu e quem registou (Autorização de IP v5)
+
+Cada entrada de PI guarda as duas coisas em separado: **decided by** é quem tomou a decisão (por exemplo Americo Silva, com o documento assinado) e **recorded by** é a conta que a registou. Quando são pessoas diferentes, a entrada mostra "recorded by Rômulo Oliveira (authorized by Americo Silva)". No formulário há o campo "Decided by"; na consola, `--decided-by`:
+
+```bash
+php artisan items:ip-clearance B-03-002 --by=romulo@exemplo.com --decided-by="Americo Silva" --reference="..."
+```
+
+Registos feitos antes desta separação (entradas de PI, notas de correção, carry-overs de equidade) não se reescrevem. Acrescenta-se uma **nota de registo** que diz quem os registou de facto e quem autorizou; o registo fica como estava, e a nota também não se altera nem se apaga. Aparece na página do item, em `items:ip-history`, em `pilot:evidence` e na exportação de PI:
+
+```bash
+php artisan staff:list                                   # contas: e-mail, nome, papel (só leitura)
+php artisan records:recorded-by ip-entry 1-11 --recorded-by="Rômulo Oliveira" --authorized-by="Americo Silva" --by=romulo@exemplo.com --dry-run
+php artisan records:recorded-by ip-note 1-11 --recorded-by="..." --by=... --dry-run
+php artisan records:recorded-by carry-over B-02-002 B-03-003 --recorded-by="..." --authorized-by="..." --by=... --dry-run
+```
+
 ### Retirar os itens de protótipo antes do piloto
 
 Os 10 itens do banco de protótipo (`database/data/items.json`, A-01 a E-02) ficam ao lado dos itens dos lotes; o B-01 testa o mesmo que o B-01-001 (MSWO). Antes do piloto, um admin retira-os:
