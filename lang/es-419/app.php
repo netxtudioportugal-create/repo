@@ -83,6 +83,9 @@ return [
     'reviewState' => ':status. Revisión de BCBA: :bcba. Revisión de equidad: :fairness. Autorización de PI: :ip.',
     // BCBA approved by a signed record (record name kept as written).
     'bcbaApprovedRef' => 'aprobada (:ref)',
+    'signed' => 'firmado',
+    'signedOn' => 'firmado el :date',
+    'signedBothOn' => 'ambos firmados el :date',
     'state' => [
         'draft' => 'Borrador',
         'bcba_review' => 'En revisión de BCBA',

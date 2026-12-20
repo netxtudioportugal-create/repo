@@ -86,6 +86,7 @@ class Item extends Model
                 ? 'done'
                 : (($approval = $this->bcbaApproval()) ? 'approve' : 'pending'),
             'bcba_reference' => $approval['reference'] ?? null,
+            'bcba_approval' => $approval,
             'fairness' => $this->currentFairnessReview()?->decision ?? 'pending',
             'ip' => $this->currentIpClearance()?->decision ?? 'pending',
         ];
@@ -167,7 +168,11 @@ class Item extends Model
             return null;
         }
 
-        return ['label' => $m[1], 'approved_on' => $m[2], 'reference' => $m[3]];
+        // The record name stays as written; "signed [date]" is said in the reader's language.
+        preg_match('/^(.*?),\s*(both\s+)?signed(?:\s+(\d{4}-\d{2}-\d{2}))?$/', trim($m[3]), $r);
+
+        return ['label' => $m[1], 'approved_on' => $m[2], 'reference' => $m[3],
+            'record' => $r[1] ?? $m[3], 'signed_both' => ! empty($r[2]), 'signed_on' => $r[3] ?? null, 'parsed' => isset($r[1])];
     }
 
     /**

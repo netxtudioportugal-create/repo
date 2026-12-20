@@ -31,7 +31,7 @@ class StaffFooterTest extends TestCase
         $page = $this->footer('pt-BR');
 
         $this->assertStringContainsString('Item C-01-001, master v1, revisão 1, tarefa C.1', $page);
-        $this->assertStringContainsString('Rascunho. Revisão de BCBA: aprovada (Content Review and Lock, signed 2026-12-03). Revisão de equidade: aprovada. Liberação de PI: pendente.', $page);
+        $this->assertStringContainsString('Rascunho. Revisão de BCBA: aprovada (Content Review and Lock, assinado em 2026-12-03). Revisão de equidade: aprovada. Liberação de PI: pendente.', $page);
         $this->assertStringNotContainsString('revisão de equidade e liberação de PI pendentes', $page);
     }
 
@@ -69,10 +69,10 @@ class StaffFooterTest extends TestCase
     {
         return [
             'en-US' => ['en-US', 'BCBA review: approved (BCBA Review Record 2026-10-29, signed).'],
-            'pt-BR' => ['pt-BR', 'Revisão de BCBA: aprovada (BCBA Review Record 2026-10-29, signed).'],
-            'es-419' => ['es-419', 'Revisión de BCBA: aprobada (BCBA Review Record 2026-10-29, signed).'],
-            'uk-UA' => ['uk-UA', 'Перевірка BCBA: схвалено (BCBA Review Record 2026-10-29, signed).'],
-            'ru-UA' => ['ru-UA', 'Проверка BCBA: одобрена (BCBA Review Record 2026-10-29, signed).'],
+            'pt-BR' => ['pt-BR', 'Revisão de BCBA: aprovada (BCBA Review Record 2026-10-29, assinado).'],
+            'es-419' => ['es-419', 'Revisión de BCBA: aprobada (BCBA Review Record 2026-10-29, firmado).'],
+            'uk-UA' => ['uk-UA', 'Перевірка BCBA: схвалено (BCBA Review Record 2026-10-29, підписано).'],
+            'ru-UA' => ['ru-UA', 'Проверка BCBA: одобрена (BCBA Review Record 2026-10-29, подписано).'],
         ];
     }
 
@@ -123,5 +123,29 @@ class StaffFooterTest extends TestCase
 
         $this->assertStringContainsString("Item F-02-001, master v{$item->master_version}, revision {$item->version}, task F.2", $page);
         $this->assertStringNotContainsString('version '.$item->version.',', $page);
+    }
+
+    /** C-03-001 in Russian: task name and "signed" in Russian; the signed record keeps its own name. */
+    public function test_the_russian_footer_has_no_english_words_but_the_record_name(): void
+    {
+        $this->seedBank();
+        Item::where('domain_id', \App\Models\Domain::where('code', 'C')->value('id'))->where('code', '!=', 'C-03-001')->update(['status' => 'retired']);
+
+        $page = $this->footer('ru-UA', 'C');
+
+        $this->assertStringContainsString('задача C.3 (Обучение методом дискретных проб)', $page);
+        $this->assertStringContainsString('Проверка BCBA: одобрена (v1.3 Signoff C-03 C-10, подписано 2026-12-04).', $page);
+        $this->assertStringNotContainsString('Discrete-trial teaching', $page);
+        $this->assertStringNotContainsString('signed', explode('<p class="meta">', $page)[1] ?? '');
+    }
+
+    public function test_every_task_has_a_label_in_every_locale(): void
+    {
+        $this->seedTaxonomy();
+        foreach (\App\Models\Task::all() as $task) {
+            foreach (array_keys(config('examprep.locales')) as $locale) {
+                $this->assertNotEmpty($task->labels[$locale] ?? null, "{$task->code} {$locale}");
+            }
+        }
     }
 }

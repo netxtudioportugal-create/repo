@@ -146,7 +146,9 @@
                 : __('app.itemMetaStaffNoTask', ['id' => $item->code, 'mv' => $item->masterVersionAt($si->item_version) ?? '?', 'rev' => $si->item_version]) }}
             {{ __('app.reviewState', [
                 'status' => __('app.state.'.$rs['status']),
-                'bcba' => $rs['bcba_reference'] ? __('app.bcbaApprovedRef', ['ref' => $rs['bcba_reference']]) : __('app.state.'.$rs['bcba']),
+                'bcba' => ($b = $rs['bcba_approval']) ? __('app.bcbaApprovedRef', ['ref' => $b['parsed']
+                    ? $b['record'].', '.__($b['signed_on'] ? ($b['signed_both'] ? 'app.signedBothOn' : 'app.signedOn') : 'app.signed', ['date' => $b['signed_on']])
+                    : $b['reference']]) : __('app.state.'.$rs['bcba']),
                 'fairness' => __('app.state.'.$rs['fairness']),
                 'ip' => __('app.state.'.$rs['ip']),
             ]) }}

@@ -84,6 +84,9 @@ return [
     'reviewState' => ':status. Проверка BCBA: :bcba. Проверка на непредвзятость: :fairness. Согласование IP: :ip.',
     // BCBA approved by a signed record (record name kept as written).
     'bcbaApprovedRef' => 'одобрена (:ref)',
+    'signed' => 'подписано',
+    'signedOn' => 'подписано :date',
+    'signedBothOn' => 'оба подписаны :date',
     'state' => [
         'draft' => 'Черновик',
         'bcba_review' => 'На проверке BCBA',

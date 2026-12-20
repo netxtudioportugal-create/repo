@@ -83,6 +83,9 @@ return [
     'reviewState' => ':status. BCBA review: :bcba. Fairness review: :fairness. IP clearance: :ip.',
     // BCBA approved by a signed record (record name kept as written).
     'bcbaApprovedRef' => 'approved (:ref)',
+    'signed' => 'signed',
+    'signedOn' => 'signed :date',
+    'signedBothOn' => 'both signed :date',
     'state' => [
         'draft' => 'Draft',
         'bcba_review' => 'In BCBA review',
