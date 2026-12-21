@@ -15,7 +15,7 @@ class RecordIpClearance extends Command
     protected $signature = 'items:ip-clearance
         {codes* : Item codes}
         {--by= : Email of the admin account that enters the decision}
-        {--decided-by= : Full name of who took the decision, as on the signed document (default: the account's name)}
+        {--decided-by= : Full name of who took the decision, as on the signed document (default: the account\'s name)}
         {--decision=cleared : cleared or not_cleared}
         {--reference= : Document or record the decision rests on (required)}
         {--note= : Optional note}

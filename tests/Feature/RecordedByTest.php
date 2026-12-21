@@ -132,10 +132,13 @@ class RecordedByTest extends TestCase
     {
         User::factory()->role(StaffRole::Admin)->create(['name' => 'Admin', 'email' => 'ops@example.com']);
 
-        $this->artisan('staff:list')
-            ->expectsOutputToContain('romulo@example.com')->expectsOutputToContain('Rômulo Oliveira')
-            ->expectsOutputToContain('no: decisions and entries are refused')->expectsOutputToContain('Read only')
-            ->assertSuccessful();
+        // One table row holds both the e-mail and the name, and expectsOutputToContain
+        // counts only one expectation per written line, so read the whole output.
+        $this->assertSame(0, Artisan::call('staff:list'));
+        $output = Artisan::output();
+        foreach (['romulo@example.com', 'Rômulo Oliveira', 'no: decisions and entries are refused', 'Read only'] as $text) {
+            $this->assertStringContainsString($text, $output);
+        }
     }
 
     /** The statement must fail; a savepoint keeps the test's transaction usable on Postgres. */
