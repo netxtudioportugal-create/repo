@@ -108,7 +108,7 @@ class PilotEvidence
                 'ip_clearance' => $i->currentIpClearance()?->decision ?? 'pending',
                 'key' => $i->getAttribute('key'),
                 'fairness' => ($f = $i->currentFairnessReview())
-                    ? "{$f->decision} (round {$f->round})".(($co = $i->fairnessCarryOver($f)) ? ", kept for master v{$co->to_master_version}: text unchanged, BCBA {$co->decided_on->toDateString()}".($co->reference ? ", {$co->reference}" : '').", recorded by ".($co->recorded_by_name ?? $co->loadMissing('recorderNotes')->recordedByFromNotes() ?? 'no named person') : '')
+                    ? "{$f->decision} (round {$f->round})".(($co = $i->fairnessCarryOver($f)) ? ", kept for master v{$co->to_master_version}: text unchanged, BCBA decision by {$co->decided_by}, {$co->decided_on->toDateString()}; signed form: ".($co->loadMissing('laterReference')->referenceText() ?? 'not cited')."; recorded by ".($co->recorded_by_name ?? $co->loadMissing('recorderNotes')->recordedByFromNotes() ?? 'no named person') : '')
                     : ($i->fairnessReviews->isEmpty() ? 'none' : 'needed: master changed'),
                 'stale' => $i->currentTranslations()->filter->isStale()->keys()->join(', '),
             ])->all(),
@@ -124,7 +124,8 @@ class PilotEvidence
                     'item' => $i->code,
                     'master_version' => $i->master_version,
                     'content_revision' => $i->version,
-                    'text_sha256' => $hash ? substr($hash, 0, 12) : null,
+                    'text_sha256' => $hash,
+                    'content_hash' => $i->content_hash,
                     'lock_note' => $notes === '' ? 'none' : (isset($m[1]) ? (str_starts_with((string) $hash, $m[1]) ? 'yes, hash matches text' : 'yes, hash DIFFERS from text') : 'yes, no hash in note'),
                     'bcba' => ($b = $i->bcbaApproval()) ? "approved {$b['approved_on']} ({$b['reference']})" : ($i->reviewState()['bcba']),
                     'content_hash_matches_text' => hash_equals((string) $i->content_hash, app(ItemImporter::class)->recomputedHash($i)) ? 'yes' : 'NO',

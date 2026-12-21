@@ -252,6 +252,15 @@ php artisan records:recorded-by ip-note 1-11 --recorded-by="..." --by=... --dry-
 php artisan records:recorded-by carry-over B-02-002 B-03-003 --recorded-by="..." --authorized-by="..." --by=... --dry-run
 ```
 
+#### Formulário assinado de carry-overs antigos
+
+Carry-overs gravados antes de existir a coluna `reference` (no staging, os de B-02-002 e B-03-003) não têm o formulário assinado na linha. A linha não se altera: o formulário cita-se ao lado, uma vez por carry-over, com quem o citou e quando, e a citação também não se altera nem se apaga. `pilot:evidence`, a exportação de PI e a página do item passam a mostrar "BCBA decision by …, data; signed form: … (cited later by …)". `pilot:evidence --english` mostra o `text_sha256` e o `content_hash` completos (64 caracteres).
+
+```bash
+php artisan items:carry-over-reference B-02-002 B-03-003 --reference="Flow_ExamPrep_B-02-002_B-03-003_Cited_Standards_Approve_and_Lock_SIGNED.pdf (Domain B card), signed 2026-12-17" --by=admin@exemplo.com --dry-run
+php artisan pilot:evidence --domain B --english
+```
+
 ### Retirar os itens de protótipo antes do piloto
 
 Os 10 itens do banco de protótipo (`database/data/items.json`, A-01 a E-02) ficam ao lado dos itens dos lotes; o B-01 testa o mesmo que o B-01-001 (MSWO). Antes do piloto, um admin retira-os:

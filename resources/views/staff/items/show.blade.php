@@ -203,7 +203,7 @@
                 @if ($f->coversCurrentMaster($item))
                     · on the current master
                 @elseif ($co = $item->fairnessCarryOver($f))
-                    · taken on master version {{ $co->from_master_version }}; kept for the current master (version {{ $co->to_master_version }}) with the text unchanged (text_sha256 {{ substr($co->text_sha256, 0, 12) }}): {{ $co->basis }}, {{ $co->decided_by }}, {{ $co->decided_on->toDateString() }}@if ($co->reference); {{ $co->reference }}@endif. Recorded by {{ $co->recorded_by_name ?? $co->recordedByFromNotes() ?? 'no named person (recorded before names were kept)' }}, {{ $co->created_at?->toDateString() }}. Not a new decision.
+                    · taken on master version {{ $co->from_master_version }}; kept for the current master (version {{ $co->to_master_version }}) with the text unchanged (text_sha256 {{ $co->text_sha256 }}): {{ $co->basis }}, {{ $co->decided_by }}, {{ $co->decided_on->toDateString() }}; signed form: {{ $co->referenceText() ?? 'not cited' }}. Recorded by {{ $co->recorded_by_name ?? $co->recordedByFromNotes() ?? 'no named person (recorded before names were kept)' }}, {{ $co->created_at?->toDateString() }}. Not a new decision.
                 @elseif ($f->master_version !== null)
                     · on master version {{ $f->master_version }}, revision {{ $f->item_version }} (earlier master; does not cover the current text)
                 @else

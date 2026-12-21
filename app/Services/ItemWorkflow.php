@@ -3,6 +3,8 @@
 namespace App\Services;
 
 use App\Enums\ItemStatus;
+use App\Models\CarryOverReference;
+use App\Models\DecisionCarryOver;
 use App\Models\IpClearance;
 use App\Models\Item;
 use App\Models\ItemStatusChange;
@@ -257,6 +259,44 @@ class ItemWorkflow
                     'recorded_by_name' => $recordedBy, 'authorized_by_name' => $authorizedBy, 'note' => $note,
                     'written_by' => $by->id, 'written_by_name' => $by->name,
                 ]);
+                $added++;
+            }
+
+            return $added;
+        });
+    }
+
+    /**
+     * Cites the signed form for carry-overs written before carry-overs kept a
+     * reference. The carry-over rows are not changed. Admin with a person's
+     * name; one citation per carry-over; all or none. A carry-over that has its
+     * own reference, or a citation already, is refused.
+     *
+     * @param  iterable<DecisionCarryOver>  $carryOvers
+     */
+    public function citeCarryOverReferences(iterable $carryOvers, User $by, string $reference): int
+    {
+        if ($by->isReadOnly() || ! $by->hasRole('admin')) {
+            throw new AuthorizationException('Only admin can cite the signed form of a carry-over.');
+        }
+        if (! $by->hasPersonalName()) {
+            throw ValidationException::withMessages(['name' => "The citation is recorded under the account name, and \"{$by->name}\" does not identify a person. Set your full name first (php artisan staff:name)."]);
+        }
+        $reference = trim($reference);
+        if ($reference === '' || mb_strlen($reference) > 500) {
+            throw ValidationException::withMessages(['reference' => 'Give the signed form (file name, where it is kept, date), under 500 characters.']);
+        }
+
+        return DB::transaction(function () use ($carryOvers, $by, $reference) {
+            $added = 0;
+            foreach ($carryOvers as $co) {
+                if ($co->reference) {
+                    throw ValidationException::withMessages(['reference' => "Carry-over {$co->id} already names its signed form on the row: {$co->reference}. Nothing was written."]);
+                }
+                if (CarryOverReference::where('decision_carry_over_id', $co->id)->exists()) {
+                    throw ValidationException::withMessages(['reference' => "Carry-over {$co->id} already has a cited signed form. A citation is final. Nothing was written."]);
+                }
+                CarryOverReference::create(['decision_carry_over_id' => $co->id, 'reference' => $reference, 'written_by' => $by->id, 'written_by_name' => $by->name]);
                 $added++;
             }
 

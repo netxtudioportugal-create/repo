@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Concerns\HasRecorderNotes;
 use App\Models\Concerns\ServerRecordTimes;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 use LogicException;
 
 /** A decision kept, on a BCBA decision, for a new master with unchanged candidate text. Never changed. */
@@ -30,6 +31,27 @@ class DecisionCarryOver extends Model
     protected static function booted(): void
     {
         static::updating(fn () => throw new LogicException('A carry-over record is never changed once written.'));
+    }
+
+    /** The signed form cited later, for a carry-over written before carry-overs kept a reference. */
+    public function laterReference(): HasOne
+    {
+        return $this->hasOne(CarryOverReference::class);
+    }
+
+    /**
+     * The signed form this carry-over rests on: its own reference, or the one
+     * cited later (the row itself is never changed). Null when none is cited.
+     * Needs laterReference loaded.
+     */
+    public function referenceText(): ?string
+    {
+        if ($this->reference) {
+            return $this->reference;
+        }
+        $later = $this->laterReference;
+
+        return $later ? "{$later->reference} (cited later by {$later->written_by_name}, ".$later->created_at?->utc()->format('Y-m-d').')' : null;
     }
 
     /** True while it covers the item's current master. */

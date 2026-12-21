@@ -51,7 +51,7 @@ class PilotEvidence extends Command
         $this->line('Keys: '.(collect($data['keys'])->map(fn ($n, $k) => "{$k}{$n}")->join(' ') ?: 'none'));
 
         if ($this->option('english')) {
-            $this->table(['Item', 'master_version', 'Content revision', 'text_sha256', 'English lock note', 'BCBA content review', 'content_hash matches text', 'Source record revisions'], $data['english']);
+            $this->table(['Item', 'master_version', 'Content revision', 'text_sha256', 'content_hash', 'English lock note', 'BCBA content review', 'content_hash matches text', 'Source record revisions'], $data['english']);
         }
 
         if ($this->option('records')) {
