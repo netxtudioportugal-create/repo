@@ -143,8 +143,8 @@ class DomainDImportTest extends TestCase
             'D-01-001' => 'Domain D Batch 1 Final Lock, signed 2026-12-11',
             'D-02-001' => 'Flow_ExamPrep_DomainD_D02_D07_Approve_and_Lock, signed 2026-12-12',
             'D-03-001' => 'Domain D Batch 1 Final Lock, signed 2026-12-11',
-            'D-04-001' => 'approve-and-lock form for D-02 v1.1, D-04 v1.4, D-05 v1.2, D-07 v1.5, signed 2026-12-11',
-            'D-05-001' => 'approve-and-lock form for D-02 v1.1, D-04 v1.4, D-05 v1.2, D-07 v1.5, signed 2026-12-11',
+            'D-04-001' => 'Flow_ExamPrep_DomainD_D02_D04_D05_Approve_and_Lock_FILLABLE.pdf, signed 2026-12-11',
+            'D-05-001' => 'Flow_ExamPrep_DomainD_D02_D04_D05_Approve_and_Lock_FILLABLE.pdf, signed 2026-12-11',
             'D-06-001' => 'Domain D Batch 1 Final Lock, signed 2026-12-11',
             'D-07-001' => 'Flow_ExamPrep_DomainD_D02_D07_Approve_and_Lock, signed 2026-12-12',
         ];

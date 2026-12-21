@@ -3,7 +3,7 @@
   "batch": "domain-d",
   "phase": 1,
   "step": 2,
-  "contains": "7 English masters (D-01-001 to D-07-001), 28 options, keys A2 B2 C2 D1. Each must give its approved full_record_v1 fingerprint (checked on import) and its text_sha256.",
+  "contains": "7 English masters (D-01-001 to D-07-001), 28 options, keys A2 B2 C2 D1. Each must give its approved full_record_v1 fingerprint (checked on import) and its text_sha256. Lock notes of D-04 and D-05 cite the signed form by its file name (correction of 2026-12-21).",
   "masters": [
     {
       "item_code": "D-01-001",
@@ -173,7 +173,7 @@
       "requires_reverification": false,
       "cadence_months": null,
       "status": "draft",
-      "language_notes": "English master v1.4 LOCKED 2026-12-11 (approve-and-lock form for D-02 v1.1, D-04 v1.4, D-05 v1.2, D-07 v1.5, signed 2026-12-11); approved_fingerprint (full_record_v1) ea1253a27fa1052726a583a99634c75028daad019ad17d99f83135150c1d6f3b; text_sha256 a215e83039be (stem, options, rationales; a text check, not the item fingerprint)",
+      "language_notes": "English master v1.4 LOCKED 2026-12-11 (Flow_ExamPrep_DomainD_D02_D04_D05_Approve_and_Lock_FILLABLE.pdf, signed 2026-12-11); approved_fingerprint (full_record_v1) ea1253a27fa1052726a583a99634c75028daad019ad17d99f83135150c1d6f3b; text_sha256 a215e83039be (stem, options, rationales; a text check, not the item fingerprint)",
       "stem": "Carlos's supervisor interpreted the assessment data as indicating that throwing materials during tabletop work is maintained by escape. Plan rules: If a thrown object hits a person, the RBT follows the safety step. If no one is hit, the RBT keeps the task available and repeats the instruction. If Carlos hands over his break card, he gets a 1-minute break, at any time. What happens: Carlos throws a pencil onto the floor. No one is hit, and Carlos does not hand over his break card. What should the RBT do next?",
       "options": {
         "A": {
@@ -224,7 +224,7 @@
       "requires_reverification": false,
       "cadence_months": null,
       "status": "draft",
-      "language_notes": "English master v1.2 LOCKED 2026-12-11 (approve-and-lock form for D-02 v1.1, D-04 v1.4, D-05 v1.2, D-07 v1.5, signed 2026-12-11); approved_fingerprint (full_record_v1) 7bf8029d487010b4a62992ba1c5c39bdc4c4685d21b2408f6fe05fd1533f3db7; text_sha256 8e57af02ded5 (stem, options, rationales; a text check, not the item fingerprint); rule source: RBT Ethics Code (2.0), §2.05; review trigger: revision or replacement of the cited standard",
+      "language_notes": "English master v1.2 LOCKED 2026-12-11 (Flow_ExamPrep_DomainD_D02_D04_D05_Approve_and_Lock_FILLABLE.pdf, signed 2026-12-11); approved_fingerprint (full_record_v1) 7bf8029d487010b4a62992ba1c5c39bdc4c4685d21b2408f6fe05fd1533f3db7; text_sha256 8e57af02ded5 (stem, options, rationales; a text check, not the item fingerprint); rule source: RBT Ethics Code (2.0), §2.05; review trigger: revision or replacement of the cited standard",
       "stem": "Dana's documented plan includes nonexclusion time-out for grabbing a classmate's materials, and her supervisor verified the RBT's competence. Plan rules: During time-out, Dana stays seated and cannot earn tokens. Time-out lasts 2 minutes. If grabbing occurs in the last 10 seconds, time-out continues until 10 seconds pass without grabbing. The maximum is 4 minutes. What happens: Time-out starts at 2:00:00. Dana grabs a classmate's pencil at 2:01:55. She does not grab again. When should time-out end?",
       "options": {
         "A": {
