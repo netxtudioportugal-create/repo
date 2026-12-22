@@ -176,14 +176,47 @@ class DomainDImportTest extends TestCase
         app(\App\Services\FairnessDecisions::class)->record($this->pilotStep(5, 'domain-d')['fairness']);
     }
 
-    public function test_the_format_correction_is_a_dry_run_until_the_bcba_decision_is_in_the_file(): void
+    public function test_the_signed_format_correction_runs_after_its_dry_run(): void
     {
         $this->importOldFormat();
         \App\Models\User::factory()->role(\App\Enums\StaffRole::Admin)->create(['name' => 'Ana Costa', 'email' => 'ana.costa@example.com']);
+        $form = 'Flow_ExamPrep_DomainD_D05_D07_Source_Standard_Format_Approve_SIGNED.pdf';
 
         $this->artisan('pilot:import', ['--batch' => 'domain-d-format-v1', '--step' => 1, '--dry-run' => true, '--by' => 'ana.costa@example.com'])
-            ->expectsOutputToContain('D-05-001: master_version 1 → 2')->expectsOutputToContain('dry run only')->assertSuccessful();
-        $this->artisan('pilot:import', ['--batch' => 'domain-d-format-v1', '--step' => 1, '--by' => 'ana.costa@example.com'])->assertFailed();
+            ->expectsOutputToContain('D-05-001: master_version 1 → 2')->doesntExpectOutputToContain('dry run only')->assertSuccessful();
+        $this->assertSame('RBT Ethics Code (2.0) 2.05', Item::where('code', 'D-05-001')->value('source_ref'));
+
+        $this->artisan('pilot:import', ['--batch' => 'domain-d-format-v1', '--step' => 1, '--by' => 'ana.costa@example.com'])->assertSuccessful();
+
+        foreach (['D-05-001' => '2.05', 'D-07-001' => '2.07'] as $code => $standard) {
+            $item = Item::where('code', $code)->with('carryOvers')->sole();
+            $this->assertSame([$standard, 2], [$item->source_ref, $item->master_version]);
+            $carry = $item->carryOvers->where('to_master_version', 2)->first();
+            $this->assertSame(["{$form}, signed 2026-12-22", 'Americo Silva, MS, BCBA, IBA', 'Ana Costa'],
+                [$carry->reference, $carry->decided_by, $carry->recorded_by_name]);
+        }
+
+        // A second run finds nothing to correct.
+        $this->artisan('pilot:import', ['--batch' => 'domain-d-format-v1', '--step' => 1, '--by' => 'ana.costa@example.com'])->assertSuccessful();
+        $this->assertSame(2, Item::where('code', 'D-05-001')->value('master_version'));
+    }
+
+    public function test_a_pending_bcba_decision_allows_a_dry_run_only(): void
+    {
+        $this->importOldFormat();
+        $file = $this->pilotStep(1, 'domain-d-format-v1')['master_source_corrections'];
+        foreach ($file['corrections'] as &$row) {
+            $row['approval_pending'] = true;
+            $row['approved_on'] = null;
+        }
+        unset($row);
+
+        try {
+            app(\App\Services\MasterSourceCorrections::class)->apply($file);
+            $this->fail('A pending BCBA decision must not be written.');
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            $this->assertStringContainsString('approval_pending', json_encode($e->errors()));
+        }
         $this->assertSame('RBT Ethics Code (2.0) 2.05', Item::where('code', 'D-05-001')->value('source_ref'));
     }
 
@@ -191,10 +224,6 @@ class DomainDImportTest extends TestCase
     {
         $this->importOldFormat();
         $file = $this->pilotStep(1, 'domain-d-format-v1')['master_source_corrections'];
-        foreach ($file['corrections'] as &$row) {
-            unset($row['approval_pending']);
-            $row['approved_on'] = '2026-12-22';
-        }
         $text = Item::where('code', 'D-05-001')->with('translations')->sole()->textSha256();
 
         app(\App\Services\MasterSourceCorrections::class)->apply($file);
