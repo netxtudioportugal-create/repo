@@ -3,7 +3,7 @@
   "batch": "domain-d",
   "phase": 1,
   "step": 2,
-  "contains": "7 English masters (D-01-001 to D-07-001), 28 options, keys A2 B2 C2 D1. Each must give its approved full_record_v1 fingerprint (checked on import) and its text_sha256. Lock notes of D-04 and D-05 (correction of 2026-12-21) D-01, D-03, D-06, D-02 and D-07 (corrections of 2026-12-22) cite the signed form by its file name.",
+  "contains": "7 English masters (D-01-001 to D-07-001), 28 options, keys A2 B2 C2 D1. Each must give its approved full_record_v1 fingerprint (checked on import) and its text_sha256. Lock notes of D-04 and D-05 (correction of 2026-12-21) and of D-01, D-02, D-03, D-06 and D-07 (corrections of 2026-12-22) cite the signed form by its file name.",
   "masters": [
     {
       "item_code": "D-01-001",
