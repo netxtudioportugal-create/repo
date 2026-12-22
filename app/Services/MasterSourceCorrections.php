@@ -230,6 +230,7 @@ class MasterSourceCorrections
                     $line['master_version'] = "{$old['master_version']} → {$item->master_version}";
                     $line['content_revision'] = "{$old['version']} → {$item->version}";
                     $line['content_hash'] = substr($old['content_hash'], 0, 12).' → '.substr($item->content_hash, 0, 12);
+                    $line['content_hash_full'] = ['old' => $old['content_hash'], 'new' => $item->content_hash];
                     $fresh = $item->fresh(['translations']);
                     $line['text_sha256_after'] = $fresh->textSha256();
                     if ($line['text_sha256_after'] !== $text) {

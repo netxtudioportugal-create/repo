@@ -119,7 +119,10 @@ class PilotImport extends Command
             if (! empty($line['pending'])) {
                 $this->warn('  BCBA decision pending in the file: dry run only.');
             }
-            $this->line('  text_sha256 '.$line['text_sha256'].($line['text_sha256_after'] === $line['text_sha256'] ? ' (unchanged)' : ' CHANGED'));
+            $this->line('  content_hash before '.$line['content_hash_full']['old']);
+            $this->line('  content_hash after  '.$line['content_hash_full']['new']);
+            $this->line('  text_sha256 before  '.$line['text_sha256']);
+            $this->line('  text_sha256 after   '.$line['text_sha256_after'].($line['text_sha256_after'] === $line['text_sha256'] ? ' (unchanged)' : ' CHANGED'));
             $this->table(['Field', 'Now', 'After'], collect($line['fields'] + ['lock note' => $line['lock_note']])
                 ->map(fn ($f, $k) => [$k, $f['old'] ?? '(blank)', $f['new']])->values()->all());
             $this->line('  fairness: '.($line['fairness'] ?? 'not carried over'));
