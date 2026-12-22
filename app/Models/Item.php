@@ -167,9 +167,13 @@ class Item extends Model
         // A recorded approval of this exact text comes first: it names who decided and who recorded it.
         $this->loadMissing('bcbaApprovals');
         $text = $this->textSha256();
-        if ($text && ($a = $this->bcbaApprovals->filter(fn (BcbaApproval $a) => hash_equals($a->text_sha256, $text))->last())) {
-            return ['label' => $a->english_version, 'approved_on' => $a->signed_on->toDateString(), 'reference' => "{$a->reference}, signed {$a->signed_on->toDateString()}",
-                'record' => $a->reference, 'signed_both' => false, 'signed_on' => $a->signed_on->toDateString(), 'parsed' => true,
+        $all = $text ? $this->bcbaApprovals->filter(fn (BcbaApproval $a) => hash_equals($a->text_sha256, $text))->values() : collect();
+        if ($a = $all->last()) {
+            // Several signed records may approve the same text (e.g. a review record and a later proposal form).
+            $records = $all->pluck('reference')->unique()->join(' and ');
+
+            return ['label' => $a->english_version, 'approved_on' => $a->signed_on->toDateString(), 'reference' => "{$records}, signed {$a->signed_on->toDateString()}",
+                'record' => $records, 'signed_both' => false, 'signed_on' => $a->signed_on->toDateString(), 'parsed' => true,
                 'decided_by' => $a->decided_by, 'recorded_by' => $a->recorded_by_name, 'recorded_on' => $a->created_at?->utc()->toDateString(), 'explicit' => true];
         }
 

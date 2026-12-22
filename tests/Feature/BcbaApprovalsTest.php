@@ -90,4 +90,20 @@ class BcbaApprovalsTest extends TestCase
         $en->update(['rationale' => $en->rationale.' Changed.']);
         $this->assertFalse($this->item('D-05-001')->bcbaApproval()['explicit'] ?? false, 'a changed text is not covered');
     }
+
+    public function test_domain_f_approvals_from_the_four_signed_records(): void
+    {
+        $this->seedBank();
+        User::factory()->role(StaffRole::Admin)->create(['name' => 'Rômulo Oliveira', 'email' => 'romulo@example.com']);
+
+        $this->artisan('pilot:import', ['--batch' => 'bcba-approvals-v1', '--step' => 2, '--by' => 'romulo@example.com'])->assertSuccessful();
+
+        $this->assertSame(15, BcbaApproval::count());
+        $this->assertSame(2, BcbaApproval::whereHas('item', fn ($q) => $q->where('code', 'F-10-001'))->count());
+        $f02 = $this->item('F-02-001')->bcbaApproval();
+        $this->assertSame([true, 'v4', 'Flow_ExamPrep_DomainF_Rationale_and_Source_Signoff_v2_SIGNED.pdf', 'Americo Silva, MS, BCBA, IBA'],
+            [$f02['explicit'], $f02['label'], $f02['record'], $f02['decided_by']]);
+        $this->assertSame('Flow_ExamPrep_DomainF_Signoff_v2_Addendum1_F-08-003_v3.pdf', $this->item('F-08-003')->bcbaApproval()['record']);
+        $this->assertSame('Flow_ExamPrep_BCBA_Review_Record_2026-10-29__SIGNED.pdf and Flow_ExamPrep_Option_Length_Proposals_4_Items__SIGNED.pdf', $this->item('F-10-001')->bcbaApproval()['record']);
+    }
 }

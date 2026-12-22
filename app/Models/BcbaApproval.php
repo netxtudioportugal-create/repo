@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Models\Concerns\ServerRecordTimes;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use LogicException;
 
 /**
@@ -35,5 +36,10 @@ class BcbaApproval extends Model
             }
         });
         static::deleting(fn (self $a) => throw new LogicException("BcbaApproval {$a->getKey()}: an approval record cannot be deleted."));
+    }
+
+    public function item(): BelongsTo
+    {
+        return $this->belongsTo(Item::class);
     }
 }
