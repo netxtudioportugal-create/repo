@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Rules\PersonalName;
 use App\Enums\ItemStatus;
 use App\Enums\LanguageStatus;
 use App\Models\Domain;
@@ -406,7 +407,7 @@ class ItemImporter
             'languages.*.version' => ['required', 'integer', 'min:1'],
             'languages.*.source_master_version' => ['required', 'integer', 'min:1'],
             'languages.*.language_status' => ['required', 'in:'.implode(',', LanguageStatus::settable())],
-            'languages.*.language_reviewer' => ['nullable', 'string', 'max:255', 'required_if:languages.*.language_status,approved'],
+            'languages.*.language_reviewer' => ['nullable', 'string', 'max:255', 'required_if:languages.*.language_status,approved', new PersonalName],
             'languages.*.language_reviewed_on' => ['nullable', 'date_format:Y-m-d', 'required_if:languages.*.language_status,approved'],
             'languages.*.language_notes' => ['nullable', 'string'],
             // Blank stem and option texts: rationale-only record (Mirror Mode), checked below.

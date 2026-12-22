@@ -42,6 +42,9 @@ class CreateStaffUser extends Command
 
         $user = User::updateOrCreate(['email' => $data['email']], $data);
         $this->info("Staff account ready: {$user->email} ({$user->role->value})");
+        if (! $user->hasPersonalName() && ! $user->isReadOnly()) {
+            $this->warn("\"{$user->name}\" does not identify a person: this account cannot decide, review, change a status or export until it has a full name (php artisan staff:name {$user->email} \"First Last\").");
+        }
 
         if (isset($generated)) {
             $this->warn('Password (shown once, store it in a password manager): '.$generated);

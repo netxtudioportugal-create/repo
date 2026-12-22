@@ -213,8 +213,8 @@ Cada decisão fica ligada ao master atual (como a equidade) e nunca é alterada:
 **Exportação para a revisão de PI** (deixa de fora os itens retirados). Um admin usa o botão "Download CSV" no bloco "Export for IP review" da lista de itens (`/staff/items`), escolhendo os domínios; os outros papéis não veem o botão e recebem 403. Cada exportação, pelo botão ou pelo comando, fica registada em `ip_review_exports` (quem, quando, domínios, n.º de itens, sha256 do ficheiro) e as 5 últimas aparecem por baixo do botão. Pela linha de comandos:
 
 ```bash
-php artisan items:export-ip                       # escreve storage/app/exports/ip-review-<data>.csv (F, A, B, C)
-php artisan items:export-ip --stdout > ip.csv      # ou imprime o CSV
+php artisan items:export-ip --by=admin@exemplo.com  # escreve storage/app/exports/ip-review-<data>.csv (F, A, B, C)
+php artisan items:export-ip --by=admin@exemplo.com --stdout > ip.csv  # ou imprime o CSV
 ```
 
 Uma linha por item: texto inglês (pergunta, opções, chave, explicações), fontes, estado de equidade e de PI no master atual e dois hashes. `content_hash` é o hash que o staging guarda e ao qual as decisões de PI e equidade ficam ligadas; o comando confirma que bate com o texto guardado. `text_sha256` é o sha256 da pergunta, das 4 opções e das 4 explicações, uma por linha, e pode ser recalculado por quem recebe o ficheiro (no Domínio C é o "content hash" das notas do ficheiro de importação).
@@ -252,6 +252,17 @@ php artisan records:recorded-by ip-note 1-11 --recorded-by="..." --by=... --dry-
 php artisan records:recorded-by carry-over B-02-002 B-03-003 --recorded-by="..." --authorized-by="..." --by=... --dry-run
 ```
 
+
+#### Só nomes de pessoas nos registos novos
+
+Nenhum registo novo guarda "Admin", um papel ou "console". Um nome conta como nome de pessoa quando tem pelo menos duas palavras, não é um e-mail e não contém uma palavra de papel em inglês ou português (admin, administrador, reviewer, revisor, equidade, leitor, test, teste, staff, user, console, …). Credenciais depois do nome ("Americo Silva, MS, BCBA, IBA") são aceites. A regra vale para:
+
+- decisões e anulações de PI, notas de correção, notas de registo, citações de carry-overs (já valia);
+- mudanças de estado (avançar, aprovar, voltar a rascunho, retirar, libertar) e revisões de idioma: a conta tem de ter nome de pessoa;
+- exportação de PI: `items:export-ip` exige `--by=<e-mail>` de um admin com nome de pessoa (antes gravava `console`);
+- ficheiros importados: `signed_by` (equidade), `approved_by` (correções do master, terminologia), `reviewer` (terminologia) e `language_reviewer` (itens e correções de idioma).
+
+Contas com nome de papel (por exemplo "Revisor BCBA") ficam bloqueadas até terem o nome da pessoa: `php artisan staff:name <e-mail> "Nome Apelido"`. `php artisan staff:list` mostra quais. `records:recorded-by` recusa uma segunda nota de registo no mesmo registo, a não ser com `--additional`.
 #### Formulário assinado de carry-overs antigos
 
 Carry-overs gravados antes de existir a coluna `reference` (no staging, os de B-02-002 e B-03-003) não têm o formulário assinado na linha. A linha não se altera: o formulário cita-se ao lado, uma vez por carry-over, com quem o citou e quando, e a citação também não se altera nem se apaga. `pilot:evidence`, a exportação de PI e a página do item passam a mostrar "BCBA decision by …, data; signed form: … (cited later by …)". `pilot:evidence --english` mostra o `text_sha256` e o `content_hash` completos (64 caracteres).

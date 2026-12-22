@@ -20,6 +20,9 @@ class LanguageReview
         if (! $by->hasRole(StaffRole::LanguageReviewer->value)) {
             throw new AuthorizationException('Only a language reviewer can take this step.');
         }
+        if (! $by->hasPersonalName()) {
+            throw ValidationException::withMessages(['name' => "The review is recorded under the account name, and \"{$by->name}\" does not identify a person. Set your full name first (php artisan staff:name)."]);
+        }
 
         $item = $record->loadMissing('item.translations')->item;
         $current = $item->currentTranslations()->get($record->locale);

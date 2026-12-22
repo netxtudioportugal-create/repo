@@ -249,6 +249,8 @@ class MasterSourceCorrections
             }
             if (empty($row['lock_note']) || empty($row['approval']) || empty($row['approved_by']) || empty($row['approved_on'])) {
                 $errors[$where][] = 'Each row needs lock_note, approval, approved_by and approved_on.';
+            } elseif (! User::isPersonalName((string) $row['approved_by'])) {
+                $errors[$where][] = "approved_by \"{$row['approved_by']}\" does not identify a person: give the full name of who approved it.";
             }
             if ((($row['carry_over']['fairness'] ?? false) || ($row['carry_over']['translations'] ?? false)) && empty($row['carry_over']['basis'])) {
                 $errors[$where][] = 'A carry-over needs its basis (the BCBA decision).';

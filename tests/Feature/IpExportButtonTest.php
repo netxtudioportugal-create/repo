@@ -20,7 +20,7 @@ class IpExportButtonTest extends TestCase
     public function test_admin_sees_the_button_and_downloads_the_43_items(): void
     {
         $this->seedInUse();
-        $admin = User::factory()->role(StaffRole::Admin)->create(['name' => 'Rômulo']);
+        $admin = User::factory()->role(StaffRole::Admin)->create(['name' => 'Rômulo Oliveira']);
 
         $this->actingAs($admin)->get(route('staff.items.index'))->assertSee('Export for IP review')->assertSee('Download CSV');
 
@@ -38,8 +38,8 @@ class IpExportButtonTest extends TestCase
         $this->assertSame(43, collect($lines)->filter(fn ($l) => preg_match('/^[FABC]-\d\d-\d{3}/', $l[0] ?? ''))->count());
 
         $log = DB::table('ip_review_exports')->sole();
-        $this->assertSame(['Rômulo', 'web', 'F,A,B,C', 43, hash('sha256', $csv)], [$log->exported_by, $log->channel, $log->domains, (int) $log->item_count, $log->file_sha256]);
-        $this->actingAs($admin)->get(route('staff.items.index'))->assertSee('Rômulo (web), F,A,B,C, 43 items');
+        $this->assertSame(['Rômulo Oliveira', 'web', 'F,A,B,C', 43, hash('sha256', $csv)], [$log->exported_by, $log->channel, $log->domains, (int) $log->item_count, $log->file_sha256]);
+        $this->actingAs($admin)->get(route('staff.items.index'))->assertSee('Rômulo Oliveira (web), F,A,B,C, 43 items');
     }
 
     public function test_only_admin_can_export(): void

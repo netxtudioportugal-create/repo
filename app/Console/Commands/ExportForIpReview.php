@@ -2,8 +2,10 @@
 
 namespace App\Console\Commands;
 
+use App\Models\User;
 use App\Services\IpReviewExport;
 use Illuminate\Console\Command;
+use Illuminate\Validation\ValidationException;
 
 /** Console version of the admin "Export for IP review" button. Read only on items; the export itself is logged. */
 class ExportForIpReview extends Command
@@ -11,13 +13,26 @@ class ExportForIpReview extends Command
     protected $signature = 'items:export-ip
         {--domains=F,A,B,C : Domains to export, comma separated}
         {--path= : CSV file to write (default: storage/app/exports/<file name>)}
-        {--stdout : Print the CSV instead of writing a file}';
+        {--stdout : Print the CSV instead of writing a file}
+        {--by= : Email of the admin account exporting (required; the export is logged under its name)}';
 
     protected $description = 'Export the items in use (not retired) for IP review, with the staging content hash and a recomputable text hash per item.';
 
     public function handle(IpReviewExport $export): int
     {
-        $result = $export->build(explode(',', (string) $this->option('domains')));
+        $admin = User::where('email', (string) $this->option('by'))->first();
+        if (! $admin) {
+            $this->error('Give the email of an admin account with --by=. Nothing was exported.');
+
+            return self::FAILURE;
+        }
+        try {
+            $result = $export->build(explode(',', (string) $this->option('domains')), $admin);
+        } catch (ValidationException $e) {
+            $this->error(implode(' ', $e->validator->errors()->all()));
+
+            return self::FAILURE;
+        }
 
         if ($this->option('stdout')) {
             $this->getOutput()->write($result['csv']);

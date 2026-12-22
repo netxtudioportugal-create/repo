@@ -310,6 +310,9 @@ class LanguageCorrections
             if (($c['language_status'] ?? null) === 'approved' && (empty($c['language_reviewer']) || empty($c['language_reviewed_on']))) {
                 $errors[$where][] = 'An approval needs a reviewer and a date.';
             }
+            if (! empty($c['language_reviewer']) && ! \App\Models\User::isPersonalName((string) $c['language_reviewer'])) {
+                $errors[$where][] = "language_reviewer \"{$c['language_reviewer']}\" does not identify a person.";
+            }
         }
 
         $seen = [];
@@ -323,6 +326,9 @@ class LanguageCorrections
             }
             if (($s['language_status'] ?? null) === 'approved' && (empty($s['language_reviewer']) || empty($s['language_reviewed_on']))) {
                 $errors[$where][] = 'An approval needs a reviewer and a date.';
+            }
+            if (! empty($s['language_reviewer']) && ! \App\Models\User::isPersonalName((string) $s['language_reviewer'])) {
+                $errors[$where][] = "language_reviewer \"{$s['language_reviewer']}\" does not identify a person.";
             }
             $k = ($s['item_code'] ?? '').'|'.($s['locale'] ?? '');
             if (isset($seen[$k])) {

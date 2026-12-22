@@ -81,8 +81,9 @@ class LegacyContentHashTest extends TestCase
     {
         $this->stagingWithLegacyHash();
         LegacyContentHash::repair();
+        User::factory()->role(StaffRole::Admin)->create(['name' => 'Rômulo Oliveira', 'email' => 'exporter@example.com']);
         $path = storage_path('framework/testing/ip-export.csv');
 
-        $this->artisan('items:export-ip', ['--path' => $path])->expectsOutputToContain('content_hash matches the stored text for every item.')->assertSuccessful();
+        $this->artisan('items:export-ip', ['--path' => $path, '--by' => 'exporter@example.com'])->expectsOutputToContain('content_hash matches the stored text for every item.')->assertSuccessful();
     }
 }

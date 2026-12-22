@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Enums\ItemStatus;
 use App\Models\Item;
 use App\Models\User;
+use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\DB;
 
 /**
@@ -39,8 +40,11 @@ class IpReviewExport
      * @param  list<string>  $domains
      * @return array{csv: string, count: int, by_domain: array<string,int>, ip: array<string,int>, mismatch: list<string>, filename: string}
      */
-    public function build(array $domains, ?User $by = null, string $channel = 'console'): array
+    public function build(array $domains, User $by, string $channel = 'console'): array
     {
+        if (! $by->hasRole('admin') || ! $by->hasPersonalName()) {
+            throw ValidationException::withMessages(['by' => "The export is logged under the account name: give an admin account whose name identifies a person (this account: \"{$by->name}\"). Nothing was exported."]);
+        }
         $domains = array_values(array_intersect(self::DOMAINS, array_map(fn ($d) => strtoupper(trim($d)), $domains)));
         $order = array_flip($domains);
 
@@ -89,8 +93,8 @@ class IpReviewExport
         $content = stream_get_contents($csv);
 
         DB::table('ip_review_exports')->insert([
-            'user_id' => $by?->id,
-            'exported_by' => $by?->name ?? 'console',
+            'user_id' => $by->id,
+            'exported_by' => $by->name,
             'channel' => $channel,
             'domains' => implode(',', $domains),
             'item_count' => count($rows),

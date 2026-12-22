@@ -188,6 +188,8 @@ class FairnessDecisions
             if (empty($round['signed_by']) || empty($round['signed_on']) || empty($round['packet'])
                 || (! $decisionOnly && ($round['independence_confirmed'] ?? false) !== true)) {
                 $errors["rounds.{$r}"][] = 'Each round needs a signature, a date, the packet and the independence statement.';
+            } elseif (! \App\Models\User::isPersonalName((string) $round['signed_by'])) {
+                $errors["rounds.{$r}"][] = "signed_by \"{$round['signed_by']}\" does not identify a person: give the full name of who signed the packet.";
             } elseif (! self::isDate($round['signed_on'])) {
                 // The signed date (on the packet) is a calendar date, separate from the record time.
                 $errors["rounds.{$r}"][] = 'The signed date must be a real date written as YYYY-MM-DD.';

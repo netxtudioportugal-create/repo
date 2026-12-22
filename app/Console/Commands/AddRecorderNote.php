@@ -22,6 +22,7 @@ class AddRecorderNote extends Command
         {--authorized-by= : Full name of the person who authorized it, e.g. who decided}
         {--note= : Optional note, e.g. the document that authorizes it}
         {--by= : Email of the admin account writing the note}
+        {--additional : Add a note to records that already have one (on purpose only)}
         {--dry-run : Show the records without writing}';
 
     protected $description = 'Say who actually entered records made before "decided by" and "recorded by" were kept apart. The records are not changed; a recorder note is added next to them.';
@@ -93,7 +94,7 @@ class AddRecorderNote extends Command
         }
 
         try {
-            $added = $workflow->addRecorderNotes($records, $admin, (string) $this->option('recorded-by'), $this->option('authorized-by'), $this->option('note'));
+            $added = $workflow->addRecorderNotes($records, $admin, (string) $this->option('recorded-by'), $this->option('authorized-by'), $this->option('note'), (bool) $this->option('additional'));
         } catch (AuthorizationException|ValidationException $e) {
             $this->error('Nothing was written. '.($e instanceof ValidationException ? implode(' ', $e->validator->errors()->all()) : $e->getMessage()));
 

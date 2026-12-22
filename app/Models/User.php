@@ -50,6 +50,18 @@ class User extends Authenticatable
     }
 
     /**
+     * Words that name a role or a generic account, in English and Portuguese:
+     * a name holding one ("Admin", "Revisor BCBA", "Revisor de equidade",
+     * "Leitor", "Test User") does not identify a person. Credentials after a
+     * name ("Americo Silva, MS, BCBA, IBA") are fine.
+     */
+    public const ROLE_WORDS = [
+        'admin', 'administrator', 'administrador', 'administradora', 'staff', 'user', 'usuario', 'usuário', 'utilizador',
+        'test', 'teste', 'tester', 'testador', 'root', 'console', 'system', 'sistema', 'account', 'conta',
+        'reviewer', 'revisor', 'revisora', 'viewer', 'leitor', 'leitora', 'equidade', 'fairness', 'operator', 'operador',
+    ];
+
+    /**
      * True when the account name is a person's full name (at least two words,
      * not an e-mail address, not a role or generic word such as "Admin").
      * Decisions are recorded under this name, so it must identify the person.
@@ -63,13 +75,15 @@ class User extends Authenticatable
     public static function isPersonalName(string $name): bool
     {
         $name = trim($name);
-        $generic = ['admin', 'administrator', 'staff', 'user', 'test', 'tester', 'root', 'console', 'system', 'reviewer', 'viewer'];
-        foreach (\App\Enums\StaffRole::cases() as $role) {
-            $generic[] = str_replace('_', ' ', $role->value);
+        if ($name === '' || str_contains($name, '@') || preg_match_all('/\p{L}{2,}/u', $name, $words) < 2) {
+            return false;
+        }
+        foreach ($words[0] as $word) {
+            if (in_array(mb_strtolower($word), self::ROLE_WORDS, true)) {
+                return false;
+            }
         }
 
-        return ! str_contains($name, '@')
-            && ! in_array(mb_strtolower($name), $generic, true)
-            && preg_match_all('/\p{L}{2,}/u', $name) >= 2;
+        return true;
     }
 }

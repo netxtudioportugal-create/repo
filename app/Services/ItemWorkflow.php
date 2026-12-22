@@ -217,12 +217,14 @@ class ItemWorkflow
      * Adds a recorder note to records entered before "decided by" and "recorded
      * by" were kept apart: who actually entered each one and who authorized it.
      * The records are not changed. Admin with a person's name; all or none. A
-     * record that already has the same recorder note is left as it is.
+     * record that already has the same recorder note is left as it is. A record
+     * that already has a recorder note is refused unless $additional is true
+     * (a second note is deliberate, never a repeated run).
      *
      * @param  iterable<\Illuminate\Database\Eloquent\Model>  $records
      * @return int the number of notes added
      */
-    public function addRecorderNotes(iterable $records, User $by, string $recordedBy, ?string $authorizedBy = null, ?string $note = null): int
+    public function addRecorderNotes(iterable $records, User $by, string $recordedBy, ?string $authorizedBy = null, ?string $note = null, bool $additional = false): int
     {
         if ($by->isReadOnly() || ! $by->hasRole('admin')) {
             throw new AuthorizationException('Only admin can add a recorder note.');
@@ -243,7 +245,7 @@ class ItemWorkflow
             throw ValidationException::withMessages(['note' => 'Keep the note under 1000 characters.']);
         }
 
-        return DB::transaction(function () use ($records, $by, $recordedBy, $authorizedBy, $note) {
+        return DB::transaction(function () use ($records, $by, $recordedBy, $authorizedBy, $note, $additional) {
             $added = 0;
             foreach ($records as $record) {
                 if (! in_array($record->getTable(), RecorderNote::SUBJECTS, true)) {
@@ -253,6 +255,9 @@ class ItemWorkflow
                     ->where('recorded_by_name', $recordedBy)->where('authorized_by_name', $authorizedBy)->exists();
                 if ($same) {
                     continue;
+                }
+                if (! $additional && RecorderNote::where('subject_table', $record->getTable())->where('subject_id', $record->getKey())->exists()) {
+                    throw ValidationException::withMessages(['recorded_by' => "{$record->getTable()} {$record->getKey()} already has a recorder note. A second one is added only on purpose (--additional). Nothing was written."]);
                 }
                 RecorderNote::create([
                     'subject_table' => $record->getTable(), 'subject_id' => $record->getKey(),
@@ -306,6 +311,10 @@ class ItemWorkflow
 
     private function move(Item $item, ItemStatus $to, User $by, ?string $note): Item
     {
+        if (! $by->hasPersonalName()) {
+            throw ValidationException::withMessages(['name' => "Status changes are recorded under the account name, and \"{$by->name}\" does not identify a person. Set your full name first (php artisan staff:name)."]);
+        }
+
         return DB::transaction(function () use ($item, $to, $by, $note) {
             $from = $item->status;
             $item->update(['status' => $to]);

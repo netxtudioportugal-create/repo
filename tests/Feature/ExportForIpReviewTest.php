@@ -21,8 +21,9 @@ class ExportForIpReviewTest extends TestCase
 
     private function export(): array
     {
+        User::firstOrCreate(['email' => 'exporter@example.com'], ['name' => 'Rômulo Oliveira', 'role' => StaffRole::Admin, 'password' => 'not-used-in-tests']);
         $path = storage_path('framework/testing/ip-export.csv');
-        $this->artisan('items:export-ip', ['--path' => $path])->expectsOutputToContain('43 item(s) exported')->assertSuccessful();
+        $this->artisan('items:export-ip', ['--path' => $path, '--by' => 'exporter@example.com'])->expectsOutputToContain('43 item(s) exported')->assertSuccessful();
 
         return $this->rows($path);
     }
@@ -65,9 +66,10 @@ class ExportForIpReviewTest extends TestCase
     public function test_stdout_and_read_only(): void
     {
         $this->seedBank();
+        User::factory()->role(StaffRole::Admin)->create(['name' => 'Rômulo Oliveira', 'email' => 'exporter@example.com']);
         $before = \Illuminate\Support\Facades\DB::table('items')->orderBy('id')->get()->toJson();
 
-        $this->artisan('items:export-ip', ['--stdout' => true, '--domains' => 'C'])->expectsOutputToContain('item_code,domain')->assertSuccessful();
+        $this->artisan('items:export-ip', ['--stdout' => true, '--domains' => 'C', '--by' => 'exporter@example.com'])->expectsOutputToContain('item_code,domain')->assertSuccessful();
 
         $this->assertSame($before, \Illuminate\Support\Facades\DB::table('items')->orderBy('id')->get()->toJson());
     }
