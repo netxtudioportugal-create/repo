@@ -61,6 +61,9 @@ class CreateStaffUser extends Command
         if ($user->role === StaffRole::LanguageReviewer) {
             $this->info('Reviews: '.implode(', ', $user->fresh()->reviewLocales() ?? ['every language']).'.');
         }
+        if (! $user->fresh()->isActive()) {
+            $this->warn("This account is deactivated and still has no access. To give it back: php artisan staff:reactivate {$user->email} --by=... --reason=\"...\"");
+        }
         if (! $user->hasPersonalName() && ! $user->isReadOnly()) {
             $this->warn("\"{$user->name}\" does not identify a person: this account cannot decide, review, change a status or export until it has a full name (php artisan staff:name {$user->email} \"First Last\").");
         }

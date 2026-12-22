@@ -25,6 +25,7 @@ class User extends Authenticatable
             'password' => 'hashed',
             'role' => StaffRole::class,
             'review_locales' => 'array',
+            'deactivated_at' => 'datetime',
         ];
     }
 
@@ -34,12 +35,27 @@ class User extends Authenticatable
     }
 
     /**
+     * Has this account access? A deactivated account keeps its record and
+     * history but cannot sign in or act, from the screen or a command.
+     * A fresh model without the column set counts as active.
+     */
+    public function isActive(): bool
+    {
+        return ($this->getAttributes()['deactivated_at'] ?? null) === null;
+    }
+
+    public function accessChanges(): \Illuminate\Database\Eloquent\Relations\HasMany
+    {
+        return $this->hasMany(StaffAccessChange::class)->orderBy('id');
+    }
+
+    /**
      * May this account take review steps (send to review, send back to draft)?
      * Not read-only accounts, and not ip_clearance accounts, which only record IP.
      */
     public function takesReviewSteps(): bool
     {
-        return ! $this->isReadOnly() && $this->role !== StaffRole::IpClearance;
+        return $this->isActive() && ! $this->isReadOnly() && $this->role !== StaffRole::IpClearance;
     }
 
     /**
@@ -72,11 +88,11 @@ class User extends Authenticatable
     /**
      * May this account take an action that needs $role (null: any acting staff
      * that takes review steps)?
-     * A read-only account can never act, whatever the role asked for.
+     * A read-only or deactivated account can never act, whatever the role asked for.
      */
     public function hasRole(?string $role): bool
     {
-        if ($this->isReadOnly()) {
+        if ($this->isReadOnly() || ! $this->isActive()) {
             return false;
         }
 

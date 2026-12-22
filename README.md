@@ -97,6 +97,14 @@ php artisan staff:create leitor@exemplo.com --name="Leitor" --role=viewer --gene
 php artisan staff:remove leitor@exemplo.com   # revoga o acesso e encerra as sessões
 ```
 
+Para tirar o acesso **sem apagar a conta nem o histórico**, desative-a. Uma conta desativada não entra, não age (no ecrã nem por comando) e perde as sessões abertas. Os registos, nomes e ligações ficam como estão. Cada desativação e reativação fica num registo que não se edita (`staff_access_changes`), com o motivo, quem a fez e quando, e o `staff:list` mostra o acesso de cada conta e esse registo. Só um admin ativo, com nome de pessoa, o faz, e nunca à própria conta.
+
+```bash
+php artisan staff:deactivate bcba@exemplo.com fairness@exemplo.com --by=admin.pessoal@exemplo.com --reason="..." --dry-run
+php artisan staff:deactivate bcba@exemplo.com fairness@exemplo.com --by=admin.pessoal@exemplo.com --reason="..."
+php artisan staff:reactivate fairness@exemplo.com --by=admin.pessoal@exemplo.com --reason="..."
+```
+
 O papel **`bcba_ip_reviewer`** é a conta individual de quem faz a revisão BCBA e também as decisões de IP (Americo Silva). Tem só essas duas permissões: o passo BCBA e registar, anular e anotar entradas de IP clearance. Não faz revisão de equidade nem de língua, nem exporta, liberta, retira ou corrige masters.
 
 ```bash

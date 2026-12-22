@@ -32,6 +32,7 @@ class CheckRecordTimes extends Command
         'fairness_reviews' => 'created_at',
         'ip_review_exports' => 'created_at',
         'ip_clearance_notes' => 'created_at',
+        'staff_access_changes' => 'created_at',
         'responses' => 'created_at',
         // session_items is left out: its ids are given when a session starts, and
         // items are answered later in any order, so its times do not follow ids.
