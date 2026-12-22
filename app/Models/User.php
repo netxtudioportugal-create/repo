@@ -46,7 +46,7 @@ class User extends Authenticatable
             return true;
         }
 
-        return $this->role === StaffRole::Admin || $this->role->value === $role;
+        return $this->role->covers($role);
     }
 
     /**

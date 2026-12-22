@@ -83,7 +83,7 @@ Cada passo de revisão exige um papel (`staff:create --role=...`):
 | De → para | Quem |
 |---|---|
 | draft → bcba_review | qualquer staff |
-| bcba_review → fairness_review | `bcba_reviewer` |
+| bcba_review → fairness_review | `bcba_reviewer` ou `bcba_ip_reviewer` |
 | fairness_review → approved | `fairness_reviewer` |
 | approved → released | `admin`, e só com `EXAMPREP_RELEASE_GATE_OPEN=true` (Gate 0) |
 | qualquer revisão → draft | revisor, com nota obrigatória |
@@ -95,6 +95,12 @@ Há também o papel **`viewer`** (só leitura): vê a lista de itens, estados, v
 ```bash
 php artisan staff:create leitor@exemplo.com --name="Leitor" --role=viewer --generate-password
 php artisan staff:remove leitor@exemplo.com   # revoga o acesso e encerra as sessões
+```
+
+O papel **`bcba_ip_reviewer`** é a conta individual de quem faz a revisão BCBA e também as decisões de IP (Americo Silva). Tem só essas duas permissões: o passo BCBA e registar, anular e anotar entradas de IP clearance. Não faz revisão de equidade nem de língua, nem exporta, liberta, retira ou corrige masters.
+
+```bash
+php artisan staff:create a.silva@exemplo.com --name="Americo Silva" --role=bcba_ip_reviewer --generate-password
 ```
 
 O revisor aprova a versão que leu: se o item mudar enquanto a página está aberta, a aprovação é recusada.
@@ -199,9 +205,9 @@ php artisan pilot:import --batch=ptbr-corrections-v1 --step=1
 - Nunca escreve nos masters en-US, nos registos uk-UA e ru-UA, nem na tabela de itens (chaves, ordem das opções, campos BCBA e de liberação). O comando confirma isso no fim.
 - Um status vindo deste ficheiro fica marcado (`status_source`) e uma reimportação de um passo anterior não o desfaz.
 
-### IP clearance (só admin)
+### IP clearance (admin ou bcba_ip_reviewer)
 
-Todos os itens nascem com `ip_clearance: pending`, e nenhuma importação o altera. Só um admin regista a decisão (`cleared` ou `not_cleared`), com a referência do documento em que se baseia, no botão da página do item ou em lote:
+Todos os itens nascem com `ip_clearance: pending`, e nenhuma importação o altera. Só um admin ou a conta `bcba_ip_reviewer` regista a decisão (`cleared` ou `not_cleared`), com a referência do documento em que se baseia, no botão da página do item ou em lote:
 
 ```bash
 php artisan items:ip-clearance F-01-001 A-01-001 B-01-001 ... --by=admin@exemplo.com --reference="..." --dry-run

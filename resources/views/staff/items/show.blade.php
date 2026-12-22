@@ -154,7 +154,7 @@
                         <br><span class="muted">Note {{ $n->id }} entered by {{ $n->recordedByFromNotes() }}. (The note is kept as written.)</span>
                     @endif
                 @endforeach
-                @if (! $c->isVoid() && $user->hasRole('admin') && ! $user->isReadOnly())
+                @if (! $c->isVoid() && $user->hasRole(\App\Enums\StaffRole::IP_CLEARANCE) && ! $user->isReadOnly())
                     <form method="POST" action="{{ route('staff.items.ip-clearance.void', [$item, $c->id]) }}" class="row">
                         @csrf
                         <input name="reason" required maxlength="500" placeholder="Why this entry is void (recorded in error)">
@@ -165,7 +165,7 @@
         @endforeach
         @if (! config('examprep.ip_authorization_signed'))
             <p class="small"><strong>Not open yet.</strong> IP decisions are entered only after the IP Clearance Authorization is signed, which follows the final export. Until then no IP decision is recorded.</p>
-        @elseif ($user->hasRole('admin') && ! $user->isReadOnly() && $item->status !== \App\Enums\ItemStatus::Retired)
+        @elseif ($user->hasRole(\App\Enums\StaffRole::IP_CLEARANCE) && ! $user->isReadOnly() && $item->status !== \App\Enums\ItemStatus::Retired)
             @if (! $user->hasPersonalName())
                 <p class="small"><strong>Your account name ("{{ $user->name }}") does not identify a person.</strong> IP decisions are recorded under the name of the person who takes them. Set your full name first.</p>
             @else
