@@ -10,10 +10,29 @@ use Database\Seeders\DatabaseSeeder;
 use Database\Seeders\TaxonomySeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\TestCase as BaseTestCase;
+use Illuminate\Support\Facades\DB;
 
 abstract class TestCase extends BaseTestCase
 {
-    use RefreshDatabase;
+    use RefreshDatabase {
+        refreshDatabase as private wipeAndMigrate;
+    }
+
+    /**
+     * Tests wipe the database they run on. They run only on an in-memory SQLite database,
+     * never on a server database (staging or production), whatever the environment says.
+     */
+    public function refreshDatabase(): void
+    {
+        $connection = DB::connection();
+        if (! app()->environment('testing') || $connection->getDriverName() !== 'sqlite' || $connection->getDatabaseName() !== ':memory:') {
+            fwrite(STDERR, PHP_EOL.'Tests stopped: they run only on an in-memory SQLite database (APP_ENV=testing). This one is '
+                .$connection->getDriverName().' "'.$connection->getDatabaseName().'" ('.app()->environment().'). Nothing was touched.'.PHP_EOL);
+            exit(1);
+        }
+
+        $this->wipeAndMigrate();
+    }
 
     protected function seedBank(): void
     {
