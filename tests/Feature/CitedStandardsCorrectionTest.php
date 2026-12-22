@@ -39,8 +39,10 @@ class CitedStandardsCorrectionTest extends TestCase
         $this->seedB();
         User::factory()->create(['role' => StaffRole::Admin, 'name' => 'Admin', 'email' => 'admin@example.com']);
 
+        $this->authorizeStep('b-cited-standards-v1', 1);
         $this->artisan('pilot:import', ['--batch' => 'b-cited-standards-v1', '--step' => 1])
             ->expectsOutputToContain('Import rejected')->assertFailed();
+        $this->authorizeStep('b-cited-standards-v1', 1);
         $this->artisan('pilot:import', ['--batch' => 'b-cited-standards-v1', '--step' => 1, '--by' => 'admin@example.com'])
             ->expectsOutputToContain('Import rejected')->assertFailed();
 
@@ -72,6 +74,7 @@ class CitedStandardsCorrectionTest extends TestCase
         $this->seedB();
         $text = collect(self::CODES)->mapWithKeys(fn ($c) => [$c => $this->item($c)->textSha256()]);
 
+        $this->authorizeStep('b-cited-standards-v1', 1);
         $this->artisan('pilot:import', ['--batch' => 'b-cited-standards-v1', '--step' => 1, '--by' => 'ana.costa@example.com'])->assertSuccessful();
 
         foreach (self::CODES as $code) {
@@ -101,6 +104,7 @@ class CitedStandardsCorrectionTest extends TestCase
         $this->assertSame(8, FairnessReview::count(), 'no new fairness decision');
 
         // Re-run: nothing to do.
+        $this->authorizeStep('b-cited-standards-v1', 1);
         $this->artisan('pilot:import', ['--batch' => 'b-cited-standards-v1', '--step' => 1, '--by' => 'ana.costa@example.com'])->expectsOutputToContain('already applied')->assertSuccessful();
         $this->assertSame(10, DecisionCarryOver::count());
     }

@@ -38,6 +38,7 @@ class CarryOverReferenceTest extends TestCase
         $fairness['rounds'][0]['decisions'] = array_values(array_filter($fairness['rounds'][0]['decisions'], fn ($d) => str_starts_with($d['item_code'], 'B-')));
         app(FairnessDecisions::class)->record($fairness);
         User::factory()->create(['role' => StaffRole::Admin, 'name' => 'Rômulo Oliveira', 'email' => 'romulo@example.com']);
+        $this->authorizeStep('b-cited-standards-v1', 1);
         $this->artisan('pilot:import', ['--batch' => 'b-cited-standards-v1', '--step' => 1, '--by' => 'romulo@example.com'])->assertSuccessful();
 
         DB::table('decision_carry_overs')->update(['reference' => null]);

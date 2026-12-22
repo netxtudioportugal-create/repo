@@ -36,6 +36,20 @@ abstract class TestCase extends BaseTestCase
         return $this->readJson(config("examprep.pilot.batches.{$batch}.path")."/step-{$step}.json");
     }
 
+    /** Serve a copy of a batch step that carries the written authorization of its dry run. */
+    protected function authorizeStep(string $batch, int $step, array $authorization = ['authorized_by' => 'Americo Silva, MS, BCBA, IBA', 'authorized_on' => '2026-12-23', 'reference' => 'Test authorization']): void
+    {
+        $dir = sys_get_temp_dir().'/pilot-'.$batch.'-'.uniqid();
+        mkdir($dir);
+        foreach (glob(config("examprep.pilot.batches.{$batch}.path").'/*.json') as $path) {
+            copy($path, $dir.'/'.basename($path));
+        }
+        $file = $this->pilotStep($step, $batch);
+        $file['write_authorization'] = $authorization;
+        file_put_contents("{$dir}/step-{$step}.json", json_encode($file, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
+        config(["examprep.pilot.batches.{$batch}.path" => $dir]);
+    }
+
     protected function importFile(array $file, bool $dryRun = false): array
     {
         return app(ItemImporter::class)->import($file, $dryRun);

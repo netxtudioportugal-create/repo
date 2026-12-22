@@ -186,7 +186,14 @@ class DomainDImportTest extends TestCase
             ->expectsOutputToContain('D-05-001: master_version 1 → 2')->doesntExpectOutputToContain('dry run only')->assertSuccessful();
         $this->assertSame('RBT Ethics Code (2.0) 2.05', Item::where('code', 'D-05-001')->value('source_ref'));
 
-        $this->artisan('pilot:import', ['--batch' => 'domain-d-format-v1', '--step' => 1, '--by' => 'ana.costa@example.com'])->assertSuccessful();
+        // Without the written authorization of the dry run, the real run writes nothing.
+        $this->artisan('pilot:import', ['--batch' => 'domain-d-format-v1', '--step' => 1, '--by' => 'ana.costa@example.com'])
+            ->expectsOutputToContain('Not written: this step needs the written authorization')->assertFailed();
+        $this->assertSame('RBT Ethics Code (2.0) 2.05', Item::where('code', 'D-05-001')->value('source_ref'));
+
+        $this->authorizeStep('domain-d-format-v1', 1);
+        $this->artisan('pilot:import', ['--batch' => 'domain-d-format-v1', '--step' => 1, '--by' => 'ana.costa@example.com'])
+            ->expectsOutputToContain('real run authorized by Americo Silva, MS, BCBA, IBA, 2026-12-23')->assertSuccessful();
 
         foreach (['D-05-001' => '2.05', 'D-07-001' => '2.07'] as $code => $standard) {
             $item = Item::where('code', $code)->with('carryOvers')->sole();
@@ -196,7 +203,7 @@ class DomainDImportTest extends TestCase
                 [$carry->reference, $carry->decided_by, $carry->recorded_by_name]);
         }
 
-        // A second run finds nothing to correct.
+        // A second run finds nothing to correct, with or without the authorization.
         $this->artisan('pilot:import', ['--batch' => 'domain-d-format-v1', '--step' => 1, '--by' => 'ana.costa@example.com'])->assertSuccessful();
         $this->assertSame(2, Item::where('code', 'D-05-001')->value('master_version'));
     }

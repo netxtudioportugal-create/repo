@@ -44,6 +44,21 @@ class PilotImport extends Command
         $file = json_decode(file_get_contents("{$batch['path']}/step-{$step}.json"), true, flags: JSON_THROW_ON_ERROR);
         $this->info("{$batch['label']}. Phase {$file['phase']}, step {$step}: {$file['contains']}");
 
+        // Steps that record BCBA decisions or correct masters are written only after someone
+        // checked their dry run and authorized the real run in writing (write_authorization
+        // in the file). Without it the step runs as a dry run, and is refused if it would write.
+        $this->dry = (bool) $this->option('dry-run');
+        $guarded = isset($file['bcba_approvals']) || isset($file['master_source_corrections']);
+        $authorized = $guarded ? $this->writeAuthorization($file) : null;
+        $forced = $guarded && ! $this->dry && ! $authorized;
+        if ($forced) {
+            $this->dry = true;
+        }
+        if ($authorized) {
+            $file['source'] .= "; dry run checked and real run authorized by {$authorized}";
+        }
+        $this->writes = 0;
+
         try {
             match (true) {
                 isset($file['terminology']) => $this->terminology($terminology, $file['terminology']),
@@ -64,10 +79,21 @@ class PilotImport extends Command
             return self::FAILURE;
         }
 
-        if ($this->option('dry-run')) {
-            $this->warn('Dry run: nothing was written.');
+        if ($forced && $this->writes > 0) {
+            $this->error('Not written: this step needs the written authorization of its dry run (write_authorization in the file: authorized_by, authorized_on, reference). Nothing was written.');
+
+            return self::FAILURE;
+        }
+        if ($this->dry) {
+            $this->warn($forced ? 'Nothing to write: everything in this step is already recorded.' : 'Dry run: nothing was written.');
+            if ($guarded && ! $forced && ! $authorized) {
+                $this->warn('The real run needs the written authorization of this dry run in the file (write_authorization: authorized_by, authorized_on, reference).');
+            }
 
             return self::SUCCESS;
+        }
+        if ($authorized) {
+            $this->line("  real run authorized by {$authorized}");
         }
 
         return $this->call('pilot:evidence', ['--batch' => $name]
@@ -77,9 +103,25 @@ class PilotImport extends Command
             + (isset($file['source_revisions']) || isset($file['lock_notes']) || isset($file['master_source_corrections']) || ! empty($file['masters']) ? ['--english' => true] : []));
     }
 
+    private bool $dry = false;
+
+    private int $writes = 0;
+
+    /** "<name>, <date> (<reference>)" when the file carries a complete written authorization of its dry run. */
+    private function writeAuthorization(array $file): ?string
+    {
+        $a = $file['write_authorization'] ?? null;
+        if (! is_array($a) || empty($a['authorized_on']) || empty($a['reference']) || ! User::isPersonalName((string) ($a['authorized_by'] ?? ''))
+            || ! preg_match('/^\d{4}-\d{2}-\d{2}$/', (string) $a['authorized_on'])) {
+            return null;
+        }
+
+        return "{$a['authorized_by']}, {$a['authorized_on']} ({$a['reference']})";
+    }
+
     private function terminology(TerminologyImporter $importer, array $packages): void
     {
-        $report = $importer->import($packages, (bool) $this->option('dry-run'));
+        $report = $importer->import($packages, $this->dry);
 
         $byLocale = fn (array $ids) => collect($ids)->countBy(fn ($id) => explode('|', $id)[1]);
         $created = $byLocale($report['created']);
@@ -92,7 +134,7 @@ class PilotImport extends Command
 
     private function fairness(FairnessDecisions $service, array $data, string $source): void
     {
-        $report = $service->record($data, (bool) $this->option('dry-run'), $source);
+        $report = $service->record($data, $this->dry, $source);
 
         $this->table(['Fairness decisions', 'Count'], [
             ['Recorded now', count($report['recorded'])],
@@ -106,9 +148,10 @@ class PilotImport extends Command
     private function bcbaApprovals(BcbaApprovals $service, array $data, string $source): void
     {
         $recorder = User::where('email', (string) $this->option('by'))->first();
-        $report = $service->record($data, (bool) $this->option('dry-run'), $source, $recorder);
+        $report = $service->record($data, $this->dry, $source, $recorder);
 
-        $this->table(['BCBA approvals', 'Count'], [['Recorded now', count($report['recorded'])], ['Already recorded', count($report['unchanged'])]]);
+        $this->writes = count($report['recorded']);
+        $this->table(['BCBA approvals', 'Count'], [[$this->dry ? 'To record' : 'Recorded now', count($report['recorded'])], ['Already recorded', count($report['unchanged'])]]);
         foreach ($report['recorded'] as $line) {
             $this->line("  {$line}");
         }
@@ -124,7 +167,8 @@ class PilotImport extends Command
             throw ValidationException::withMessages(['by' => 'This step records carry-overs: give your admin account with --by=<email>; it must carry your full name.']);
         }
 
-        $report = $service->apply($data, (bool) $this->option('dry-run'), $source, $recorder);
+        $report = $service->apply($data, $this->dry, $source, $recorder);
+        $this->writes = count($report['items']);
         if ($recorder) {
             $this->line("  carry-overs recorded by {$recorder->name} ({$recorder->email})");
         }
@@ -164,7 +208,7 @@ class PilotImport extends Command
 
     private function sourceRevisions(SourceRevisions $service, array $data, string $source): void
     {
-        $report = $service->apply($data, (bool) $this->option('dry-run'), $source);
+        $report = $service->apply($data, $this->dry, $source);
 
         $this->table(['Source record revisions', 'Count'], [
             ['Recorded now', count($report['recorded'])],
@@ -180,7 +224,7 @@ class PilotImport extends Command
 
     private function lockNotes(EnglishLockNotes $service, array $data): void
     {
-        $report = $service->apply($data, (bool) $this->option('dry-run'));
+        $report = $service->apply($data, $this->dry);
 
         $this->table(['English lock notes', 'Count'], [
             ['Written now', count($report['written'])],
@@ -197,7 +241,7 @@ class PilotImport extends Command
 
     private function corrections(LanguageCorrections $service, array $data, string $source): void
     {
-        $report = $service->apply($data, (bool) $this->option('dry-run'), source: $source);
+        $report = $service->apply($data, $this->dry, source: $source);
 
         $this->table(['', 'Done', 'Already applied', 'Kept (set by a reviewer)'], [
             ['New versions (text changes)', count($report['versions']['created']), count($report['versions']['unchanged']), '-'],
@@ -216,7 +260,7 @@ class PilotImport extends Command
 
     private function items(ItemImporter $importer, array $file): void
     {
-        $report = $importer->import($file, (bool) $this->option('dry-run'));
+        $report = $importer->import($file, $this->dry);
 
         $this->table(['', 'Created', 'Updated', 'Unchanged', 'Skipped'], [
             ['Masters', ...array_map('count', array_values($report['masters']))],

@@ -45,6 +45,7 @@ class BcbaApprovalsTest extends TestCase
         $admin = $this->seedItems();
         $this->assertNull($this->item('B-02-002')->bcbaApproval(), 'the v3 note names no signed record or text hash');
 
+        $this->authorizeStep('bcba-approvals-v1', 1);
         $this->artisan('pilot:import', ['--batch' => 'bcba-approvals-v1', '--step' => 1, '--by' => 'romulo@example.com'])->assertSuccessful();
         $this->assertSame(9, BcbaApproval::count());
 
@@ -57,6 +58,7 @@ class BcbaApprovalsTest extends TestCase
             ->assertSee('decided by Americo Silva, MS, BCBA, IBA; recorded by Rômulo Oliveira', false);
 
         // Re-run: nothing new. A record is never changed.
+        $this->authorizeStep('bcba-approvals-v1', 1);
         $this->artisan('pilot:import', ['--batch' => 'bcba-approvals-v1', '--step' => 1, '--by' => 'romulo@example.com'])->assertSuccessful();
         $this->assertSame(9, BcbaApproval::count());
         $this->expectException(\Throwable::class);
@@ -96,6 +98,7 @@ class BcbaApprovalsTest extends TestCase
         $this->seedBank();
         User::factory()->role(StaffRole::Admin)->create(['name' => 'Rômulo Oliveira', 'email' => 'romulo@example.com']);
 
+        $this->authorizeStep('bcba-approvals-v1', 2);
         $this->artisan('pilot:import', ['--batch' => 'bcba-approvals-v1', '--step' => 2, '--by' => 'romulo@example.com'])->assertSuccessful();
 
         $this->assertSame(15, BcbaApproval::count());
@@ -105,5 +108,27 @@ class BcbaApprovalsTest extends TestCase
             [$f02['explicit'], $f02['label'], $f02['record'], $f02['decided_by']]);
         $this->assertSame('Flow_ExamPrep_DomainF_Signoff_v2_Addendum1_F-08-003_v3.pdf', $this->item('F-08-003')->bcbaApproval()['record']);
         $this->assertSame('Flow_ExamPrep_BCBA_Review_Record_2026-10-29__SIGNED.pdf and Flow_ExamPrep_Option_Length_Proposals_4_Items__SIGNED.pdf', $this->item('F-10-001')->bcbaApproval()['record']);
+    }
+
+    public function test_without_the_written_authorization_of_the_dry_run_nothing_is_recorded(): void
+    {
+        $this->seedBank();
+        User::factory()->role(StaffRole::Admin)->create(['name' => 'Rômulo Oliveira', 'email' => 'romulo@example.com']);
+
+        $this->artisan('pilot:import', ['--batch' => 'bcba-approvals-v1', '--step' => 2, '--dry-run' => true, '--by' => 'romulo@example.com'])
+            ->expectsOutputToContain('Dry run: nothing was written.')->expectsOutputToContain('The real run needs the written authorization')->assertSuccessful();
+        $this->artisan('pilot:import', ['--batch' => 'bcba-approvals-v1', '--step' => 2, '--by' => 'romulo@example.com'])
+            ->expectsOutputToContain('Not written')->assertFailed();
+        $this->assertSame(0, BcbaApproval::count());
+
+        // An authorization without a person's name does not count.
+        $this->authorizeStep('bcba-approvals-v1', 2, ['authorized_by' => 'Admin', 'authorized_on' => '2026-12-23', 'reference' => 'x']);
+        $this->artisan('pilot:import', ['--batch' => 'bcba-approvals-v1', '--step' => 2, '--by' => 'romulo@example.com'])->assertFailed();
+        $this->assertSame(0, BcbaApproval::count());
+
+        $this->authorizeStep('bcba-approvals-v1', 2);
+        $this->artisan('pilot:import', ['--batch' => 'bcba-approvals-v1', '--step' => 2, '--by' => 'romulo@example.com'])->assertSuccessful();
+        $this->assertSame(15, BcbaApproval::count());
+        $this->assertStringContainsString('real run authorized by Americo Silva, MS, BCBA, IBA, 2026-12-23', BcbaApproval::first()->recorded_from);
     }
 }
