@@ -50,6 +50,11 @@ class DatabaseSeeder extends Seeder
 
                 continue;
             }
+            if (isset($data['bcba_approvals'])) {
+                $this->command?->info(basename(dirname($file)).'/'.basename($file).': skipped, BCBA approvals are recorded by a named admin with pilot:import --by.');
+
+                continue;
+            }
             if (isset($data['master_source_corrections'])) {
                 $r = app(\App\Services\MasterSourceCorrections::class)->apply($data['master_source_corrections']);
                 $this->command?->info(sprintf('%s: %d masters corrected.', basename(dirname($file)).'/'.basename($file), count($r['items'])));

@@ -3,6 +3,7 @@
 namespace App\Console\Commands;
 
 use App\Models\User;
+use App\Services\BcbaApprovals;
 use App\Services\EnglishLockNotes;
 use App\Services\FairnessDecisions;
 use App\Services\ItemImporter;
@@ -47,6 +48,7 @@ class PilotImport extends Command
             match (true) {
                 isset($file['terminology']) => $this->terminology($terminology, $file['terminology']),
                 isset($file['fairness']) => $this->fairness(app(FairnessDecisions::class), $file['fairness'], "{$file['source']} (batch {$name}, step {$step})"),
+                isset($file['bcba_approvals']) => $this->bcbaApprovals(app(BcbaApprovals::class), $file['bcba_approvals'], "{$file['source']} (batch {$name}, step {$step})"),
                 isset($file['master_source_corrections']) => $this->masterSourceCorrections(app(MasterSourceCorrections::class), $file['master_source_corrections'], "{$file['source']} (batch {$name}, step {$step})"),
                 isset($file['source_revisions']) => $this->sourceRevisions(app(SourceRevisions::class), $file['source_revisions'], "{$file['source']} (batch {$name}, step {$step})"),
                 isset($file['lock_notes']) => $this->lockNotes(app(EnglishLockNotes::class), $file['lock_notes']),
@@ -71,6 +73,7 @@ class PilotImport extends Command
         return $this->call('pilot:evidence', ['--batch' => $name]
             + (isset($file['corrections']) || isset($file['languages']) ? ['--records' => true] : [])
             + (isset($file['master_source_corrections']) ? ['--records' => true] : [])
+            + (isset($file['bcba_approvals']) ? ['--english' => true] : [])
             + (isset($file['source_revisions']) || isset($file['lock_notes']) || isset($file['master_source_corrections']) || ! empty($file['masters']) ? ['--english' => true] : []));
     }
 
@@ -98,6 +101,18 @@ class PilotImport extends Command
         ]);
         $this->table(['Item', 'Last decision'], collect($report['final'])->map(fn ($d, $code) => [$code, $d])->values()->all());
         $this->line($report['untouched'] ? '  unchanged: items and language records (status, BCBA, release and language fields)' : '  CHANGED: items or language records');
+    }
+
+    private function bcbaApprovals(BcbaApprovals $service, array $data, string $source): void
+    {
+        $recorder = User::where('email', (string) $this->option('by'))->first();
+        $report = $service->record($data, (bool) $this->option('dry-run'), $source, $recorder);
+
+        $this->table(['BCBA approvals', 'Count'], [['Recorded now', count($report['recorded'])], ['Already recorded', count($report['unchanged'])]]);
+        foreach ($report['recorded'] as $line) {
+            $this->line("  {$line}");
+        }
+        $this->line($report['untouched'] ? '  unchanged: items, text, language records, fairness and IP' : '  CHANGED: items or decisions');
     }
 
     private function masterSourceCorrections(MasterSourceCorrections $service, array $data, string $source): void

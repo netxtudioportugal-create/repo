@@ -211,6 +211,15 @@ return [
                 'domain' => 'D',
                 'steps' => [1],
             ],
+            // BCBA content approvals as records: who decided (as on the signed form) and
+            // who recorded them (--by). Domain D and B-02-002/B-03-003 v3.1; F and C
+            // wait for their signed records.
+            'bcba-approvals-v1' => [
+                'label' => 'BCBA content approvals v1 (decided by, recorded by)',
+                'path' => database_path('data/bcba_approvals_v1'),
+                'domain' => null,
+                'steps' => [1],
+            ],
         ],
     ],
 

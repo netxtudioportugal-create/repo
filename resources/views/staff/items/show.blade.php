@@ -19,7 +19,9 @@
         @if ($item->source_ref) Source: {{ $item->authority_source ?? 'RBT Ethics Code (2.0)' }}, {{ $item->source_ref }}@if ($item->source_checked_on), checked {{ $item->source_checked_on->toDateString() }}@endif. @endif
         Keyed option: <span class="keyed">{{ $key }}</span>.
         @php $bcba = $item->bcbaApproval(); @endphp
-        BCBA content review: {{ $bcba ? "approved, English master {$bcba['label']}, {$bcba['approved_on']} ({$bcba['reference']}); the text hash in the note matches this text" : (in_array($item->status->value, ['draft', 'bcba_review'], true) ? 'pending (no signed record for this text)' : 'done') }}.
+        BCBA content review: {{ $bcba ? "approved, English {$bcba['label']}, {$bcba['approved_on']} ({$bcba['reference']}); "
+            .($bcba['explicit'] ? "decided by {$bcba['decided_by']}; recorded by {$bcba['recorded_by']}, {$bcba['recorded_on']}; approved text_sha256 is this text" : 'decided by: not recorded (read from the lock note; the text hash in the note matches this text)')
+            : (in_array($item->status->value, ['draft', 'bcba_review'], true) ? 'pending (no signed record for this text)' : 'done') }}.
         @if ($item->target_misconception) Target misconception: {{ $item->target_misconception }}. @endif
     </p>
     <p class="muted small">

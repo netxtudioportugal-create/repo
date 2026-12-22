@@ -31,6 +31,7 @@ class PilotEvidence
                 ...($d['corrections']['language_status'] ?? []),
                 ...($d['source_revisions']['revisions'] ?? []),
                 ...($d['master_source_corrections']['corrections'] ?? []),
+                ...($d['bcba_approvals']['approvals'] ?? []),
                 ...($d['lock_notes']['notes'] ?? []),
                 ...collect($d['fairness']['rounds'] ?? [])->flatMap(fn ($r) => $r['decisions'])->all(),
             ])
@@ -53,7 +54,7 @@ class PilotEvidence
         $items = Item::query()
             ->when($domain !== null, fn ($q) => $q->whereHas('domain', fn ($q) => $q->where('code', $domain)))
             ->when($codes !== null, fn ($q) => $q->whereIn('code', $codes))
-            ->with('domain', 'task', 'translations', 'fairnessReviews', 'ipClearances', 'sourceRevisions', 'carryOvers')->orderBy('code')->get();
+            ->with('domain', 'task', 'translations', 'fairnessReviews', 'ipClearances', 'sourceRevisions', 'carryOvers', 'bcbaApprovals')->orderBy('code')->get();
 
         $languages = [];
         foreach (array_diff($allowed, [$fallback]) as $locale) {
@@ -127,7 +128,8 @@ class PilotEvidence
                     'text_sha256' => $hash,
                     'content_hash' => $i->content_hash,
                     'lock_note' => $notes === '' ? 'none' : (isset($m[1]) ? (str_starts_with((string) $hash, $m[1]) ? 'yes, hash matches text' : 'yes, hash DIFFERS from text') : 'yes, no hash in note'),
-                    'bcba' => ($b = $i->bcbaApproval()) ? "approved {$b['approved_on']} ({$b['reference']})" : ($i->reviewState()['bcba']),
+                    'bcba' => ($b = $i->bcbaApproval()) ? "approved {$b['approved_on']} ({$b['reference']}); "
+                        .($b['explicit'] ? "decided by {$b['decided_by']}; recorded by {$b['recorded_by']}" : 'decided by: not recorded') : ($i->reviewState()['bcba']),
                     'content_hash_matches_text' => hash_equals((string) $i->content_hash, app(ItemImporter::class)->recomputedHash($i)) ? 'yes' : 'NO',
                     'source_revisions' => $last ? $i->sourceRevisions->count()." (last: {$last->approved_on})" : '0',
                 ];
