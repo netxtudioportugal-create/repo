@@ -44,4 +44,3 @@ jobs:
         run: php artisan test
       - name: Code style
         run: vendor/bin/pint --test
-        continue-on-error: true
