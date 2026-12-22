@@ -2,6 +2,7 @@
 
 namespace App\Console\Commands;
 
+use App\Models\BcbaApproval;
 use App\Models\DecisionCarryOver;
 use App\Models\IpClearance;
 use App\Models\IpClearanceNote;
@@ -16,8 +17,8 @@ use Illuminate\Validation\ValidationException;
 class AddRecorderNote extends Command
 {
     protected $signature = 'records:recorded-by
-        {kind : ip-entry, ip-note or carry-over}
-        {refs* : Numbers or ranges (1-11) as items:ip-history lists them; for carry-over, ids or item codes (every carry-over of the item recorded without a name)}
+        {kind : ip-entry, ip-note, carry-over or bcba-approval}
+        {refs* : Numbers or ranges (1-11) as items:ip-history lists them; for carry-over, ids or item codes (every carry-over of the item recorded without a name); for bcba-approval, record ids}
         {--recorded-by= : Full name of the person who actually entered the records (required)}
         {--authorized-by= : Full name of the person who authorized it, e.g. who decided}
         {--note= : Optional note, e.g. the document that authorizes it}
@@ -53,7 +54,7 @@ class AddRecorderNote extends Command
         }
         $ids = array_values(array_unique($ids));
 
-        $class = ['ip-entry' => IpClearance::class, 'ip-note' => IpClearanceNote::class, 'carry-over' => DecisionCarryOver::class][$kind];
+        $class = ['ip-entry' => IpClearance::class, 'ip-note' => IpClearanceNote::class, 'carry-over' => DecisionCarryOver::class, 'bcba-approval' => BcbaApproval::class][$kind];
         $records = $class::with('recorderNotes')->whereIn('id', $ids)->orderBy('id')->get();
         $missing = array_values(array_diff($ids, $records->pluck('id')->all()));
         if ($codes) {
@@ -112,6 +113,7 @@ class AddRecorderNote extends Command
         return match (true) {
             $r instanceof IpClearance => "IP entry on {$code}: {$r->decision}, {$r->reference}",
             $r instanceof IpClearanceNote => "Correction note on IP entry {$r->ip_clearance_id}: ".mb_strimwidth($r->note, 0, 60, '...'),
+            $r instanceof BcbaApproval => "BCBA approval of {$code} {$r->english_version}: {$r->reference}, recorded ".$r->created_at?->utc()->format('Y-m-d H:i:s').' UTC',
             default => "Carry-over ({$r->kind}) on {$code}, master v{$r->to_master_version}",
         };
     }
@@ -121,6 +123,7 @@ class AddRecorderNote extends Command
         return match (true) {
             $r instanceof IpClearance => "decided by {$r->decided_by_name}".($r->recorded_by_name ? ", recorded by {$r->recorded_by_name}" : ''),
             $r instanceof IpClearanceNote => "written by {$r->written_by_name}",
+            $r instanceof BcbaApproval => "decided by {$r->decided_by}, recorded by {$r->recorded_by_name}",
             default => "decided by {$r->decided_by}, recorded by ".($r->recorded_by_name ?? 'no named person'),
         };
     }

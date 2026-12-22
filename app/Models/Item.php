@@ -166,7 +166,7 @@ class Item extends Model
     public function bcbaApproval(): ?array
     {
         // A recorded approval of this exact text comes first: it names who decided and who recorded it.
-        $this->loadMissing('bcbaApprovals');
+        $this->loadMissing('bcbaApprovals.recorderNotes');
         $text = $this->textSha256();
         $all = $text ? $this->bcbaApprovals->filter(fn (BcbaApproval $a) => hash_equals($a->text_sha256, $text))->values() : collect();
         if ($a = $all->last()) {
@@ -175,7 +175,9 @@ class Item extends Model
 
             return ['label' => $a->english_version, 'approved_on' => $a->signed_on->toDateString(), 'reference' => "{$records}, signed {$a->signed_on->toDateString()}",
                 'record' => $records, 'signed_both' => false, 'signed_on' => $a->signed_on->toDateString(), 'parsed' => true,
-                'decided_by' => $a->decided_by, 'recorded_by' => $a->recorded_by_name, 'recorded_on' => $a->created_at?->utc()->toDateString(), 'explicit' => true];
+                'decided_by' => $a->decided_by, 'recorded_by' => $a->recorded_by_name, 'recorded_on' => $a->created_at?->utc()->toDateString(), 'explicit' => true,
+                // Notes added later next to the records (e.g. a deviation and how it was settled); the records stay as written.
+                'notes' => $all->flatMap(fn (BcbaApproval $x) => $x->recorderNotes->map(fn ($n) => ($n->note ?? $n->describe())." (note by {$n->written_by_name}, ".$n->created_at?->utc()->format('Y-m-d').')'))->unique()->values()->all()];
         }
 
         $en = $this->translations->where('locale', config('examprep.fallback_locale'))->sortByDesc('version')->first();
@@ -192,7 +194,7 @@ class Item extends Model
 
         return ['label' => $m[1], 'approved_on' => $m[2], 'reference' => $m[3],
             'record' => $r[1] ?? $m[3], 'signed_both' => ! empty($r[2]), 'signed_on' => $r[3] ?? null, 'parsed' => isset($r[1]),
-            'decided_by' => null, 'recorded_by' => null, 'recorded_on' => null, 'explicit' => false];
+            'decided_by' => null, 'recorded_by' => null, 'recorded_on' => null, 'explicit' => false, 'notes' => []];
     }
 
     /**

@@ -130,7 +130,8 @@ class PilotEvidence
                     'content_hash' => $i->content_hash,
                     'lock_note' => $notes === '' ? 'none' : (isset($m[1]) ? (str_starts_with((string) $hash, $m[1]) ? 'yes, hash matches text' : 'yes, hash DIFFERS from text') : 'yes, no hash in note'),
                     'bcba' => ($b = $i->bcbaApproval()) ? "approved {$b['approved_on']} ({$b['reference']}); "
-                        .($b['explicit'] ? "decided by {$b['decided_by']}; recorded by {$b['recorded_by']}" : 'decided by: not recorded') : ($i->reviewState()['bcba']),
+                        .($b['explicit'] ? "decided by {$b['decided_by']}; recorded by {$b['recorded_by']}" : 'decided by: not recorded')
+                        .($b['notes'] ? '; note: '.implode('; ', $b['notes']) : '') : ($i->reviewState()['bcba']),
                     'content_hash_matches_text' => hash_equals((string) $i->content_hash, app(ItemImporter::class)->recomputedHash($i)) ? 'yes' : 'NO',
                     'source_revisions' => $last ? $i->sourceRevisions->count()." (last: {$last->approved_on})" : '0',
                 ];

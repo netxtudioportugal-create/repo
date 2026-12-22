@@ -22,6 +22,7 @@ class RecorderNote extends Model
         'ip-entry' => 'ip_clearances',
         'ip-note' => 'ip_clearance_notes',
         'carry-over' => 'decision_carry_overs',
+        'bcba-approval' => 'bcba_approvals',
     ];
 
     protected $fillable = ['subject_table', 'subject_id', 'recorded_by_name', 'authorized_by_name', 'note', 'written_by', 'written_by_name'];
