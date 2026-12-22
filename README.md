@@ -109,6 +109,12 @@ O papel **`ip_clearance`** faz só as ações de IP clearance (registar, anular 
 php artisan staff:create ip@exemplo.com --name="Nome Apelido" --role=ip_clearance --generate-password
 ```
 
+Uma conta **`language_reviewer`** pode ficar limitada a alguns idiomas com `--locales`. Sem lista, revê todos os idiomas, como antes. Com lista, só vê o formulário de revisão desses idiomas e a revisão de outro idioma é recusada. Correr `staff:create` de novo sem `--locales` mantém a lista. O `staff:list` mostra os idiomas de cada revisor.
+
+```bash
+php artisan staff:create y.lobas@exemplo.com --name="Yevheniia Lobas" --role=language_reviewer --locales=uk-UA,ru-UA --generate-password
+```
+
 O revisor aprova a versão que leu: se o item mudar enquanto a página está aberta, a aprovação é recusada.
 
 ### Locales

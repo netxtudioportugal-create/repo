@@ -14,7 +14,7 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
-    protected $fillable = ['name', 'email', 'password', 'role'];
+    protected $fillable = ['name', 'email', 'password', 'role', 'review_locales'];
 
     protected $hidden = ['password', 'remember_token'];
 
@@ -24,6 +24,7 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
             'role' => StaffRole::class,
+            'review_locales' => 'array',
         ];
     }
 
@@ -39,6 +40,33 @@ class User extends Authenticatable
     public function takesReviewSteps(): bool
     {
         return ! $this->isReadOnly() && $this->role !== StaffRole::IpClearance;
+    }
+
+    /**
+     * The languages this account may review, or null for every language.
+     * Read from the stored attributes, so a fresh model without the column set
+     * counts as every language.
+     *
+     * @return list<string>|null
+     */
+    public function reviewLocales(): ?array
+    {
+        if (! array_key_exists('review_locales', $this->getAttributes())) {
+            return null;
+        }
+
+        return $this->review_locales ?: null;
+    }
+
+    /** May this account take a language review decision on $locale? */
+    public function reviewsLocale(string $locale): bool
+    {
+        if (! $this->hasRole(StaffRole::LanguageReviewer->value)) {
+            return false;
+        }
+        $locales = $this->reviewLocales();
+
+        return $locales === null || in_array($locale, $locales, true);
     }
 
     /**

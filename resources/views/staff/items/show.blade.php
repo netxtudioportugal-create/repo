@@ -100,7 +100,7 @@
                         <p class="small"><strong>{{ $label }}.</strong> {{ $why }}</p>
                     @endforeach
 
-                    @if (! $isMaster && ! $t->isStale() && $user->hasRole('language_reviewer'))
+                    @if (! $isMaster && ! $t->isStale() && $user->reviewsLocale($t->locale))
                         <form method="POST" action="{{ route('staff.items.language', $item) }}" lang="en">
                             @csrf
                             <input type="hidden" name="record" value="{{ $t->id }}">
