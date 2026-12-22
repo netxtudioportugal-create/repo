@@ -19,14 +19,42 @@ abstract class TestCase extends BaseTestCase
     }
 
     /**
-     * Tests wipe the database they run on. They run only on an in-memory SQLite database,
-     * never on a server database (staging or production), whatever the environment says.
+     * phpunit.xml forces in-memory SQLite. The CI PostgreSQL job (GitHub Actions, CI_TEST_DB=pgsql)
+     * instead uses its own throwaway service container, whose settings are fixed here and never
+     * read from DB_* variables, so no server's database settings can lead the tests elsewhere.
+     */
+    public function createApplication()
+    {
+        $app = parent::createApplication();
+
+        if (self::onCiPostgres()) {
+            $app['config']->set('database.default', 'pgsql');
+            $app['config']->set('database.connections.pgsql', array_merge($app['config']->get('database.connections.pgsql'), [
+                'url' => null, 'host' => '127.0.0.1', 'port' => 5432,
+                'database' => 'flow', 'username' => 'flow', 'password' => 'flow',
+            ]));
+        }
+
+        return $app;
+    }
+
+    private static function onCiPostgres(): bool
+    {
+        return getenv('GITHUB_ACTIONS') === 'true' && getenv('CI_TEST_DB') === 'pgsql';
+    }
+
+    /**
+     * Tests wipe the database they run on. They run only on an in-memory SQLite database, or on
+     * the CI PostgreSQL service container, never on a server database (staging or production).
      */
     public function refreshDatabase(): void
     {
         $connection = DB::connection();
-        if (! app()->environment('testing') || $connection->getDriverName() !== 'sqlite' || $connection->getDatabaseName() !== ':memory:') {
-            fwrite(STDERR, PHP_EOL.'Tests stopped: they run only on an in-memory SQLite database (APP_ENV=testing). This one is '
+        $sqliteInMemory = $connection->getDriverName() === 'sqlite' && $connection->getDatabaseName() === ':memory:';
+        $ciPostgres = self::onCiPostgres() && $connection->getDriverName() === 'pgsql'
+            && $connection->getConfig('host') === '127.0.0.1' && $connection->getDatabaseName() === 'flow';
+        if (! app()->environment('testing') || ! ($sqliteInMemory || $ciPostgres)) {
+            fwrite(STDERR, PHP_EOL.'Tests stopped: they run only on an in-memory SQLite database, or on the CI PostgreSQL service (APP_ENV=testing). This one is '
                 .$connection->getDriverName().' "'.$connection->getDatabaseName().'" ('.app()->environment().'). Nothing was touched.'.PHP_EOL);
             exit(1);
         }
