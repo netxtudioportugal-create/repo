@@ -9,6 +9,7 @@ use App\Models\ItemTranslation;
 use App\Models\User;
 use App\Services\LanguageCorrections;
 use App\Services\LanguageReview;
+use App\Services\PilotEvidence;
 use App\Services\TerminologyImporter;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -118,7 +119,7 @@ class PtBrCorrectionsTest extends TestCase
                     [$t->version, $t->language_status, $t->language_reviewer, $t->language_reviewed_on->toDateString()], "{$item->code} {$locale}");
             }
         }
-        $evidence = app(\App\Services\PilotEvidence::class)->collect(null);
+        $evidence = app(PilotEvidence::class)->collect(null);
         $this->assertSame([0, 0, 0, 0], array_column($evidence['languages'], 'stale'), 'no stale current record');
     }
 

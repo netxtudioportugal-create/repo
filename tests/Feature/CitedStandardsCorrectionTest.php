@@ -2,11 +2,11 @@
 
 namespace Tests\Feature;
 
+use App\Enums\StaffRole;
 use App\Models\DecisionCarryOver;
 use App\Models\FairnessReview;
 use App\Models\IpClearance;
 use App\Models\Item;
-use App\Enums\StaffRole;
 use App\Models\ItemTranslation;
 use App\Models\User;
 use App\Services\FairnessDecisions;

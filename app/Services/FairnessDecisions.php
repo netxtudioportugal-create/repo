@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\FairnessReview;
 use App\Models\Item;
+use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -74,68 +75,68 @@ class FairnessDecisions
 
         try {
             DB::transaction(function () use ($rows, $items, $dryRun, $source, &$report, &$errors) {
-            $before = $this->untouched();
+                $before = $this->untouched();
 
-            foreach ($rows as $row) {
-                $item = $items[$row['item_code']];
-                $id = "{$row['item_code']}|round {$row['round']}";
-                $values = [
-                    'english_version' => $row['english_version'],
-                    'fingerprint' => $row['fingerprint'],
-                    'checks' => $row['checks'],
-                    'decision' => $row['decision'],
-                    'note' => $row['note'],
-                    'reviewer' => $row['reviewer'],
-                    'reviewed_on' => $row['reviewed_on'],
-                    'independence_confirmed' => $row['independence_confirmed'],
-                    'packet' => $row['packet'],
-                ];
+                foreach ($rows as $row) {
+                    $item = $items[$row['item_code']];
+                    $id = "{$row['item_code']}|round {$row['round']}";
+                    $values = [
+                        'english_version' => $row['english_version'],
+                        'fingerprint' => $row['fingerprint'],
+                        'checks' => $row['checks'],
+                        'decision' => $row['decision'],
+                        'note' => $row['note'],
+                        'reviewer' => $row['reviewer'],
+                        'reviewed_on' => $row['reviewed_on'],
+                        'independence_confirmed' => $row['independence_confirmed'],
+                        'packet' => $row['packet'],
+                    ];
 
-                $existing = FairnessReview::where(['item_id' => $item->id, 'round' => $row['round']])->first();
-                if ($existing) {
-                    $stored = $existing->only(array_keys($values));
-                    $stored['reviewed_on'] = $existing->reviewed_on->toDateString();
-                    if ($stored == $values) {
-                        $report['unchanged'][] = $id;
-                    } elseif ($this->completes($existing, $stored, $values, $item)) {
-                        // The signed packet arrived after a decision-only entry: the same
-                        // decision gets its checks and independence statement, nothing else.
-                        $existing->forceFill([
-                            'checks' => $values['checks'],
-                            'independence_confirmed' => $values['independence_confirmed'],
-                            'note' => $values['note'],
-                            'packet' => $values['packet'],
-                            'recorded_from' => trim(($existing->recorded_from ?? '').'; checks transcribed from '.$values['packet'].' at '.now()->utc()->format('Y-m-d H:i').' UTC', '; '),
-                        ])->save();
-                        $report['completed'][] = $id;
-                    } else {
-                        $errors[$id][] = 'A different decision is already recorded for this round. Recorded decisions are never changed.';
+                    $existing = FairnessReview::where(['item_id' => $item->id, 'round' => $row['round']])->first();
+                    if ($existing) {
+                        $stored = $existing->only(array_keys($values));
+                        $stored['reviewed_on'] = $existing->reviewed_on->toDateString();
+                        if ($stored == $values) {
+                            $report['unchanged'][] = $id;
+                        } elseif ($this->completes($existing, $stored, $values, $item)) {
+                            // The signed packet arrived after a decision-only entry: the same
+                            // decision gets its checks and independence statement, nothing else.
+                            $existing->forceFill([
+                                'checks' => $values['checks'],
+                                'independence_confirmed' => $values['independence_confirmed'],
+                                'note' => $values['note'],
+                                'packet' => $values['packet'],
+                                'recorded_from' => trim(($existing->recorded_from ?? '').'; checks transcribed from '.$values['packet'].' at '.now()->utc()->format('Y-m-d H:i').' UTC', '; '),
+                            ])->save();
+                            $report['completed'][] = $id;
+                        } else {
+                            $errors[$id][] = 'A different decision is already recorded for this round. Recorded decisions are never changed.';
+                        }
+
+                        continue;
                     }
 
-                    continue;
+                    $isLast = $row['round'] === collect($rows)->where('item_code', $row['item_code'])->max('round');
+                    FairnessReview::create($values + [
+                        'item_id' => $item->id,
+                        'round' => $row['round'],
+                        'recorded_from' => $source,
+                        'master_version' => $isLast ? $item->master_version : null,
+                        'item_version' => $isLast ? $item->version : null,
+                        'content_hash' => $isLast ? $item->content_hash : null,
+                    ]);
+                    $report['recorded'][] = $id;
                 }
 
-                $isLast = $row['round'] === collect($rows)->where('item_code', $row['item_code'])->max('round');
-                FairnessReview::create($values + [
-                    'item_id' => $item->id,
-                    'round' => $row['round'],
-                    'recorded_from' => $source,
-                    'master_version' => $isLast ? $item->master_version : null,
-                    'item_version' => $isLast ? $item->version : null,
-                    'content_hash' => $isLast ? $item->content_hash : null,
-                ]);
-                $report['recorded'][] = $id;
-            }
-
-            if ($errors) {
-                throw ValidationException::withMessages($errors);
-            }
-            if ($before !== $this->untouched()) {
-                throw new \RuntimeException('Item or language records changed. Nothing was recorded.');
-            }
-            if ($dryRun) {
-                throw new FairnessDryRun;
-            }
+                if ($errors) {
+                    throw ValidationException::withMessages($errors);
+                }
+                if ($before !== $this->untouched()) {
+                    throw new \RuntimeException('Item or language records changed. Nothing was recorded.');
+                }
+                if ($dryRun) {
+                    throw new FairnessDryRun;
+                }
             });
         } catch (FairnessDryRun) {
             // dry run: nothing written, report kept
@@ -188,7 +189,7 @@ class FairnessDecisions
             if (empty($round['signed_by']) || empty($round['signed_on']) || empty($round['packet'])
                 || (! $decisionOnly && ($round['independence_confirmed'] ?? false) !== true)) {
                 $errors["rounds.{$r}"][] = 'Each round needs a signature, a date, the packet and the independence statement.';
-            } elseif (! \App\Models\User::isPersonalName((string) $round['signed_by'])) {
+            } elseif (! User::isPersonalName((string) $round['signed_by'])) {
                 $errors["rounds.{$r}"][] = "signed_by \"{$round['signed_by']}\" does not identify a person: give the full name of who signed the packet.";
             } elseif (! self::isDate($round['signed_on'])) {
                 // The signed date (on the packet) is a calendar date, separate from the record time.

@@ -5,8 +5,8 @@ namespace App\Services;
 use App\Enums\ItemStatus;
 use App\Models\Item;
 use App\Models\User;
-use Illuminate\Validation\ValidationException;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 /**
  * Builds the IP review export: one CSV row per item in use (not retired) of
@@ -74,7 +74,7 @@ class IpReviewExport
             $rows[] = [
                 $item->code, $item->domain->code, $item->task?->code, $item->task?->label('en-US'), $item->master_version, $item->version,
                 $item->status->value, $item->currentIpClearance()?->decision ?? 'pending',
-                $fairness ? "{$fairness->decision} (round {$fairness->round}, {$fairness->reviewer}, {$fairness->reviewed_on->toDateString()})".(($co = $item->fairnessCarryOver($fairness)) ? "; kept for master v{$co->to_master_version}, text unchanged (BCBA decision by {$co->decided_by}, {$co->decided_on->toDateString()}; signed form: ".($co->loadMissing('laterReference')->referenceText() ?? 'not cited')."; recorded by ".($co->recorded_by_name ?? $co->loadMissing('recorderNotes')->recordedByFromNotes() ?? 'no named person').")" : '') : 'pending',
+                $fairness ? "{$fairness->decision} (round {$fairness->round}, {$fairness->reviewer}, {$fairness->reviewed_on->toDateString()})".(($co = $item->fairnessCarryOver($fairness)) ? "; kept for master v{$co->to_master_version}, text unchanged (BCBA decision by {$co->decided_by}, {$co->decided_on->toDateString()}; signed form: ".($co->loadMissing('laterReference')->referenceText() ?? 'not cited').'; recorded by '.($co->recorded_by_name ?? $co->loadMissing('recorderNotes')->recordedByFromNotes() ?? 'no named person').')' : '') : 'pending',
                 $en->language_notes,
                 $en->stem, $en->options['A'], $en->options['B'], $en->options['C'], $en->options['D'], $key,
                 $rationale('A'), $rationale('B'), $rationale('C'), $rationale('D'),

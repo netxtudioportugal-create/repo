@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Collection;
 
 class Item extends Model
 {
@@ -253,7 +254,7 @@ class Item extends Model
     }
 
     /** Current language record per locale: the highest version. */
-    public function currentTranslations(): \Illuminate\Support\Collection
+    public function currentTranslations(): Collection
     {
         return $this->translations->sortByDesc('version')->unique('locale')->keyBy('locale');
     }

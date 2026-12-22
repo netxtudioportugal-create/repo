@@ -2,9 +2,17 @@
 
 namespace Tests\Feature;
 
+use App\Enums\StaffRole;
+use App\Models\FairnessReview;
 use App\Models\Item;
 use App\Models\ItemTranslation;
+use App\Models\User;
+use App\Services\FairnessDecisions;
+use App\Services\MasterSourceCorrections;
 use App\Services\TerminologyImporter;
+use App\Support\FullRecordFingerprint;
+use Illuminate\Support\Arr;
+use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
 
 /** Domain D, batch 1, all locales v2: 7 English masters and 28 rationale-only translations. */
@@ -74,8 +82,8 @@ class DomainDImportTest extends TestCase
             'scope' => null,
         ];
 
-        $this->assertSame(1353, mb_strlen(\App\Support\FullRecordFingerprint::canonical($record)));
-        $this->assertSame('9ba78379766209ae358941d074fc065770dce4fea18429dc7a073c1e2ceda4bc', \App\Support\FullRecordFingerprint::of($record));
+        $this->assertSame(1353, mb_strlen(FullRecordFingerprint::canonical($record)));
+        $this->assertSame('9ba78379766209ae358941d074fc065770dce4fea18429dc7a073c1e2ceda4bc', FullRecordFingerprint::of($record));
     }
 
     public function test_a_master_that_does_not_give_its_approved_fingerprint_rejects_the_file(): void
@@ -87,8 +95,8 @@ class DomainDImportTest extends TestCase
         try {
             $this->importFile($file);
             $this->fail('Expected a rejection.');
-        } catch (\Illuminate\Validation\ValidationException $e) {
-            $this->assertStringContainsString('D-04-001: computed full_record_v1', implode(' ', \Illuminate\Support\Arr::flatten($e->errors())));
+        } catch (ValidationException $e) {
+            $this->assertStringContainsString('D-04-001: computed full_record_v1', implode(' ', Arr::flatten($e->errors())));
         }
         $this->assertSame(0, Item::count());
     }
@@ -114,14 +122,14 @@ class DomainDImportTest extends TestCase
             $f = Item::where('code', $code)->with('fairnessReviews', 'translations')->sole()->currentFairnessReview();
             $this->assertSame(['approve', $round, 'Yamile Diaz Yut', $date, $version, true, $packet],
                 [$f->decision, $f->round, $f->reviewer, $f->reviewed_on->toDateString(), $f->english_version, $f->independence_confirmed, $f->packet], $code);
-            $this->assertSame(array_fill_keys(array_keys(\App\Models\FairnessReview::CHECKS), 'ok'), $f->checks);
+            $this->assertSame(array_fill_keys(array_keys(FairnessReview::CHECKS), 'ok'), $f->checks);
         }
 
         // Earlier rounds are history: decisions on texts that never reached staging.
-        $history = \App\Models\FairnessReview::whereNull('master_version')->get();
+        $history = FairnessReview::whereNull('master_version')->get();
         $this->assertCount(6, $history);
         $this->assertSame(['revise'], $history->pluck('decision')->unique()->values()->all());
-        $this->assertSame(13, \App\Models\FairnessReview::count());
+        $this->assertSame(13, FairnessReview::count());
     }
 
     public function test_a_packet_fingerprint_that_is_not_in_the_lock_note_is_refused(): void
@@ -131,8 +139,8 @@ class DomainDImportTest extends TestCase
         $file = $this->pilotStep(5, 'domain-d')['fairness'];
         $file['rounds'][0]['decisions'][0]['fingerprint'] = '000000000000';
 
-        $this->expectException(\Illuminate\Validation\ValidationException::class);
-        app(\App\Services\FairnessDecisions::class)->record($file);
+        $this->expectException(ValidationException::class);
+        app(FairnessDecisions::class)->record($file);
     }
 
     public function test_the_signed_lock_record_shows_bcba_approved_for_every_d_item(): void
@@ -173,13 +181,13 @@ class DomainDImportTest extends TestCase
         }
         $this->importFile($file);
         $this->importFile($this->pilotStep(3, 'domain-d'));
-        app(\App\Services\FairnessDecisions::class)->record($this->pilotStep(5, 'domain-d')['fairness']);
+        app(FairnessDecisions::class)->record($this->pilotStep(5, 'domain-d')['fairness']);
     }
 
     public function test_the_signed_format_correction_runs_after_its_dry_run(): void
     {
         $this->importOldFormat();
-        \App\Models\User::factory()->role(\App\Enums\StaffRole::Admin)->create(['name' => 'Ana Costa', 'email' => 'ana.costa@example.com']);
+        User::factory()->role(StaffRole::Admin)->create(['name' => 'Ana Costa', 'email' => 'ana.costa@example.com']);
         $form = 'Flow_ExamPrep_DomainD_D05_D07_Source_Standard_Format_Approve_SIGNED.pdf';
 
         $this->artisan('pilot:import', ['--batch' => 'domain-d-format-v1', '--step' => 1, '--dry-run' => true, '--by' => 'ana.costa@example.com'])
@@ -219,9 +227,9 @@ class DomainDImportTest extends TestCase
         unset($row);
 
         try {
-            app(\App\Services\MasterSourceCorrections::class)->apply($file);
+            app(MasterSourceCorrections::class)->apply($file);
             $this->fail('A pending BCBA decision must not be written.');
-        } catch (\Illuminate\Validation\ValidationException $e) {
+        } catch (ValidationException $e) {
             $this->assertStringContainsString('approval_pending', json_encode($e->errors()));
         }
         $this->assertSame('RBT Ethics Code (2.0) 2.05', Item::where('code', 'D-05-001')->value('source_ref'));
@@ -233,7 +241,7 @@ class DomainDImportTest extends TestCase
         $file = $this->pilotStep(1, 'domain-d-format-v1')['master_source_corrections'];
         $text = Item::where('code', 'D-05-001')->with('translations')->sole()->textSha256();
 
-        app(\App\Services\MasterSourceCorrections::class)->apply($file);
+        app(MasterSourceCorrections::class)->apply($file);
 
         foreach (['D-05-001' => '2.05', 'D-07-001' => '2.07'] as $code => $standard) {
             $item = Item::where('code', $code)->with('domain', 'task', 'translations', 'fairnessReviews', 'ipClearances', 'carryOvers')->sole();
@@ -253,7 +261,7 @@ class DomainDImportTest extends TestCase
         $this->importFile($this->pilotStep(2, 'domain-d'));
         $this->importFile($this->pilotStep(3, 'domain-d'));
 
-        $report = app(\App\Services\MasterSourceCorrections::class)->apply($this->pilotStep(1, 'domain-d-format-v1')['master_source_corrections']);
+        $report = app(MasterSourceCorrections::class)->apply($this->pilotStep(1, 'domain-d-format-v1')['master_source_corrections']);
 
         $this->assertSame(['D-05-001', 'D-07-001'], $report['unchanged']);
         $this->assertSame(1, Item::where('code', 'D-05-001')->value('master_version'));

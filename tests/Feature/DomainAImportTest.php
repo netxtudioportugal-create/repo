@@ -7,6 +7,7 @@ use App\Enums\LanguageStatus;
 use App\Models\Item;
 use App\Models\ItemTranslation;
 use App\Models\TerminologyTerm;
+use App\Services\LanguageCorrections;
 use App\Services\PilotEvidence;
 use App\Services\TerminologyImporter;
 use Illuminate\Support\Facades\DB;
@@ -88,7 +89,7 @@ class DomainAImportTest extends TestCase
     {
         $this->seedStaging();
         $this->importFile($this->pilotStep(2, 'domain-a'));
-        app(\App\Services\LanguageCorrections::class)->apply($this->pilotStep(1, 'ptbr-corrections-v1')['corrections']);
+        app(LanguageCorrections::class)->apply($this->pilotStep(1, 'ptbr-corrections-v1')['corrections']);
     }
 
     private function runStep(string $batch, int $step): void

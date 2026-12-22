@@ -6,10 +6,12 @@ use App\Enums\ItemStatus;
 use App\Enums\StaffRole;
 use App\Models\Item;
 use App\Models\ItemResponse;
+use App\Models\ItemStatusChange;
 use App\Models\PracticeSession;
 use App\Models\User;
 use App\Services\ItemWorkflow;
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Testing\PendingCommand;
 use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
 
@@ -23,7 +25,7 @@ class RetireItemsTest extends TestCase
         return User::factory()->create(['role' => StaffRole::Admin, 'email' => 'admin@example.com']);
     }
 
-    private function retirePrototypes(array $extra = []): \Illuminate\Testing\PendingCommand
+    private function retirePrototypes(array $extra = []): PendingCommand
     {
         return $this->artisan('items:retire', ['--prototypes' => true, '--by' => 'admin@example.com', '--note' => 'Prototype item replaced by batch content before the pilot.'] + $extra);
     }
@@ -133,7 +135,7 @@ class RetireItemsTest extends TestCase
 
         $this->retirePrototypes()->expectsOutputToContain('10 item(s) retired')->assertSuccessful();
         $this->retirePrototypes()->expectsOutputToContain('0 item(s) retired')->assertSuccessful();
-        $this->assertSame(10, \App\Models\ItemStatusChange::where('to_status', 'retired')->count(), 'a re-run logs nothing new');
+        $this->assertSame(10, ItemStatusChange::where('to_status', 'retired')->count(), 'a re-run logs nothing new');
     }
 
     public function test_admin_retires_one_item_from_the_review_page(): void

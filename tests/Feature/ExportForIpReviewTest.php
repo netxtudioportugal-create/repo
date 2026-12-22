@@ -6,6 +6,7 @@ use App\Enums\StaffRole;
 use App\Models\Item;
 use App\Models\User;
 use App\Services\ItemWorkflow;
+use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
 
 /** Export of the 43 items in use (F, A, B, C) for IP review, after the test entry on C-01-001 is voided. */
@@ -67,10 +68,10 @@ class ExportForIpReviewTest extends TestCase
     {
         $this->seedBank();
         User::factory()->role(StaffRole::Admin)->create(['name' => 'Rômulo Oliveira', 'email' => 'exporter@example.com']);
-        $before = \Illuminate\Support\Facades\DB::table('items')->orderBy('id')->get()->toJson();
+        $before = DB::table('items')->orderBy('id')->get()->toJson();
 
         $this->artisan('items:export-ip', ['--stdout' => true, '--domains' => 'C', '--by' => 'exporter@example.com'])->expectsOutputToContain('item_code,domain')->assertSuccessful();
 
-        $this->assertSame($before, \Illuminate\Support\Facades\DB::table('items')->orderBy('id')->get()->toJson());
+        $this->assertSame($before, DB::table('items')->orderBy('id')->get()->toJson());
     }
 }

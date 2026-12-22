@@ -7,6 +7,7 @@ use App\Models\ItemResponse;
 use App\Models\Learner;
 use App\Models\PracticeSession;
 use App\Models\User;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class PracticeFlowTest extends TestCase
@@ -195,7 +196,7 @@ class PracticeFlowTest extends TestCase
     }
 
     /** Mirror Mode (Americo Silva, 2026-12-18): question and options in English, explanations in uk-UA / ru-UA. */
-    #[\PHPUnit\Framework\Attributes\DataProvider('mirrorLocales')]
+    #[DataProvider('mirrorLocales')]
     public function test_in_ukrainian_and_russian_the_question_and_options_are_english_and_the_explanations_translated(string $locale, string $domain, string $code): void
     {
         $this->seedBank();

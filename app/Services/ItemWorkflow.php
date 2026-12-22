@@ -12,6 +12,7 @@ use App\Models\ItemStatusChange;
 use App\Models\RecorderNote;
 use App\Models\User;
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -225,7 +226,7 @@ class ItemWorkflow
      * that already has a recorder note is refused unless $additional is true
      * (a second note is deliberate, never a repeated run).
      *
-     * @param  iterable<\Illuminate\Database\Eloquent\Model>  $records
+     * @param  iterable<Model>  $records
      * @return int the number of notes added
      */
     public function addRecorderNotes(iterable $records, User $by, string $recordedBy, ?string $authorizedBy = null, ?string $note = null, bool $additional = false): int

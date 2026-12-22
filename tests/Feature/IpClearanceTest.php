@@ -9,6 +9,7 @@ use App\Models\Item;
 use App\Models\User;
 use App\Services\ItemWorkflow;
 use Illuminate\Auth\Access\AuthorizationException;
+use Illuminate\Support\Facades\Artisan;
 use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
 
@@ -151,10 +152,10 @@ class IpClearanceTest extends TestCase
         try {
             app(ItemWorkflow::class)->recordIpClearance($item, $admin, 'cleared', 'IP review 2026-12');
             $this->fail('Expected a rejection.');
-        } catch (\Illuminate\Validation\ValidationException $e) {
+        } catch (ValidationException $e) {
             $this->assertArrayHasKey('authorization', $e->errors());
         }
-        $this->assertSame(0, \App\Models\IpClearance::count());
+        $this->assertSame(0, IpClearance::count());
     }
 
     public function test_decisions_are_recorded_under_a_persons_name_not_a_generic_account(): void
@@ -164,11 +165,11 @@ class IpClearanceTest extends TestCase
         $generic = User::factory()->role(StaffRole::Admin)->create(['name' => 'Admin', 'email' => 'ops@example.com']);
 
         $this->actingAs($generic)->get(route('staff.items.show', $item))->assertSee('does not identify a person')->assertDontSee('Record IP cleared');
-        $this->expectException(\Illuminate\Validation\ValidationException::class);
+        $this->expectException(ValidationException::class);
         try {
             app(ItemWorkflow::class)->recordIpClearance($item, $generic, 'cleared', 'IP review 2026-12');
         } finally {
-            $this->assertSame(0, \App\Models\IpClearance::count());
+            $this->assertSame(0, IpClearance::count());
             $this->artisan('staff:name', ['email' => 'ops@example.com', 'name' => 'Admin'])->assertFailed();
             $this->artisan('staff:name', ['email' => 'ops@example.com', 'name' => 'Americo Silva'])->assertSuccessful();
             $entry = app(ItemWorkflow::class)->recordIpClearance($item->fresh(), $generic->fresh(), 'cleared', 'IP review 2026-12');
@@ -185,8 +186,8 @@ class IpClearanceTest extends TestCase
         $kept = $workflow->recordIpClearance(Item::where('code', 'C-01-001')->first(), $admin, 'cleared', 'IP review 2026-12');
         $first->delete();
 
-        $this->assertSame(0, \Illuminate\Support\Facades\Artisan::call('items:ip-history'));
-        $output = \Illuminate\Support\Facades\Artisan::output();
+        $this->assertSame(0, Artisan::call('items:ip-history'));
+        $output = Artisan::output();
         $this->assertStringContainsString('C-01-001', $output);
 
         // Numbers used by rolled-back inserts (other tests, on PostgreSQL) may be listed

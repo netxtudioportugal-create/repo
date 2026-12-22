@@ -2,10 +2,12 @@
 
 namespace Tests\Feature;
 
+use App\Enums\StaffRole;
 use App\Models\FairnessReview;
 use App\Models\Item;
 use App\Models\ItemSourceRevision;
 use App\Models\ItemTranslation;
+use App\Models\User;
 use App\Services\EnglishLockNotes;
 use App\Services\FairnessDecisions;
 use App\Services\LanguageCorrections;
@@ -126,7 +128,7 @@ class EthicsUpdateV3Test extends TestCase
         $this->assertSame('2026-12-10', $rev->new_value);
         $this->assertSame($f04->content_hash, $rev->content_hash);
 
-        $this->actingAs(\App\Models\User::factory()->role(\App\Enums\StaffRole::Admin)->create())
+        $this->actingAs(User::factory()->role(StaffRole::Admin)->create())
             ->get(route('staff.items.show', 'F-04-001'))->assertOk()
             ->assertSee('Source record')->assertSee('source_checked_on')->assertSee('Parsons, Rollyson, and Reid (2012); RBT TCO 3rd ed.')
             ->assertSee('Domain F Rationale and Source Sign-off v2 (2026-12-10)');
@@ -210,7 +212,7 @@ class EthicsUpdateV3Test extends TestCase
             $this->assertSame('pending', $item->currentIpClearance()?->decision ?? 'pending');
         }
 
-        $this->actingAs(\App\Models\User::factory()->role(\App\Enums\StaffRole::Admin)->create())
+        $this->actingAs(User::factory()->role(StaffRole::Admin)->create())
             ->get(route('staff.items.show', 'F-08-003'))->assertOk()
             ->assertSee('Yamile Diaz Yut')->assertSee('All six checks OK.');
     }

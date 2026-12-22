@@ -5,9 +5,9 @@ namespace App\Console\Commands;
 use App\Enums\StaffRole;
 use App\Models\User;
 use Illuminate\Console\Command;
-use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class CreateStaffUser extends Command
 {

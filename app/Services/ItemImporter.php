@@ -2,7 +2,6 @@
 
 namespace App\Services;
 
-use App\Rules\PersonalName;
 use App\Enums\ItemStatus;
 use App\Enums\LanguageStatus;
 use App\Models\Domain;
@@ -11,6 +10,7 @@ use App\Models\ItemStatusChange;
 use App\Models\ItemTranslation;
 use App\Models\ItemVersion;
 use App\Models\Task;
+use App\Rules\PersonalName;
 use App\Support\FullRecordFingerprint;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;

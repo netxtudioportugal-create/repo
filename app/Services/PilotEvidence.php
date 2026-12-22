@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Enums\ItemStatus;
 use App\Enums\LanguageStatus;
 use App\Models\Domain;
 use App\Models\Item;
@@ -80,7 +81,7 @@ class PilotEvidence
 
         return [
             'release_gate_open' => (bool) config('examprep.release_gate_open'),
-            'released_items' => Item::where('status', \App\Enums\ItemStatus::Released->value)->orderBy('code')->pluck('code')->all(),
+            'released_items' => Item::where('status', ItemStatus::Released->value)->orderBy('code')->pluck('code')->all(),
             'locales' => [
                 'in_use' => $inUse->all(),
                 'unexpected' => $inUse->diff($allowed)->values()->all(),
@@ -109,7 +110,7 @@ class PilotEvidence
                 'ip_clearance' => $i->currentIpClearance()?->decision ?? 'pending',
                 'key' => $i->getAttribute('key'),
                 'fairness' => ($f = $i->currentFairnessReview())
-                    ? "{$f->decision} (round {$f->round})".(($co = $i->fairnessCarryOver($f)) ? ", kept for master v{$co->to_master_version}: text unchanged, BCBA decision by {$co->decided_by}, {$co->decided_on->toDateString()}; signed form: ".($co->loadMissing('laterReference')->referenceText() ?? 'not cited')."; recorded by ".($co->recorded_by_name ?? $co->loadMissing('recorderNotes')->recordedByFromNotes() ?? 'no named person') : '')
+                    ? "{$f->decision} (round {$f->round})".(($co = $i->fairnessCarryOver($f)) ? ", kept for master v{$co->to_master_version}: text unchanged, BCBA decision by {$co->decided_by}, {$co->decided_on->toDateString()}; signed form: ".($co->loadMissing('laterReference')->referenceText() ?? 'not cited').'; recorded by '.($co->recorded_by_name ?? $co->loadMissing('recorderNotes')->recordedByFromNotes() ?? 'no named person') : '')
                     : ($i->fairnessReviews->isEmpty() ? 'none' : 'needed: master changed'),
                 'stale' => $i->currentTranslations()->filter->isStale()->keys()->join(', '),
             ])->all(),

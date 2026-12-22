@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\StaffRole;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -44,7 +45,7 @@ class User extends Authenticatable
         return ($this->getAttributes()['deactivated_at'] ?? null) === null;
     }
 
-    public function accessChanges(): \Illuminate\Database\Eloquent\Relations\HasMany
+    public function accessChanges(): HasMany
     {
         return $this->hasMany(StaffAccessChange::class)->orderBy('id');
     }

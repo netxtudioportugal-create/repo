@@ -2,6 +2,7 @@
 
 namespace App\Support;
 
+use App\Enums\ItemStatus;
 use App\Models\Item;
 use App\Services\ItemImporter;
 use Illuminate\Support\Facades\DB;
@@ -28,7 +29,7 @@ class LegacyContentHash
         $report = ['repaired' => [], 'left' => []];
 
         // Retired items are out of use and never exported; they are left as they are.
-        foreach (Item::where('status', '!=', \App\Enums\ItemStatus::Retired->value)->with('domain', 'task', 'translations')->orderBy('id')->get() as $item) {
+        foreach (Item::where('status', '!=', ItemStatus::Retired->value)->with('domain', 'task', 'translations')->orderBy('id')->get() as $item) {
             $current = $importer->recomputedHash($item);
             if (hash_equals((string) $item->content_hash, $current)) {
                 continue;

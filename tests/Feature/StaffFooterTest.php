@@ -4,10 +4,14 @@ namespace Tests\Feature;
 
 use App\Enums\ItemStatus;
 use App\Enums\StaffRole;
+use App\Models\Domain;
+use App\Models\FairnessReview;
 use App\Models\Item;
 use App\Models\PracticeSession;
+use App\Models\Task;
 use App\Models\User;
 use App\Services\ItemWorkflow;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 /** The staff test view footer shows each item's real review state, not fixed text. */
@@ -46,7 +50,7 @@ class StaffFooterTest extends TestCase
         ];
     }
 
-    #[\PHPUnit\Framework\Attributes\DataProvider('locales')]
+    #[DataProvider('locales')]
     public function test_the_line_follows_the_state_in_every_language(string $locale, string $text): void
     {
         $this->seedBank();
@@ -60,7 +64,7 @@ class StaffFooterTest extends TestCase
     public function test_an_item_without_a_fairness_decision_shows_it_pending(): void
     {
         $this->seedBank();
-        \App\Models\FairnessReview::query()->delete();
+        FairnessReview::query()->delete();
 
         $this->assertStringContainsString('Fairness review: pending.', $this->footer('en-US'));
     }
@@ -77,11 +81,11 @@ class StaffFooterTest extends TestCase
     }
 
     /** A Domain F master signed in the BCBA Review Record shows approved with that reference, not pending. */
-    #[\PHPUnit\Framework\Attributes\DataProvider('signedBcba')]
+    #[DataProvider('signedBcba')]
     public function test_a_signed_bcba_record_shows_approved_with_its_reference(string $locale, string $text): void
     {
         $this->seedBank();
-        Item::where('domain_id', \App\Models\Domain::where('code', 'F')->value('id'))->where('code', '!=', 'F-01-001')->update(['status' => 'retired']);
+        Item::where('domain_id', Domain::where('code', 'F')->value('id'))->where('code', '!=', 'F-01-001')->update(['status' => 'retired']);
         Item::whereIn('code', ['A-01', 'A-02', 'B-01', 'B-02', 'C-01', 'C-02', 'D-01', 'D-02', 'E-01', 'E-02'])->update(['status' => 'retired']);
 
         $page = $this->footer($locale, 'F');
@@ -115,7 +119,7 @@ class StaffFooterTest extends TestCase
     public function test_the_line_names_master_version_and_revision_separately(): void
     {
         $this->seedBank();
-        Item::where('domain_id', \App\Models\Domain::where('code', 'F')->value('id'))->where('code', '!=', 'F-02-001')->update(['status' => 'retired']);
+        Item::where('domain_id', Domain::where('code', 'F')->value('id'))->where('code', '!=', 'F-02-001')->update(['status' => 'retired']);
         $item = Item::where('code', 'F-02-001')->first();
         $this->assertNotSame($item->master_version, $item->version, 'the seed gives F-02-001 a master version other than its revision');
 
@@ -129,7 +133,7 @@ class StaffFooterTest extends TestCase
     public function test_the_russian_footer_has_no_english_words_but_the_record_name(): void
     {
         $this->seedBank();
-        Item::where('domain_id', \App\Models\Domain::where('code', 'C')->value('id'))->where('code', '!=', 'C-03-001')->update(['status' => 'retired']);
+        Item::where('domain_id', Domain::where('code', 'C')->value('id'))->where('code', '!=', 'C-03-001')->update(['status' => 'retired']);
 
         $page = $this->footer('ru-UA', 'C');
 
@@ -142,7 +146,7 @@ class StaffFooterTest extends TestCase
     public function test_every_task_has_a_label_in_every_locale(): void
     {
         $this->seedTaxonomy();
-        foreach (\App\Models\Task::all() as $task) {
+        foreach (Task::all() as $task) {
             foreach (array_keys(config('examprep.locales')) as $locale) {
                 $this->assertNotEmpty($task->labels[$locale] ?? null, "{$task->code} {$locale}");
             }

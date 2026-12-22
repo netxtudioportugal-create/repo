@@ -2,19 +2,21 @@
 
 namespace App\Http\Controllers\Staff;
 
-use App\Enums\ItemStatus;
 use App\Enums\LanguageStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Domain;
+use App\Models\IpClearance;
 use App\Models\Item;
 use App\Models\ItemTranslation;
 use App\Models\PracticeSession;
 use App\Models\SessionItem;
-use App\Services\OptionOrder;
+use App\Services\IpReviewExport;
 use App\Services\ItemWorkflow;
 use App\Services\LanguageReview;
+use App\Services\OptionOrder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
 class ItemReviewController extends Controller
@@ -32,7 +34,7 @@ class ItemReviewController extends Controller
         $counts = Item::selectRaw('status, count(*) as n')->groupBy('status')->pluck('n', 'status');
 
         $exports = $request->user()->hasRole('admin') && ! $request->user()->isReadOnly()
-            ? \Illuminate\Support\Facades\DB::table('ip_review_exports')->latest('id')->limit(5)->get()
+            ? DB::table('ip_review_exports')->latest('id')->limit(5)->get()
             : collect();
 
         return view('staff.items.index', [
@@ -116,7 +118,7 @@ class ItemReviewController extends Controller
     public function ipClearance(Request $request, Item $item, ItemWorkflow $workflow)
     {
         $data = $request->validate([
-            'decision' => ['required', Rule::in(\App\Models\IpClearance::DECISIONS)],
+            'decision' => ['required', Rule::in(IpClearance::DECISIONS)],
             'reference' => ['required', 'string', 'max:255'],
             'decided_by' => ['nullable', 'string', 'max:255'],
             'note' => ['nullable', 'string', 'max:2000'],
@@ -136,14 +138,14 @@ class ItemReviewController extends Controller
      * Admin only: downloads the IP review export (CSV) of the items in use of the
      * chosen domains. Every download is logged with who, when and the file hash.
      */
-    public function exportIp(Request $request, \App\Services\IpReviewExport $export)
+    public function exportIp(Request $request, IpReviewExport $export)
     {
         $user = $request->user();
         abort_unless($user->hasRole('admin') && ! $user->isReadOnly(), 403, 'Only admin can export items for IP review.');
 
         $data = $request->validate([
             'domains' => ['required', 'array', 'min:1'],
-            'domains.*' => [Rule::in(\App\Services\IpReviewExport::DOMAINS)],
+            'domains.*' => [Rule::in(IpReviewExport::DOMAINS)],
         ]);
 
         $result = $export->build($data['domains'], $user, 'web');
@@ -161,7 +163,7 @@ class ItemReviewController extends Controller
     public function voidIpClearance(Request $request, Item $item, int $entry, ItemWorkflow $workflow)
     {
         $data = $request->validate(['reason' => ['required', 'string', 'max:500']]);
-        $record = \App\Models\IpClearance::where('item_id', $item->id)->findOrFail($entry);
+        $record = IpClearance::where('item_id', $item->id)->findOrFail($entry);
 
         $workflow->voidIpClearance($record, $request->user(), $data['reason']);
 

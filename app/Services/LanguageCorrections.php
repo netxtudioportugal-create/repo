@@ -5,6 +5,7 @@ namespace App\Services;
 use App\Enums\LanguageStatus;
 use App\Models\Item;
 use App\Models\ItemTranslation;
+use App\Models\User;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
@@ -156,7 +157,7 @@ class LanguageCorrections
             return;
         }
         if ((int) $first['new_version'] !== $current->version + 1) {
-            $this->errors[$id][] = "The new version must be v".($current->version + 1).'.';
+            $this->errors[$id][] = 'The new version must be v'.($current->version + 1).'.';
 
             return;
         }
@@ -211,11 +212,19 @@ class LanguageCorrections
             }
 
             [$get, $set] = match ($row['field']) {
-                'stem' => [fn () => $text['stem'], function ($v) use (&$text) { $text['stem'] = $v; }],
-                'option_text' => [fn () => $text['options'][$label] ?? null, function ($v) use (&$text, $label) { $text['options'][$label] = $v; }],
+                'stem' => [fn () => $text['stem'], function ($v) use (&$text) {
+                    $text['stem'] = $v;
+                }],
+                'option_text' => [fn () => $text['options'][$label] ?? null, function ($v) use (&$text, $label) {
+                    $text['options'][$label] = $v;
+                }],
                 'option_rationale' => $label === $key
-                    ? [fn () => $text['rationale'], function ($v) use (&$text) { $text['rationale'] = $v; }]
-                    : [fn () => $text['option_rationales'][$label] ?? null, function ($v) use (&$text, $label) { $text['option_rationales'][$label] = $v; }],
+                    ? [fn () => $text['rationale'], function ($v) use (&$text) {
+                        $text['rationale'] = $v;
+                    }]
+                    : [fn () => $text['option_rationales'][$label] ?? null, function ($v) use (&$text, $label) {
+                        $text['option_rationales'][$label] = $v;
+                    }],
             };
 
             if ($checkCurrent && ! $this->same($get(), $row['current_text'])) {
@@ -310,7 +319,7 @@ class LanguageCorrections
             if (($c['language_status'] ?? null) === 'approved' && (empty($c['language_reviewer']) || empty($c['language_reviewed_on']))) {
                 $errors[$where][] = 'An approval needs a reviewer and a date.';
             }
-            if (! empty($c['language_reviewer']) && ! \App\Models\User::isPersonalName((string) $c['language_reviewer'])) {
+            if (! empty($c['language_reviewer']) && ! User::isPersonalName((string) $c['language_reviewer'])) {
                 $errors[$where][] = "language_reviewer \"{$c['language_reviewer']}\" does not identify a person.";
             }
         }
@@ -327,7 +336,7 @@ class LanguageCorrections
             if (($s['language_status'] ?? null) === 'approved' && (empty($s['language_reviewer']) || empty($s['language_reviewed_on']))) {
                 $errors[$where][] = 'An approval needs a reviewer and a date.';
             }
-            if (! empty($s['language_reviewer']) && ! \App\Models\User::isPersonalName((string) $s['language_reviewer'])) {
+            if (! empty($s['language_reviewer']) && ! User::isPersonalName((string) $s['language_reviewer'])) {
                 $errors[$where][] = "language_reviewer \"{$s['language_reviewer']}\" does not identify a person.";
             }
             $k = ($s['item_code'] ?? '').'|'.($s['locale'] ?? '');

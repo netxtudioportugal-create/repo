@@ -2,8 +2,8 @@
 
 namespace App\Services;
 
-use App\Rules\PersonalName;
 use App\Models\TerminologyTerm;
+use App\Rules\PersonalName;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;

@@ -12,6 +12,7 @@ use App\Models\User;
 use App\Services\FairnessDecisions;
 use App\Services\ItemWorkflow;
 use App\Services\LanguageReview;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
 
@@ -53,7 +54,7 @@ class NoGenericNamesTest extends TestCase
 
         $this->artisan('items:export-ip', ['--stdout' => true, '--domains' => 'C'])->expectsOutputToContain('Give the email of an admin account')->assertFailed();
         $this->artisan('items:export-ip', ['--stdout' => true, '--domains' => 'C', '--by' => 'ops@example.com'])->expectsOutputToContain('Nothing was exported')->assertFailed();
-        $this->assertSame(0, \Illuminate\Support\Facades\DB::table('ip_review_exports')->count());
+        $this->assertSame(0, DB::table('ip_review_exports')->count());
     }
 
     public function test_an_import_file_must_name_a_person_who_signed(): void
