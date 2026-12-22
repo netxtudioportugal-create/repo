@@ -116,6 +116,9 @@ class PilotImport extends Command
 
         foreach ($report['items'] as $line) {
             $this->info("{$line['item']}: master_version {$line['master_version']}, content revision {$line['content_revision']}, content_hash {$line['content_hash']}");
+            if (! empty($line['pending'])) {
+                $this->warn('  BCBA decision pending in the file: dry run only.');
+            }
             $this->line('  text_sha256 '.$line['text_sha256'].($line['text_sha256_after'] === $line['text_sha256'] ? ' (unchanged)' : ' CHANGED'));
             $this->table(['Field', 'Now', 'After'], collect($line['fields'] + ['lock note' => $line['lock_note']])
                 ->map(fn ($f, $k) => [$k, $f['old'] ?? '(blank)', $f['new']])->values()->all());

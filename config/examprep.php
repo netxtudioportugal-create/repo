@@ -201,6 +201,16 @@ return [
                 'domain' => 'D',
                 'steps' => [2, 3, 5],
             ],
+            // Domain D already imported: D-05 and D-07 source_standard written as "2.05"
+            // and "2.07" (format only), master v1 → v2 with fairness and translations
+            // kept. Dry run only until the BCBA decision is in the file. A staging that
+            // imported the corrected file reports nothing to correct.
+            'domain-d-format-v1' => [
+                'label' => 'Domain D source_standard format correction v1 (D-05, D-07)',
+                'path' => database_path('data/domain_d_format_v1'),
+                'domain' => 'D',
+                'steps' => [1],
+            ],
         ],
     ],
 

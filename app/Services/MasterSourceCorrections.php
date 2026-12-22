@@ -98,6 +98,29 @@ class MasterSourceCorrections
                         continue;
                     }
 
+                    // Nothing to correct: every field and the lock note already hold the new values
+                    // (e.g. a staging that imported the corrected file). No new master.
+                    $same = $english?->language_notes === $row['lock_note'] && $item->master_version === (int) $row['from_master_version'];
+                    foreach (self::FIELDS as $field => $column) {
+                        $value = $item->getAttribute($column);
+                        $same = $same && ($value instanceof \DateTimeInterface ? $value->format('Y-m-d') : $value) === $row['fields'][$field];
+                    }
+                    if ($same) {
+                        $report['unchanged'][] = $code;
+
+                        continue;
+                    }
+                    // The BCBA decision not yet in the file: a dry run shows everything, a real run is refused.
+                    if (! empty($row['approval_pending'])) {
+                        if (! $dryRun) {
+                            $errors[$code][] = 'The BCBA decision is still pending in the file (approval_pending): only a dry run is possible. Nothing was written.';
+
+                            continue;
+                        }
+                        $row['approved_on'] ??= now()->toDateString(); // dry run only, rolled back
+                        $line['pending'] = true;
+                    }
+
                     if ($item->status === ItemStatus::Retired) {
                         $errors[$code][] = 'Retired item.';
                     }
@@ -122,8 +145,12 @@ class MasterSourceCorrections
                                 $errors[$code][] = "{$t->locale} v{$t->version} is not a live record of the current master; it cannot be carried over.";
                             }
                         }
+                        // Explanations that cite a standard only matter when the cited standards
+                        // change; the same numbers written another way leave them valid.
+                        $numbers = fn (?string $s) => collect(preg_match_all('/\b[12]\.\d{2}\b/', (string) $s, $m) ? $m[0] : [])->unique()->sort()->values()->all();
+                        $standardsChanged = $numbers($item->source_ref) !== $numbers($row['fields']['source_standard']);
                         $english = $item->translations->firstWhere('locale', config('examprep.fallback_locale'));
-                        foreach ([$english, ...$translations->values()->all()] as $t) {
+                        foreach ($standardsChanged ? [$english, ...$translations->values()->all()] : [] as $t) {
                             foreach ([$t->rationale, ...array_values($t->option_rationales ?? [])] as $r) {
                                 if (preg_match('/\b[12]\.\d{2}\b/u', (string) $r)) {
                                     $errors[$code][] = "An explanation ({$t->locale}) cites a standard; its language records need review, they are not carried over.";
@@ -247,7 +274,7 @@ class MasterSourceCorrections
             if (array_keys($row['fields'] ?? []) !== array_keys(self::FIELDS)) {
                 $errors[$where][] = 'fields must be exactly: '.implode(', ', array_keys(self::FIELDS)).'.';
             }
-            if (empty($row['lock_note']) || empty($row['approval']) || empty($row['approved_by']) || empty($row['approved_on'])) {
+            if (empty($row['lock_note']) || empty($row['approval']) || empty($row['approved_by']) || (empty($row['approved_on']) && empty($row['approval_pending']))) {
                 $errors[$where][] = 'Each row needs lock_note, approval, approved_by and approved_on.';
             } elseif (! User::isPersonalName((string) $row['approved_by'])) {
                 $errors[$where][] = "approved_by \"{$row['approved_by']}\" does not identify a person: give the full name of who approved it.";

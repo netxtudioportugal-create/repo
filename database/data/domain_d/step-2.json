@@ -3,7 +3,7 @@
   "batch": "domain-d",
   "phase": 1,
   "step": 2,
-  "contains": "7 English masters (D-01-001 to D-07-001), 28 options, keys A2 B2 C2 D1. Each must give its approved full_record_v1 fingerprint (checked on import) and its text_sha256. Lock notes of D-04 and D-05 (correction of 2026-12-21) and of D-01, D-02, D-03, D-06 and D-07 (corrections of 2026-12-22) cite the signed form by its file name.",
+  "contains": "7 English masters (D-01-001 to D-07-001), 28 options, keys A2 B2 C2 D1. Each must give its approved full_record_v1 fingerprint (checked on import) and its text_sha256. Lock notes of D-04 and D-05 (correction of 2026-12-21) and of D-01, D-02, D-03, D-06 and D-07 (corrections of 2026-12-22) cite the signed form by its file name. source_standard of D-05 and D-07 written as the bare standard numbers (2.05, 2.07), as in Domains F and B.",
   "masters": [
     {
       "item_code": "D-01-001",
@@ -216,7 +216,7 @@
       "key_concept": "Nonexclusion time-out as written: release criterion and maximum duration",
       "question_type": "scenario",
       "difficulty_author": 2,
-      "source_standard": "RBT Ethics Code (2.0) 2.05",
+      "source_standard": "2.05",
       "authority_source": "RBT Test Content Outline (3rd ed.), D.5. Cooper, Heron, and Heward (3rd ed.), ch. 15, Negative Punishment; sections \"Time-Out Tactics for Applied Settings\" and \"Nonexclusion Time-Out\" (term in the book: nonexclusion time-out) (title verified in the book, 2026-12-11). RBT Ethics Code (2.0), §2.05 (verified 2026-12-08); §2.04 as support.",
       "authority_version": "Cooper 3rd ed. (2020); RBT Ethics Code 2.0",
       "source_checked_on": "2026-12-11",
@@ -318,7 +318,7 @@
       "key_concept": "Two-part written elopement protocol: identify which part applies; the alert right away, notification after trained support staff arrive",
       "question_type": "scenario",
       "difficulty_author": 2,
-      "source_standard": "RBT Ethics Code (2.0) 2.07",
+      "source_standard": "2.07",
       "authority_source": "RBT Test Content Outline (3rd ed.), D.7. RBT Ethics Code (2.0), §2.07 (verified 2026-12-08): protective action, organization policies, reporting to the supervisor, documentation. The two parts of the protocol and their timing come from the fictional written protocol, not from the Code. No Cooper section.",
       "authority_version": "RBT Ethics Code 2.0",
       "source_checked_on": "2026-12-08",

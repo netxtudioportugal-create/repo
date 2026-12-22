@@ -51,7 +51,8 @@ class DomainDImportTest extends TestCase
             }
         }
         $this->assertNull($items['D-01-001']->source_ref);
-        $this->assertSame('RBT Ethics Code (2.0) 2.05', $items['D-05-001']->source_ref);
+        $this->assertSame('2.05', $items['D-05-001']->source_ref);
+        $this->assertSame('2.07', $items['D-07-001']->source_ref);
         $this->assertSame(28, ItemTranslation::whereIn('item_id', $items->pluck('id'))->where('locale', '!=', 'en-US')->count());
     }
 
@@ -158,5 +159,67 @@ class DomainDImportTest extends TestCase
         $en = Item::where('code', 'D-01-001')->sole()->translations()->where('locale', 'en-US')->sole();
         $en->update(['rationale' => $en->rationale.' Changed.']);
         $this->assertSame('pending', Item::where('code', 'D-01-001')->with('translations')->sole()->reviewState()['bcba']);
+    }
+
+    /** Staging imported D with "RBT Ethics Code (2.0) 2.05/2.07": the format correction, dry run first. */
+    private function importOldFormat(): void
+    {
+        $this->seedTaxonomy();
+        $file = $this->pilotStep(2, 'domain-d');
+        foreach ($file['masters'] as &$m) {
+            if ($m['source_standard']) {
+                $m['source_standard'] = 'RBT Ethics Code (2.0) '.$m['source_standard'];
+            }
+        }
+        $this->importFile($file);
+        $this->importFile($this->pilotStep(3, 'domain-d'));
+        app(\App\Services\FairnessDecisions::class)->record($this->pilotStep(5, 'domain-d')['fairness']);
+    }
+
+    public function test_the_format_correction_is_a_dry_run_until_the_bcba_decision_is_in_the_file(): void
+    {
+        $this->importOldFormat();
+        \App\Models\User::factory()->role(\App\Enums\StaffRole::Admin)->create(['name' => 'Ana Costa', 'email' => 'ana.costa@example.com']);
+
+        $this->artisan('pilot:import', ['--batch' => 'domain-d-format-v1', '--step' => 1, '--dry-run' => true, '--by' => 'ana.costa@example.com'])
+            ->expectsOutputToContain('D-05-001: master_version 1 → 2')->expectsOutputToContain('dry run only')->assertSuccessful();
+        $this->artisan('pilot:import', ['--batch' => 'domain-d-format-v1', '--step' => 1, '--by' => 'ana.costa@example.com'])->assertFailed();
+        $this->assertSame('RBT Ethics Code (2.0) 2.05', Item::where('code', 'D-05-001')->value('source_ref'));
+    }
+
+    public function test_the_format_correction_keeps_fairness_and_translations_although_explanations_cite_the_standard(): void
+    {
+        $this->importOldFormat();
+        $file = $this->pilotStep(1, 'domain-d-format-v1')['master_source_corrections'];
+        foreach ($file['corrections'] as &$row) {
+            unset($row['approval_pending']);
+            $row['approved_on'] = '2026-12-22';
+        }
+        $text = Item::where('code', 'D-05-001')->with('translations')->sole()->textSha256();
+
+        app(\App\Services\MasterSourceCorrections::class)->apply($file);
+
+        foreach (['D-05-001' => '2.05', 'D-07-001' => '2.07'] as $code => $standard) {
+            $item = Item::where('code', $code)->with('domain', 'task', 'translations', 'fairnessReviews', 'ipClearances', 'carryOvers')->sole();
+            $this->assertSame([$standard, 2], [$item->source_ref, $item->master_version]);
+            $this->assertNotNull($item->currentFairnessReview());
+            $this->assertSame('approve', $item->reviewState()['bcba']);
+            foreach ($item->currentTranslations()->reject(fn ($t) => $t->locale === 'en-US') as $t) {
+                $this->assertSame(['approved', 2], [$t->language_status->value, $t->source_master_version]);
+            }
+        }
+        $this->assertSame($text, Item::where('code', 'D-05-001')->with('translations')->sole()->textSha256());
+    }
+
+    public function test_a_staging_with_the_corrected_file_has_nothing_to_correct(): void
+    {
+        $this->seedTaxonomy();
+        $this->importFile($this->pilotStep(2, 'domain-d'));
+        $this->importFile($this->pilotStep(3, 'domain-d'));
+
+        $report = app(\App\Services\MasterSourceCorrections::class)->apply($this->pilotStep(1, 'domain-d-format-v1')['master_source_corrections']);
+
+        $this->assertSame(['D-05-001', 'D-07-001'], $report['unchanged']);
+        $this->assertSame(1, Item::where('code', 'D-05-001')->value('master_version'));
     }
 }

@@ -1,0 +1,57 @@
+{
+  "source": "Domain D source_standard format correction (request of 2026-12-22); BCBA decision pending",
+  "batch": "domain-d-format-v1",
+  "phase": 1,
+  "step": 1,
+  "contains": "D-05-001 and D-07-001: source_standard \"RBT Ethics Code (2.0) 2.05/2.07\" → \"2.05\"/\"2.07\" (same standard), master_version 1 → 2, candidate text and lock notes unchanged. Fairness and language records kept for master v2. Dry run only until the BCBA decision is in the file.",
+  "master_source_corrections": {
+    "corrections": [
+      {
+        "item_code": "D-05-001",
+        "from_master_version": 1,
+        "to_master_version": 2,
+        "text_sha256": "8e57af02ded50c0293c4ddb0af9f07d1157cf5a0ec1daaba2e4255018ef89729",
+        "fields": {
+          "source_standard": "2.05",
+          "authority_source": "RBT Test Content Outline (3rd ed.), D.5. Cooper, Heron, and Heward (3rd ed.), ch. 15, Negative Punishment; sections \"Time-Out Tactics for Applied Settings\" and \"Nonexclusion Time-Out\" (term in the book: nonexclusion time-out) (title verified in the book, 2026-12-11). RBT Ethics Code (2.0), §2.05 (verified 2026-12-08); §2.04 as support.",
+          "authority_version": "Cooper 3rd ed. (2020); RBT Ethics Code 2.0",
+          "source_checked_on": "2026-12-11"
+        },
+        "lock_note": "English master v1.2 LOCKED 2026-12-11 (Flow_ExamPrep_DomainD_D02_D04_D05_Approve_and_Lock_FILLABLE.pdf, signed 2026-12-11); approved_fingerprint (full_record_v1) 7bf8029d487010b4a62992ba1c5c39bdc4c4685d21b2408f6fe05fd1533f3db7; text_sha256 8e57af02ded5 (stem, options, rationales; a text check, not the item fingerprint); rule source: RBT Ethics Code (2.0), §2.05; review trigger: revision or replacement of the cited standard",
+        "approval": "source_standard written as the bare standard number (format only; the cited standard is unchanged)",
+        "approved_by": "Americo Silva, MS, BCBA, IBA",
+        "approved_on": null,
+        "approval_pending": true,
+        "carry_over": {
+          "fairness": true,
+          "translations": true,
+          "basis": "Kept with unchanged text (text_sha256 equal) and the same cited standard; source_standard format only",
+          "reference": "BCBA decision on the source_standard format (pending: replace with the signed form or record)"
+        }
+      },
+      {
+        "item_code": "D-07-001",
+        "from_master_version": 1,
+        "to_master_version": 2,
+        "text_sha256": "4e0461725c51c5ff7f923e530418f7cbadd6b6a7bb1aa06f16121c27a623725c",
+        "fields": {
+          "source_standard": "2.07",
+          "authority_source": "RBT Test Content Outline (3rd ed.), D.7. RBT Ethics Code (2.0), §2.07 (verified 2026-12-08): protective action, organization policies, reporting to the supervisor, documentation. The two parts of the protocol and their timing come from the fictional written protocol, not from the Code. No Cooper section.",
+          "authority_version": "RBT Ethics Code 2.0",
+          "source_checked_on": "2026-12-08"
+        },
+        "lock_note": "English master v1.6 LOCKED 2026-12-12 (Flow_ExamPrep_DomainD_D02_D07_Approve_and_Lock_SIGNED.pdf, signed 2026-12-12); approved_fingerprint (full_record_v1) 003d5da1aa30e1531e570e2a2f539685ebad35d0e1f8494ac34cac6aecbade87; text_sha256 4e0461725c51 (stem, options, rationales; a text check, not the item fingerprint); rule source: RBT Ethics Code (2.0), §2.07; review trigger: revision or replacement of the cited standard. The fictional protocol, not §2.07, determines the sequence of actions",
+        "approval": "source_standard written as the bare standard number (format only; the cited standard is unchanged)",
+        "approved_by": "Americo Silva, MS, BCBA, IBA",
+        "approved_on": null,
+        "approval_pending": true,
+        "carry_over": {
+          "fairness": true,
+          "translations": true,
+          "basis": "Kept with unchanged text (text_sha256 equal) and the same cited standard; source_standard format only",
+          "reference": "BCBA decision on the source_standard format (pending: replace with the signed form or record)"
+        }
+      }
+    ]
+  }
+}
