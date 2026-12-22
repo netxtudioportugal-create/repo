@@ -33,7 +33,17 @@ class User extends Authenticatable
     }
 
     /**
-     * May this account take an action that needs $role (null: any acting staff)?
+     * May this account take review steps (send to review, send back to draft)?
+     * Not read-only accounts, and not ip_clearance accounts, which only record IP.
+     */
+    public function takesReviewSteps(): bool
+    {
+        return ! $this->isReadOnly() && $this->role !== StaffRole::IpClearance;
+    }
+
+    /**
+     * May this account take an action that needs $role (null: any acting staff
+     * that takes review steps)?
      * A read-only account can never act, whatever the role asked for.
      */
     public function hasRole(?string $role): bool
@@ -43,7 +53,7 @@ class User extends Authenticatable
         }
 
         if ($role === null) {
-            return true;
+            return $this->takesReviewSteps();
         }
 
         return $this->role->covers($role);

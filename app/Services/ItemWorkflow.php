@@ -49,6 +49,9 @@ class ItemWorkflow
         if ($by->isReadOnly()) {
             throw new AuthorizationException('Read-only access.');
         }
+        if (! $by->takesReviewSteps()) {
+            throw new AuthorizationException('An IP clearance account does not take review steps.');
+        }
 
         if (! $item->status->canReturnToDraft()) {
             throw ValidationException::withMessages(['status' => 'This item cannot be returned to draft.']);
@@ -86,7 +89,7 @@ class ItemWorkflow
 
     /**
      * Records an IP clearance decision on the item's current master, with the
-     * reference of the document the decision rests on. Admin or bcba_ip_reviewer. Who decided
+     * reference of the document the decision rests on. Admin, ip_clearance or bcba_ip_reviewer. Who decided
      * ($decidedBy, e.g. Americo Silva with the signed document; by default the
      * account's own name) and who entered it (the account $by) are kept
      * apart. It does not change the item's status.
@@ -94,7 +97,7 @@ class ItemWorkflow
     public function recordIpClearance(Item $item, User $by, string $decision, string $reference, ?string $note = null, ?string $decidedBy = null): IpClearance
     {
         if ($by->isReadOnly() || ! $by->hasRole(StaffRole::IP_CLEARANCE)) {
-            throw new AuthorizationException('Only an account with IP permission (admin or bcba_ip_reviewer) can record IP clearance.');
+            throw new AuthorizationException('Only an account with IP permission (admin, ip_clearance or bcba_ip_reviewer) can record IP clearance.');
         }
         if (! config('examprep.ip_authorization_signed')) {
             throw ValidationException::withMessages(['authorization' => 'IP decisions are entered only after the IP Clearance Authorization is signed (EXAMPREP_IP_AUTHORIZATION_SIGNED). Nothing was recorded.']);
@@ -137,7 +140,7 @@ class ItemWorkflow
     }
 
     /**
-     * Voids an IP clearance entry recorded in error. Admin or bcba_ip_reviewer, with a reason.
+     * Voids an IP clearance entry recorded in error. Admin, ip_clearance or bcba_ip_reviewer, with a reason.
      * The entry stays in the history; it is not a "not cleared" decision. The
      * item's IP clearance goes back to its latest valid decision on the current
      * master, or to pending when there is none.
@@ -145,7 +148,7 @@ class ItemWorkflow
     public function voidIpClearance(IpClearance $entry, User $by, string $reason): IpClearance
     {
         if ($by->isReadOnly() || ! $by->hasRole(StaffRole::IP_CLEARANCE)) {
-            throw new AuthorizationException('Only an account with IP permission (admin or bcba_ip_reviewer) can void an IP clearance entry.');
+            throw new AuthorizationException('Only an account with IP permission (admin, ip_clearance or bcba_ip_reviewer) can void an IP clearance entry.');
         }
         if (! $by->hasPersonalName()) {
             throw ValidationException::withMessages(['name' => "The void is recorded under the account name, and \"{$by->name}\" does not identify a person. Set your full name first (php artisan staff:name)."]);
@@ -177,7 +180,7 @@ class ItemWorkflow
     /**
      * Adds a correction note to IP clearance entries, all or none. The entries
      * are not changed: decision, "By" name and void reason stay as recorded;
-     * the note is kept next to them, under the writer's name. Admin or bcba_ip_reviewer. Not
+     * the note is kept next to them, under the writer's name. Admin, ip_clearance or bcba_ip_reviewer. Not
      * an IP decision, so it does not wait for the IP Clearance Authorization.
      * An entry that already has this exact note is left as it is.
      *
@@ -187,7 +190,7 @@ class ItemWorkflow
     public function noteIpClearances(iterable $entries, User $by, string $note): int
     {
         if ($by->isReadOnly() || ! $by->hasRole(StaffRole::IP_CLEARANCE)) {
-            throw new AuthorizationException('Only an account with IP permission (admin or bcba_ip_reviewer) can add a note to an IP clearance entry.');
+            throw new AuthorizationException('Only an account with IP permission (admin, ip_clearance or bcba_ip_reviewer) can add a note to an IP clearance entry.');
         }
         if (! $by->hasPersonalName()) {
             throw ValidationException::withMessages(['name' => "The note is recorded under the account name, and \"{$by->name}\" does not identify a person. Set your full name first (php artisan staff:name)."]);

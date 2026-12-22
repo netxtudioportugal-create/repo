@@ -51,7 +51,7 @@
                     @else
                         <p class="muted small">The next step needs the {{ str_replace('_', ' ', $step[1]) }} role.</p>
                     @endif
-                    @if ($item->status->canReturnToDraft())
+                    @if ($item->status->canReturnToDraft() && $user->takesReviewSteps())
                         <button class="btn ghost" name="direction" value="draft">Send back to draft</button>
                     @endif
                     @if ($user->hasRole('admin') && $step[0] !== \App\Enums\ItemStatus::Retired)

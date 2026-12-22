@@ -14,7 +14,7 @@ class RecordIpClearance extends Command
 {
     protected $signature = 'items:ip-clearance
         {codes* : Item codes}
-        {--by= : Email of the account that enters the decision (admin or bcba_ip_reviewer)}
+        {--by= : Email of the account that enters the decision (admin, ip_clearance or bcba_ip_reviewer)}
         {--decided-by= : Full name of who took the decision, as on the signed document (default: the account\'s name)}
         {--decision=cleared : cleared or not_cleared}
         {--reference= : Document or record the decision rests on (required)}
@@ -28,7 +28,7 @@ class RecordIpClearance extends Command
         $codes = collect($this->argument('codes'))->unique()->values();
         $admin = User::where('email', $this->option('by'))->first();
         if (! $admin) {
-            $this->error('Give the email of an account with IP permission (admin or bcba_ip_reviewer) with --by=.');
+            $this->error('Give the email of an account with IP permission (admin, ip_clearance or bcba_ip_reviewer) with --by=.');
 
             return self::FAILURE;
         }

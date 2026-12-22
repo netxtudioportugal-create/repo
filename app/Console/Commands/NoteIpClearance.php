@@ -13,7 +13,7 @@ class NoteIpClearance extends Command
 {
     protected $signature = 'items:ip-clearance-note
         {entries* : Entry numbers, as items:ip-history lists them (e.g. 1 2 3, or 1-11)}
-        {--by= : Email of the account writing the note (admin or bcba_ip_reviewer)}
+        {--by= : Email of the account writing the note (admin, ip_clearance or bcba_ip_reviewer)}
         {--note= : The correction note (required)}
         {--dry-run : Show the entries without writing}';
 
@@ -51,7 +51,7 @@ class NoteIpClearance extends Command
 
         $admin = User::where('email', $this->option('by'))->first();
         if (! $admin) {
-            $this->error('Give the email of an account with IP permission (admin or bcba_ip_reviewer) with --by=.');
+            $this->error('Give the email of an account with IP permission (admin, ip_clearance or bcba_ip_reviewer) with --by=.');
 
             return self::FAILURE;
         }

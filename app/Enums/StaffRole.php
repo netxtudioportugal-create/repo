@@ -13,6 +13,13 @@ enum StaffRole: string
      * else: no fairness or language review, export, release or retire.
      */
     case BcbaIpReviewer = 'bcba_ip_reviewer';
+
+    /**
+     * IP clearance only: record, void and note IP entries, under the same
+     * checks as admin (signed IP Clearance Authorization, a person's name on
+     * the account). No review step, export, release or retire.
+     */
+    case IpClearance = 'ip_clearance';
     case FairnessReviewer = 'fairness_reviewer';
     case LanguageReviewer = 'language_reviewer';
     case Tester = 'tester';
@@ -31,6 +38,7 @@ enum StaffRole: string
     {
         return match ($this) {
             self::Admin => true,
+            self::IpClearance => $permission === self::IP_CLEARANCE,
             self::BcbaIpReviewer => in_array($permission, [self::BcbaIpReviewer->value, self::BcbaReviewer->value, self::IP_CLEARANCE], true),
             default => $this->value === $permission,
         };

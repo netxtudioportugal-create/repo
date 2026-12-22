@@ -14,7 +14,7 @@ class VoidIpClearance extends Command
     protected $signature = 'items:ip-clearance-void
         {code : Item code}
         {--entry= : Id of the entry to void (required when the item has more than one valid entry)}
-        {--by= : Email of the account (admin or bcba_ip_reviewer)}
+        {--by= : Email of the account (admin, ip_clearance or bcba_ip_reviewer)}
         {--reason= : Why the entry is void (required)}
         {--dry-run : Show the entries without writing}';
 
@@ -44,7 +44,7 @@ class VoidIpClearance extends Command
 
         $admin = User::where('email', $this->option('by'))->first();
         if (! $admin) {
-            $this->error('Give the email of an account with IP permission (admin or bcba_ip_reviewer) with --by=.');
+            $this->error('Give the email of an account with IP permission (admin, ip_clearance or bcba_ip_reviewer) with --by=.');
 
             return self::FAILURE;
         }

@@ -11,7 +11,7 @@ use Illuminate\Support\Str;
 
 class CreateStaffUser extends Command
 {
-    protected $signature = 'staff:create {email} {--name=} {--role=tester : admin, bcba_reviewer, bcba_ip_reviewer (BCBA review and IP clearance), fairness_reviewer, language_reviewer, tester or viewer (read-only)} {--generate-password : Generate a strong password and print it once, for non-interactive terminals}';
+    protected $signature = 'staff:create {email} {--name=} {--role=tester : admin, bcba_reviewer, bcba_ip_reviewer (BCBA review and IP clearance), ip_clearance (IP clearance only), fairness_reviewer, language_reviewer, tester or viewer (read-only)} {--generate-password : Generate a strong password and print it once, for non-interactive terminals}';
 
     protected $description = 'Create or update a staff account for the review area';
 

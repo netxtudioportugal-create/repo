@@ -103,6 +103,12 @@ O papel **`bcba_ip_reviewer`** é a conta individual de quem faz a revisão BCBA
 php artisan staff:create a.silva@exemplo.com --name="Americo Silva" --role=bcba_ip_reviewer --generate-password
 ```
 
+O papel **`ip_clearance`** faz só as ações de IP clearance (registar, anular e anotar entradas), com as mesmas exigências do admin: a Autorização de IP clearance assinada (`EXAMPREP_IP_AUTHORIZATION_SIGNED`) e um nome de pessoa na conta. Não envia itens para revisão, não os devolve a draft, não faz nenhum passo de revisão, nem exporta, liberta ou retira.
+
+```bash
+php artisan staff:create ip@exemplo.com --name="Nome Apelido" --role=ip_clearance --generate-password
+```
+
 O revisor aprova a versão que leu: se o item mudar enquanto a página está aberta, a aprovação é recusada.
 
 ### Locales
@@ -205,9 +211,9 @@ php artisan pilot:import --batch=ptbr-corrections-v1 --step=1
 - Nunca escreve nos masters en-US, nos registos uk-UA e ru-UA, nem na tabela de itens (chaves, ordem das opções, campos BCBA e de liberação). O comando confirma isso no fim.
 - Um status vindo deste ficheiro fica marcado (`status_source`) e uma reimportação de um passo anterior não o desfaz.
 
-### IP clearance (admin ou bcba_ip_reviewer)
+### IP clearance (admin, ip_clearance ou bcba_ip_reviewer)
 
-Todos os itens nascem com `ip_clearance: pending`, e nenhuma importação o altera. Só um admin ou a conta `bcba_ip_reviewer` regista a decisão (`cleared` ou `not_cleared`), com a referência do documento em que se baseia, no botão da página do item ou em lote:
+Todos os itens nascem com `ip_clearance: pending`, e nenhuma importação o altera. Só um admin ou uma conta `ip_clearance` ou `bcba_ip_reviewer` regista a decisão (`cleared` ou `not_cleared`), com a referência do documento em que se baseia, no botão da página do item ou em lote:
 
 ```bash
 php artisan items:ip-clearance F-01-001 A-01-001 B-01-001 ... --by=admin@exemplo.com --reference="..." --dry-run
