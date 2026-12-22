@@ -3,7 +3,7 @@
   "batch": "domain-d",
   "phase": 1,
   "step": 2,
-  "contains": "7 English masters (D-01-001 to D-07-001), 28 options, keys A2 B2 C2 D1. Each must give its approved full_record_v1 fingerprint (checked on import) and its text_sha256. Lock notes of D-04 and D-05 (correction of 2026-12-21) and of D-01, D-03 and D-06 (correction of 2026-12-22) cite the signed form by its file name.",
+  "contains": "7 English masters (D-01-001 to D-07-001), 28 options, keys A2 B2 C2 D1. Each must give its approved full_record_v1 fingerprint (checked on import) and its text_sha256. Lock notes of D-04 and D-05 (correction of 2026-12-21) D-01, D-03, D-06, D-02 and D-07 (corrections of 2026-12-22) cite the signed form by its file name.",
   "masters": [
     {
       "item_code": "D-01-001",
@@ -71,7 +71,7 @@
       "requires_reverification": false,
       "cadence_months": null,
       "status": "draft",
-      "language_notes": "English master v1.2 LOCKED 2026-12-12 (Flow_ExamPrep_DomainD_D02_D07_Approve_and_Lock, signed 2026-12-12); approved_fingerprint (full_record_v1) 6080414c034cd00ab1dc5cfca3bd19524ffef7d65e4116e7fbe0c486d90c9c57; text_sha256 18ba4cca0c6e (stem, options, rationales; a text check, not the item fingerprint)",
+      "language_notes": "English master v1.2 LOCKED 2026-12-12 (Flow_ExamPrep_DomainD_D02_D07_Approve_and_Lock_SIGNED.pdf, signed 2026-12-12); approved_fingerprint (full_record_v1) 6080414c034cd00ab1dc5cfca3bd19524ffef7d65e4116e7fbe0c486d90c9c57; text_sha256 18ba4cca0c6e (stem, options, rationales; a text check, not the item fingerprint)",
       "stem": "Ana's supervisor wrote a plan for hitting the table. The plan says: deliver 30 seconds of praise and conversation every 2 minutes on a fixed-time schedule, whether or not hitting has occurred. The current interval started at 1:00:00. At 1:01:20, Ana hits the table. What should the RBT do at 1:02:00?",
       "options": {
         "A": {
@@ -326,7 +326,7 @@
       "requires_reverification": false,
       "cadence_months": null,
       "status": "draft",
-      "language_notes": "English master v1.6 LOCKED 2026-12-12 (Flow_ExamPrep_DomainD_D02_D07_Approve_and_Lock, signed 2026-12-12); approved_fingerprint (full_record_v1) 003d5da1aa30e1531e570e2a2f539685ebad35d0e1f8494ac34cac6aecbade87; text_sha256 4e0461725c51 (stem, options, rationales; a text check, not the item fingerprint); rule source: RBT Ethics Code (2.0), §2.07; review trigger: revision or replacement of the cited standard. The fictional protocol, not §2.07, determines the sequence of actions",
+      "language_notes": "English master v1.6 LOCKED 2026-12-12 (Flow_ExamPrep_DomainD_D02_D07_Approve_and_Lock_SIGNED.pdf, signed 2026-12-12); approved_fingerprint (full_record_v1) 003d5da1aa30e1531e570e2a2f539685ebad35d0e1f8494ac34cac6aecbade87; text_sha256 4e0461725c51 (stem, options, rationales; a text check, not the item fingerprint); rule source: RBT Ethics Code (2.0), §2.07; review trigger: revision or replacement of the cited standard. The fictional protocol, not §2.07, determines the sequence of actions",
       "stem": "Malik's written emergency protocol has two parts. If Malik leaves the activity room but stays inside the building, the RBT keeps visual contact from a safe distance and notifies the supervisor right away. If Malik leaves the building, the RBT activates the site's emergency alert right away, keeps visual contact from a safe distance, and notifies the supervisor and caregiver after trained support staff arrive. Malik walks out the side door into the parking lot. The RBT can still see him and keeps visual contact from a safe distance. Which timing for the alert and the notifications follows this protocol?",
       "options": {
         "A": {

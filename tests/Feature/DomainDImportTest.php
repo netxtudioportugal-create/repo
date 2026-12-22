@@ -141,12 +141,12 @@ class DomainDImportTest extends TestCase
 
         $references = [
             'D-01-001' => 'Flow_ABA_Exam_Prep_DomainD_Final_Lock_SIGNED.pdf, signed 2026-12-11',
-            'D-02-001' => 'Flow_ExamPrep_DomainD_D02_D07_Approve_and_Lock, signed 2026-12-12',
+            'D-02-001' => 'Flow_ExamPrep_DomainD_D02_D07_Approve_and_Lock_SIGNED.pdf, signed 2026-12-12',
             'D-03-001' => 'Flow_ABA_Exam_Prep_DomainD_Final_Lock_SIGNED.pdf, signed 2026-12-11',
             'D-04-001' => 'Flow_ExamPrep_DomainD_D02_D04_D05_Approve_and_Lock_FILLABLE.pdf, signed 2026-12-11',
             'D-05-001' => 'Flow_ExamPrep_DomainD_D02_D04_D05_Approve_and_Lock_FILLABLE.pdf, signed 2026-12-11',
             'D-06-001' => 'Flow_ABA_Exam_Prep_DomainD_Final_Lock_SIGNED.pdf, signed 2026-12-11',
-            'D-07-001' => 'Flow_ExamPrep_DomainD_D02_D07_Approve_and_Lock, signed 2026-12-12',
+            'D-07-001' => 'Flow_ExamPrep_DomainD_D02_D07_Approve_and_Lock_SIGNED.pdf, signed 2026-12-12',
         ];
         foreach ($references as $code => $reference) {
             $item = Item::where('code', $code)->with('translations', 'fairnessReviews', 'ipClearances')->sole();
