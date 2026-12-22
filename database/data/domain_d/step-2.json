@@ -3,7 +3,7 @@
   "batch": "domain-d",
   "phase": 1,
   "step": 2,
-  "contains": "7 English masters (D-01-001 to D-07-001), 28 options, keys A2 B2 C2 D1. Each must give its approved full_record_v1 fingerprint (checked on import) and its text_sha256. Lock notes of D-04 and D-05 cite the signed form by its file name (correction of 2026-12-21).",
+  "contains": "7 English masters (D-01-001 to D-07-001), 28 options, keys A2 B2 C2 D1. Each must give its approved full_record_v1 fingerprint (checked on import) and its text_sha256. Lock notes of D-04 and D-05 (correction of 2026-12-21) and of D-01, D-03 and D-06 (correction of 2026-12-22) cite the signed form by its file name.",
   "masters": [
     {
       "item_code": "D-01-001",
@@ -20,7 +20,7 @@
       "requires_reverification": false,
       "cadence_months": null,
       "status": "draft",
-      "language_notes": "English master v1.0.1 LOCKED 2026-12-11 (Domain D Batch 1 Final Lock, signed 2026-12-11); approved_fingerprint (full_record_v1) 9ba78379766209ae358941d074fc065770dce4fea18429dc7a073c1e2ceda4bc; text_sha256 b301d6b7c920 (stem, options, rationales; a text check, not the item fingerprint)",
+      "language_notes": "English master v1.0.1 LOCKED 2026-12-11 (Flow_ABA_Exam_Prep_DomainD_Final_Lock_SIGNED.pdf, signed 2026-12-11); approved_fingerprint (full_record_v1) 9ba78379766209ae358941d074fc065770dce4fea18429dc7a073c1e2ceda4bc; text_sha256 b301d6b7c920 (stem, options, rationales; a text check, not the item fingerprint)",
       "stem": "In a fictional example, Leo screams during math tasks. Each time he screams, the adult removes the task and Leo leaves the table. Across sessions, screaming keeps occurring in this arrangement. Which common function does this contingency illustrate?",
       "options": {
         "A": {
@@ -122,7 +122,7 @@
       "requires_reverification": false,
       "cadence_months": null,
       "status": "draft",
-      "language_notes": "English master v1.0.1 LOCKED 2026-12-11 (Domain D Batch 1 Final Lock, signed 2026-12-11); approved_fingerprint (full_record_v1) b8c17c0d19bef5500f20776f33d6de483799453422e6573bc022bcb529cde673; text_sha256 0019e6aa0933 (stem, options, rationales; a text check, not the item fingerprint)",
+      "language_notes": "English master v1.0.1 LOCKED 2026-12-11 (Flow_ABA_Exam_Prep_DomainD_Final_Lock_SIGNED.pdf, signed 2026-12-11); approved_fingerprint (full_record_v1) b8c17c0d19bef5500f20776f33d6de483799453422e6573bc022bcb529cde673; text_sha256 0019e6aa0933 (stem, options, rationales; a text check, not the item fingerprint)",
       "stem": "Ben's supervisor wrote a plan for spitting: a resetting whole-interval DRO with a 5-minute interval. If spitting occurs, the interval restarts from that moment. If 5 minutes pass with no spitting, the RBT delivers a token and starts a new interval. An interval starts at 10:00. Ben spits at 10:03, and no more spitting occurs. When should the RBT deliver the next token?",
       "options": {
         "A": {
@@ -275,7 +275,7 @@
       "requires_reverification": false,
       "cadence_months": null,
       "status": "draft",
-      "language_notes": "English master v1.1.1 LOCKED 2026-12-11 (Domain D Batch 1 Final Lock, signed 2026-12-11); approved_fingerprint (full_record_v1) 473117baae4d5ceeb992df48698bd29999c5b66226e886d26ee5e5b249568a04; text_sha256 470ef679e893 (stem, options, rationales; a text check, not the item fingerprint)",
+      "language_notes": "English master v1.1.1 LOCKED 2026-12-11 (Flow_ABA_Exam_Prep_DomainD_Final_Lock_SIGNED.pdf, signed 2026-12-11); approved_fingerprint (full_record_v1) 473117baae4d5ceeb992df48698bd29999c5b66226e886d26ee5e5b249568a04; text_sha256 470ef679e893 (stem, options, rationales; a text check, not the item fingerprint)",
       "stem": "Rosa's supervisor began an extinction procedure for shouting. All seven sessions were the same length. In the five sessions before extinction began, shouting occurred 4 to 6 times per session. In the first two sessions after extinction began, it occurred 11 and 13 times. Which term describes this change?",
       "options": {
         "A": {
