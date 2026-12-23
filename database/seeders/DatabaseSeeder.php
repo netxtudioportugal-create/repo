@@ -31,7 +31,12 @@ class DatabaseSeeder extends Seeder
         ));
 
         $files = [config('examprep.items_file')];
-        foreach (config('examprep.pilot.batches') as $batch) {
+        foreach (config('examprep.pilot.batches') as $name => $batch) {
+            if (! empty($batch['held'])) {
+                $this->command?->info("{$name}: held ({$batch['held']}), not seeded.");
+
+                continue;
+            }
             foreach ($batch['steps'] as $step) {
                 $files[] = "{$batch['path']}/step-{$step}.json";
             }

@@ -205,6 +205,19 @@ return [
             // and "2.07" (format only), master v1 → v2 with fairness and translations
             // kept. Dry run only until the BCBA decision is in the file. A staging that
             // imported the corrected file reports nothing to correct.
+            // Domain E, batch 1: 4 English masters, 16 rationale-only translations (Mirror
+            // Mode), Yamile Diaz Yut's fairness decisions. Step 4 (retire the 2 Domain E test
+            // items) is done in staging with items:retire. Dry run first.
+            'domain-e' => [
+                'label' => 'Domain E, batch 1, all locales v1',
+                'path' => database_path('data/domain_e'),
+                'domain' => 'E',
+                'steps' => [2, 3, 5],
+                // The 4 signed full_record_v1 fingerprints are not reproduced from the
+                // workbook and the signed forms: the import stops on them (dry run shows
+                // expected and computed). Not seeded until they are resolved.
+                'held' => 'full_record_v1 fingerprints not reproduced yet',
+            ],
             'domain-d-format-v1' => [
                 'label' => 'Domain D source_standard format correction v1 (D-05, D-07)',
                 'path' => database_path('data/domain_d_format_v1'),
