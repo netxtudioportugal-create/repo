@@ -43,271 +43,634 @@
       "ru-UA": "Этика"
     }
   },
-  "tasks_source": "Flow_ExamPrep_Ethics_Import_All_Locales_v2.xlsx (sheet tco_tasks). Internal labels only; official task wording is never stored (IP hold).",
+  "tasks_source": "Flow_ExamPrep_Ethics_Import_All_Locales_v2.xlsx (sheet tco_tasks). Internal labels only; official task wording is never stored (IP hold). Labels for A, B, C, D and E in pt-BR, es-419, uk-UA, ru-UA: drafts of 2026-12-20 from the master terminology glossary v1.4 where it has the term, pending language review (staff screens only).",
   "tasks": {
     "A.1": {
       "domain": "A",
       "labels": {
-        "en-US": "Continuous measurement"
+        "en-US": "Continuous measurement",
+        "pt-BR": "Medição contínua",
+        "es-419": "Medición continua",
+        "uk-UA": "Безперервне вимірювання",
+        "ru-UA": "Непрерывное измерение"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "A.2": {
       "domain": "A",
       "labels": {
-        "en-US": "Discontinuous measurement"
+        "en-US": "Discontinuous measurement",
+        "pt-BR": "Medição descontínua",
+        "es-419": "Medición discontinua",
+        "uk-UA": "Переривчасте вимірювання",
+        "ru-UA": "Дискретное измерение"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "A.3": {
       "domain": "A",
       "labels": {
-        "en-US": "Permanent product recording"
+        "en-US": "Permanent product recording",
+        "pt-BR": "Registro de produto permanente",
+        "es-419": "Registro de producto permanente",
+        "uk-UA": "Реєстрація за постійним продуктом",
+        "ru-UA": "Оценка по продукту реакции"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "A.4": {
       "domain": "A",
       "labels": {
-        "en-US": "Data entry and graph updates"
+        "en-US": "Data entry and graph updates",
+        "pt-BR": "Registro de dados e atualização de gráficos",
+        "es-419": "Registro de datos y actualización de gráficas",
+        "uk-UA": "Внесення даних і оновлення графіків",
+        "ru-UA": "Внесение данных и обновление графиков"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "A.5": {
       "domain": "A",
       "labels": {
-        "en-US": "Observable, measurable descriptions"
+        "en-US": "Observable, measurable descriptions",
+        "pt-BR": "Descrições observáveis e mensuráveis",
+        "es-419": "Descripciones observables y medibles",
+        "uk-UA": "Спостережувані та вимірювані описи",
+        "ru-UA": "Наблюдаемые и измеримые описания"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "A.6": {
       "domain": "A",
       "labels": {
-        "en-US": "Calculating and summarizing data"
+        "en-US": "Calculating and summarizing data",
+        "pt-BR": "Cálculo e resumo de dados",
+        "es-419": "Cálculo y resumen de datos",
+        "uk-UA": "Обчислення та узагальнення даних",
+        "ru-UA": "Вычисление и обобщение данных"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "A.7": {
       "domain": "A",
       "labels": {
-        "en-US": "Trends in graphed data"
+        "en-US": "Trends in graphed data",
+        "pt-BR": "Tendências em dados em gráfico",
+        "es-419": "Tendencias en datos graficados",
+        "uk-UA": "Тенденції в даних на графіку",
+        "ru-UA": "Тенденции в данных на графике"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "A.8": {
       "domain": "A",
       "labels": {
-        "en-US": "Data reliability and procedural fidelity risks"
+        "en-US": "Data reliability and procedural fidelity risks",
+        "pt-BR": "Riscos à confiabilidade dos dados e à fidelidade do procedimento",
+        "es-419": "Riesgos para la confiabilidad de los datos y la fidelidad del procedimiento",
+        "uk-UA": "Ризики для надійності даних і точності виконання процедур",
+        "ru-UA": "Риски для надёжности данных и точности выполнения процедур"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "B.1": {
       "domain": "B",
       "labels": {
-        "en-US": "Preference assessments"
+        "en-US": "Preference assessments",
+        "pt-BR": "Avaliações de preferência",
+        "es-419": "Evaluaciones de preferencias",
+        "uk-UA": "Оцінювання переваг",
+        "ru-UA": "Оценка предпочтений"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "B.2": {
       "domain": "B",
       "labels": {
-        "en-US": "Skill strengths and deficits assessments"
+        "en-US": "Skill strengths and deficits assessments",
+        "pt-BR": "Avaliações de habilidades e déficits",
+        "es-419": "Evaluaciones de fortalezas y déficits de habilidades",
+        "uk-UA": "Оцінювання сильних сторін і дефіцитів навичок",
+        "ru-UA": "Оценка сильных сторон и дефицитов навыков"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "B.3": {
       "domain": "B",
       "labels": {
-        "en-US": "Functional assessment components"
+        "en-US": "Functional assessment components",
+        "pt-BR": "Componentes da avaliação funcional",
+        "es-419": "Componentes de la evaluación funcional",
+        "uk-UA": "Компоненти функціонального оцінювання",
+        "ru-UA": "Компоненты функциональной оценки"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "C.1": {
       "domain": "C",
       "labels": {
-        "en-US": "Positive and negative reinforcement"
+        "en-US": "Positive and negative reinforcement",
+        "pt-BR": "Reforçamento positivo e negativo",
+        "es-419": "Reforzamiento positivo y negativo",
+        "uk-UA": "Позитивне та негативне підкріплення",
+        "ru-UA": "Положительное и отрицательное подкрепление"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "C.2": {
       "domain": "C",
       "labels": {
-        "en-US": "Conditioned reinforcers"
+        "en-US": "Conditioned reinforcers",
+        "pt-BR": "Reforçadores condicionados",
+        "es-419": "Reforzadores condicionados",
+        "uk-UA": "Умовні підкріплювачі",
+        "ru-UA": "Условные подкрепления"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "C.3": {
       "domain": "C",
       "labels": {
-        "en-US": "Discrete-trial teaching"
+        "en-US": "Discrete-trial teaching",
+        "pt-BR": "Ensino por tentativas discretas",
+        "es-419": "Enseñanza por ensayos discretos",
+        "uk-UA": "Навчання методом дискретних проб",
+        "ru-UA": "Обучение методом дискретных проб"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "C.4": {
       "domain": "C",
       "labels": {
-        "en-US": "Naturalistic teaching"
+        "en-US": "Naturalistic teaching",
+        "pt-BR": "Ensino naturalístico",
+        "es-419": "Enseñanza naturalista",
+        "uk-UA": "Натуралістичне навчання",
+        "ru-UA": "Натуралистическое обучение"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "C.5": {
       "domain": "C",
       "labels": {
-        "en-US": "Chaining"
+        "en-US": "Chaining",
+        "pt-BR": "Encadeamento",
+        "es-419": "Encadenamiento",
+        "uk-UA": "Формування поведінкових ланцюжків",
+        "ru-UA": "Формирование поведенческих цепочек"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "C.6": {
       "domain": "C",
       "labels": {
-        "en-US": "Discrimination training"
+        "en-US": "Discrimination training",
+        "pt-BR": "Treino de discriminação",
+        "es-419": "Entrenamiento en discriminación",
+        "uk-UA": "Формування розрізнення стимулів",
+        "ru-UA": "Формирование дифференцировки стимулов"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "C.7": {
       "domain": "C",
       "labels": {
-        "en-US": "Prompting and prompt fading"
+        "en-US": "Prompting and prompt fading",
+        "pt-BR": "Dicas e esvanecimento de dicas",
+        "es-419": "Ayudas y desvanecimiento de ayudas",
+        "uk-UA": "Підказки та поступове згортання підказок",
+        "ru-UA": "Подсказки и постепенное снижение подсказок"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "C.8": {
       "domain": "C",
       "labels": {
-        "en-US": "Generalization"
+        "en-US": "Generalization",
+        "pt-BR": "Generalização",
+        "es-419": "Generalización",
+        "uk-UA": "Генералізація",
+        "ru-UA": "Генерализация"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "C.9": {
       "domain": "C",
       "labels": {
-        "en-US": "Maintenance versus acquisition"
+        "en-US": "Maintenance versus acquisition",
+        "pt-BR": "Manutenção versus aquisição",
+        "es-419": "Mantenimiento frente a adquisición",
+        "uk-UA": "Підтримання навички порівняно з набуттям навички",
+        "ru-UA": "Устойчивость поведения в сравнении с приобретением навыка"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "C.10": {
       "domain": "C",
       "labels": {
-        "en-US": "Shaping"
+        "en-US": "Shaping",
+        "pt-BR": "Modelagem",
+        "es-419": "Moldeamiento",
+        "uk-UA": "Шейпінг (формування поведінки)",
+        "ru-UA": "Шейпинг (формирование поведения)"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "C.11": {
       "domain": "C",
       "labels": {
-        "en-US": "Token economies"
+        "en-US": "Token economies",
+        "pt-BR": "Economias de fichas",
+        "es-419": "Economías de fichas",
+        "uk-UA": "Жетонні системи підкріплення",
+        "ru-UA": "Жетонные системы подкреплений"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "D.1": {
       "domain": "D",
       "labels": {
-        "en-US": "Functions of behavior"
+        "en-US": "Functions of behavior",
+        "pt-BR": "Funções do comportamento",
+        "es-419": "Funciones de la conducta",
+        "uk-UA": "Функції поведінки",
+        "ru-UA": "Функции поведения"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "D.2": {
       "domain": "D",
       "labels": {
-        "en-US": "Antecedent interventions"
+        "en-US": "Antecedent interventions",
+        "pt-BR": "Intervenções antecedentes",
+        "es-419": "Intervenciones antecedentes",
+        "uk-UA": "Антецедентні втручання",
+        "ru-UA": "Антецедентные вмешательства"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "D.3": {
       "domain": "D",
       "labels": {
-        "en-US": "Differential reinforcement"
+        "en-US": "Differential reinforcement",
+        "pt-BR": "Reforçamento diferencial",
+        "es-419": "Reforzamiento diferencial",
+        "uk-UA": "Диференційне підкріплення",
+        "ru-UA": "Дифференцированное подкрепление"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "D.4": {
       "domain": "D",
       "labels": {
-        "en-US": "Extinction"
+        "en-US": "Extinction",
+        "pt-BR": "Extinção",
+        "es-419": "Extinción",
+        "uk-UA": "Згасання",
+        "ru-UA": "Гашение"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "D.5": {
       "domain": "D",
       "labels": {
-        "en-US": "Punishment procedures"
+        "en-US": "Punishment procedures",
+        "pt-BR": "Procedimentos de punição",
+        "es-419": "Procedimientos de castigo",
+        "uk-UA": "Процедури покарання",
+        "ru-UA": "Процедуры наказания"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "D.6": {
       "domain": "D",
       "labels": {
-        "en-US": "Secondary effects of extinction and punishment"
+        "en-US": "Secondary effects of extinction and punishment",
+        "pt-BR": "Efeitos secundários da extinção e da punição",
+        "es-419": "Efectos secundarios de la extinción y el castigo",
+        "uk-UA": "Побічні ефекти згасання та покарання",
+        "ru-UA": "Побочные эффекты гашения и наказания"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "D.7": {
       "domain": "D",
       "labels": {
-        "en-US": "Crisis and emergency procedures"
+        "en-US": "Crisis and emergency procedures",
+        "pt-BR": "Procedimentos de crise e emergência",
+        "es-419": "Procedimientos de crisis y emergencia",
+        "uk-UA": "Процедури в кризових і надзвичайних ситуаціях",
+        "ru-UA": "Процедуры в кризисных и чрезвычайных ситуациях"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "E.1": {
       "domain": "E",
       "labels": {
-        "en-US": "Communicating team concerns to the supervisor"
+        "en-US": "Communicating team concerns to the supervisor",
+        "pt-BR": "Comunicar preocupações da equipe ao supervisor",
+        "es-419": "Comunicar las inquietudes del equipo al supervisor",
+        "uk-UA": "Повідомлення супервізору про занепокоєння команди",
+        "ru-UA": "Сообщение супервизору о проблемах в команде"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "E.2": {
       "domain": "E",
       "labels": {
-        "en-US": "Seeking clinical direction"
+        "en-US": "Seeking clinical direction",
+        "pt-BR": "Buscar orientação clínica",
+        "es-419": "Buscar orientación clínica",
+        "uk-UA": "Звернення по клінічні вказівки",
+        "ru-UA": "Обращение за клиническими указаниями"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "E.3": {
       "domain": "E",
       "labels": {
-        "en-US": "Reporting variables that affect progress"
+        "en-US": "Reporting variables that affect progress",
+        "pt-BR": "Relatar variáveis que afetam o progresso",
+        "es-419": "Informar variables que afectan el progreso",
+        "uk-UA": "Повідомлення про чинники, що впливають на прогрес",
+        "ru-UA": "Сообщение о факторах, влияющих на прогресс"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "E.4": {
       "domain": "E",
       "labels": {
-        "en-US": "Objective session reporting"
+        "en-US": "Objective session reporting",
+        "pt-BR": "Relato objetivo da sessão",
+        "es-419": "Informe objetivo de la sesión",
+        "uk-UA": "Об’єктивний звіт про сесію",
+        "ru-UA": "Объективный отчёт о сеансе"
       },
       "source_version": "Updated 09/2024",
-      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/"
+      "source_url": "https://www.bacb.com/wp-content/rbt-outline-3rdEd/",
+      "labels_status": {
+        "en-US": "internal label",
+        "pt-BR": "draft, pending language review",
+        "es-419": "draft, pending language review",
+        "uk-UA": "draft, pending language review",
+        "ru-UA": "draft, pending language review"
+      }
     },
     "F.1": {
       "domain": "F",

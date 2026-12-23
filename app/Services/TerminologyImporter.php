@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\TerminologyTerm;
+use App\Rules\PersonalName;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
@@ -111,8 +112,8 @@ class TerminologyImporter
             'dictionary_version' => ['required', 'string', 'regex:/^\d+\.\d+$/'],
             'package' => ['nullable', 'string'],
             'effective_on' => ['nullable', 'date_format:Y-m-d'],
-            'reviewer' => ['nullable', 'string', 'required_if:review_status,completed'],
-            'approved_by' => ['nullable', 'string'],
+            'reviewer' => ['nullable', 'string', 'required_if:review_status,completed', new PersonalName],
+            'approved_by' => ['nullable', 'string', new PersonalName],
             'review_status' => ['required', 'in:not_applicable,required,completed'],
             'locales' => ['required', 'array', 'min:1'],
             'locales.*' => ['in:'.$locales],

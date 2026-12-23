@@ -34,16 +34,23 @@ class PracticeService
         return $this->start($learner, SessionMode::Timed, $items, $staff);
     }
 
-    public static function timedMinutes(int $count): int
+    /** Total time of a timed set, in seconds: round(questions x 5400 / 85). */
+    public static function timedSeconds(int $count): int
     {
-        return $count * config('examprep.timed.minutes_per_item') + config('examprep.timed.extra_minutes');
+        return (int) round($count * config('examprep.timed.exam_seconds') / config('examprep.timed.exam_questions'));
+    }
+
+    /** Warning points (minutes left) that fall inside a set of this length, largest first. */
+    public static function timedWarnings(int $totalSeconds): array
+    {
+        return array_values(array_filter(config('examprep.timed.warnings_minutes'), fn ($m) => $m * 60 < $totalSeconds));
     }
 
     /** Records the first time an item was displayed, for response_time_ms. */
     public function markShown(SessionItem $si): void
     {
         if ($si->shown_at === null) {
-            $si->update(['shown_at' => now()]);
+            $si->forceFill(['shown_at' => now()])->save();
         }
     }
 
@@ -63,9 +70,7 @@ class PracticeService
             $si->fill([
                 'selected_option' => $option,
                 'is_correct' => $this->grader->grade($si->item, $option),
-                'answered_at' => now(),
-                'checked_at' => now(),
-            ])->save();
+            ])->forceFill(['answered_at' => now(), 'checked_at' => now()])->save();
 
             $this->log($session, $si);
 
@@ -92,8 +97,7 @@ class PracticeService
         $si->fill([
             'selected_option' => $option,
             'is_correct' => $this->grader->grade($si->item, $option),
-            'answered_at' => now(),
-        ])->save();
+        ])->forceFill(['answered_at' => now()])->save();
 
         return true;
     }
@@ -111,7 +115,7 @@ class PracticeService
                     ->each(fn (SessionItem $si) => $this->log($session, $si));
             }
 
-            $session->update(['finished_at' => now()]);
+            $session->forceFill(['finished_at' => now()])->save();
 
             return $session;
         });
@@ -142,13 +146,14 @@ class PracticeService
         }
 
         return DB::transaction(function () use ($learner, $mode, $items, $staff, $domain) {
-            $session = PracticeSession::create([
+            // Session times are server-only: set here, never mass-assigned.
+            $session = PracticeSession::forceCreate([
                 'learner_id' => $learner->id,
                 'mode' => $mode,
                 'domain_id' => $domain?->id,
                 'is_staff_test' => $staff,
                 'started_at' => now(),
-                'ends_at' => $mode === SessionMode::Timed ? now()->addMinutes(self::timedMinutes($items->count())) : null,
+                'ends_at' => $mode === SessionMode::Timed ? now()->addSeconds(self::timedSeconds($items->count())) : null,
             ]);
 
             $items->values()->each(fn (Item $item, int $i) => $session->sessionItems()->create([

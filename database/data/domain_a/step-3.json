@@ -1,0 +1,1170 @@
+{
+  "source": "Flow_ExamPrep_DomainA_Import_All_Locales_v2.xlsx",
+  "batch": "domain-a",
+  "phase": 1,
+  "step": 3,
+  "contains": "40 language records (pt-BR, es-419, uk-UA, ru-UA), 160 options, source_master_version 1, all approved with reviewer and date.",
+  "masters": [],
+  "languages": [
+    {
+      "item_code": "A-01-001",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-11-30",
+      "language_notes": "Language review of record signed 2026-11-30 (corrections applied word for word); English fingerprint 2b9651313709",
+      "stem": "Um plano de aquisição de habilidades tem como alvo a latência para iniciar o trabalho independente na carteira. O supervisor pede ao RBT que a meça após a instrução “Comece sua folha de atividades”. Qual procedimento de registro mede a latência?",
+      "options": {
+        "A": {
+          "text": "Iniciar a contagem do tempo no primeiro traço a lápis do cliente e parar quando o cliente colocar o lápis sobre a carteira após o último exercício",
+          "rationale": "Isto mede a duração: o tempo entre o início e o fim da resposta. Não inclui o tempo antes de o cliente começar."
+        },
+        "B": {
+          "text": "Iniciar a contagem do tempo quando o cliente termina um exercício e parar quando o cliente começa o exercício seguinte",
+          "rationale": "Isto mede o tempo entre respostas (IRT), o tempo entre duas respostas sucessivas. Não envolve a instrução."
+        },
+        "C": {
+          "text": "Iniciar a contagem do tempo quando o RBT apresenta a instrução e parar no primeiro traço a lápis do cliente na folha de atividades",
+          "rationale": "Latência é o tempo entre o início de um estímulo, aqui a instrução, e o início da resposta. Parar o cronômetro no primeiro traço a lápis registra apenas quanto tempo o cliente levou para começar."
+        },
+        "D": {
+          "text": "Iniciar a contagem do tempo quando o RBT apresenta a instrução e parar quando o cliente termina o último exercício",
+          "rationale": "Isto combina a latência e o tempo de trabalho, de modo que uma mudança em qualquer um dos dois altera o número. Não isola quanto tempo o cliente levou para começar."
+        }
+      }
+    },
+    {
+      "item_code": "A-02-001",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-11-30",
+      "language_notes": "Language review of record signed 2026-11-30 (corrections applied word for word); English fingerprint 1907d6c4836d",
+      "stem": "Um RBT está usando amostragem momentânea de tempo com intervalos de 2 minutos para registrar a escrita, definida como o lápis do cliente em contato com a folha de atividades. Durante o terceiro intervalo, o cliente escreve nos primeiros 90 segundos. Quando o intervalo termina, o lápis do cliente está sobre a carteira. Como o RBT registra o terceiro intervalo?",
+      "options": {
+        "A": {
+          "text": "Não ocorrência, porque a escrita não estava acontecendo no momento em que o intervalo terminou",
+          "rationale": "A amostragem momentânea de tempo registra apenas se o comportamento está ocorrendo no momento em que o intervalo termina. A escrita na parte anterior do intervalo não conta."
+        },
+        "B": {
+          "text": "Ocorrência, porque a escrita aconteceu em algum momento durante o intervalo",
+          "rationale": "Esta é a regra do registro por intervalo parcial, que registra qualquer ocorrência durante o intervalo. É um procedimento diferente."
+        },
+        "C": {
+          "text": "Ocorrência, porque a escrita ocupou a maior parte do intervalo",
+          "rationale": "A amostragem momentânea de tempo não registra um intervalo conforme o comportamento tenha ocorrido durante a maior parte dele. O registro por intervalo total exige o comportamento durante todo o intervalo, enquanto o registro por intervalo parcial exige apenas alguma ocorrência durante o intervalo."
+        },
+        "D": {
+          "text": "Como 90 segundos de escrita",
+          "rationale": "Registrar segundos é medida de duração, um procedimento contínuo. O RBT está usando amostragem momentânea de tempo."
+        }
+      }
+    },
+    {
+      "item_code": "A-03-001",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-11-30",
+      "language_notes": "Language review of record signed 2026-11-30 (corrections applied word for word); English fingerprint c8082f0aa9c2",
+      "stem": "Ao final de um período de 20 minutos de trabalho independente, o RBT planeja registrar o número de cartões com figuras que o cliente emparelhou corretamente, contando os cartões na pasta do cliente. O que o RBT deve confirmar antes de registrar a contagem?",
+      "options": {
+        "A": {
+          "text": "Que um segundo observador conte os cartões ao mesmo tempo",
+          "rationale": "Uma segunda contagem verifica a concordância entre observadores. Não mostra quem produziu os emparelhamentos."
+        },
+        "B": {
+          "text": "Que o RBT tenha observado cada emparelhamento no momento em que foi feito",
+          "rationale": "O registro de produto permanente mede o resultado depois que o comportamento ocorreu, por isso não é necessário observar cada resposta."
+        },
+        "C": {
+          "text": "Que a contagem seja convertida em taxa por minuto antes de ser registrada",
+          "rationale": "O plano pede uma contagem. Converter em taxa é uma decisão de resumo separada e não afeta a validade da contagem."
+        },
+        "D": {
+          "text": "Que somente o cliente tenha colocado cartões na pasta durante o período de trabalho",
+          "rationale": "Uma contagem de produto permanente reflete o comportamento do cliente somente se o próprio cliente o produziu. Se um colega, uma pessoa cuidadora ou um membro da equipe colocou cartões, a contagem deixa de medir as respostas do cliente."
+        }
+      }
+    },
+    {
+      "item_code": "A-04-001",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-11-30",
+      "language_notes": "Language review of record signed 2026-11-30 (corrections applied word for word); English fingerprint cc1faafc1741",
+      "stem": "Um RBT insere dados diários de mandos em um gráfico de linha. A sessão de quarta-feira foi cancelada porque o cliente faltou. Como a quarta-feira deve ser registrada?",
+      "options": {
+        "A": {
+          "text": "Inserir zero na quarta-feira",
+          "rationale": "Zero significa que a sessão ocorreu e o cliente não emitiu mandos. Isso não aconteceu, então um zero distorceria os dados."
+        },
+        "B": {
+          "text": "Não inserir ponto de dados na quarta-feira e anotar que a sessão não ocorreu",
+          "rationale": "Não houve observação, portanto não há valor a ser plotado. Deixar o dia sem ponto de dados e anotar o cancelamento mantém o gráfico como registro fiel do que foi medido. O Padrão 2.02 do RBT Ethics Code (2.0) exige que os RBTs preencham com precisão toda a documentação exigida, incluindo os dados do cliente."
+        },
+        "C": {
+          "text": "Inserir a média dos valores de terça e quinta-feira",
+          "rationale": "Uma média é uma estimativa, não uma observação. Plotá-la acrescentaria um ponto de dados que nunca foi coletado."
+        },
+        "D": {
+          "text": "Repetir o valor de terça-feira na quarta-feira",
+          "rationale": "Repetir um valor anterior cria um ponto de dados que nunca foi coletado."
+        }
+      }
+    },
+    {
+      "item_code": "A-05-001",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-11-30",
+      "language_notes": "Language review of record signed 2026-11-30 (corrections applied word for word); English fingerprint 49820b51e469",
+      "stem": "Qual definição de bater está escrita em termos observáveis e mensuráveis?",
+      "options": {
+        "A": {
+          "text": "O cliente bate em colegas ou adultos com a mão aberta ou fechada sempre que fica chateado durante uma tarefa de trabalho",
+          "rationale": "“Chateado” nomeia um estado interno inferido que um observador não pode ver nem contar."
+        },
+        "B": {
+          "text": "O cliente bate em colegas ou adultos com a mão aberta ou fechada para obter atenção da equipe em atividades em grupo",
+          "rationale": "Isto afirma uma função do comportamento. A função é identificada por meio de avaliação dirigida pelo supervisor; uma definição descreve a forma do comportamento."
+        },
+        "C": {
+          "text": "Qualquer ocorrência em que a mão aberta ou fechada do cliente parte de uma distância de pelo menos 6 polegadas (aproximadamente 15 cm) e toca o corpo de outra pessoa, excluindo “toca aqui” e apertos de mão",
+          "rationale": "A definição informa a topografia, um critério mensurável (distância) e exemplos excluídos, de modo que dois observadores poderiam contar as mesmas ocorrências."
+        },
+        "D": {
+          "text": "O cliente é agressivo com colegas e adultos durante as transições entre atividades da sala de aula",
+          "rationale": "“Agressivo” é um rótulo. Não diz quais movimentos contar, então os observadores poderiam discordar sobre o que conta como ocorrência."
+        }
+      }
+    },
+    {
+      "item_code": "A-01-002",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-11-30",
+      "language_notes": "Language review of record signed 2026-11-30 (corrections applied word for word); English fingerprint a76411c9178e",
+      "stem": "O plano do supervisor define falar fora de vez como falar alto o suficiente para ser ouvido do outro lado da sala sem que o cliente tenha recebido a vez de falar. Cada episódio conta como uma resposta, e um episódio termina após 5 segundos consecutivos sem esse comportamento. Durante uma observação de 10 minutos, o cliente fala fora de vez por 3 segundos, para por 2 segundos, volta a falar por 4 segundos, para por 12 segundos e volta a falar por 2 segundos. Não há nenhuma outra ocorrência. O que o RBT registra?",
+      "options": {
+        "A": {
+          "text": "1 resposta",
+          "rationale": "A pausa de 12 segundos é maior que 5 segundos, então encerra o primeiro episódio. Tratar toda a observação como um único episódio ignora o critério de fim de episódio da definição."
+        },
+        "B": {
+          "text": "2 respostas",
+          "rationale": "A pausa de 2 segundos é menor que o critério de fim de episódio de 5 segundos, então as duas primeiras ocorrências formam um episódio. A pausa de 12 segundos encerra esse episódio, e a última ocorrência inicia um segundo episódio."
+        },
+        "C": {
+          "text": "3 respostas",
+          "rationale": "Contar cada ocorrência separadamente ignora o critério de fim de episódio. Uma pausa menor que 5 segundos não encerra um episódio."
+        },
+        "D": {
+          "text": "9 segundos de falar fora de vez",
+          "rationale": "O total de segundos é uma medida de duração. O plano pede uma contagem de episódios."
+        }
+      }
+    },
+    {
+      "item_code": "A-02-002",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-11-30",
+      "language_notes": "Language review of record signed 2026-11-30 (corrections applied word for word); English fingerprint a8870a8dc650",
+      "stem": "Um RBT está usando registro por intervalo total com intervalos de 15 segundos para registrar o contato com brinquedos, definido como a mão do cliente tocando um brinquedo. Durante o quarto intervalo, o cliente segura um brinquedo nos primeiros 12 segundos, solta-o por 1 segundo e o pega novamente nos últimos 2 segundos. Como o RBT registra o quarto intervalo?",
+      "options": {
+        "A": {
+          "text": "Ocorrência, porque o cliente estava tocando um brinquedo quando o intervalo terminou",
+          "rationale": "Registrar pelo que acontece quando o intervalo termina é a regra da amostragem momentânea de tempo. O RBT está usando registro por intervalo total."
+        },
+        "B": {
+          "text": "Ocorrência, porque o cliente tocou um brinquedo em algum momento do intervalo",
+          "rationale": "Registrar qualquer ocorrência durante o intervalo é a regra do registro por intervalo parcial, um procedimento diferente."
+        },
+        "C": {
+          "text": "Como 14 segundos de contato com brinquedos nesse intervalo",
+          "rationale": "Registrar segundos é medida de duração, um procedimento contínuo. O registro por intervalo total registra cada intervalo como ocorrência ou não ocorrência."
+        },
+        "D": {
+          "text": "Não ocorrência, porque o contato não continuou durante todo o intervalo",
+          "rationale": "No registro por intervalo total, só se marca ocorrência quando o comportamento ocorre durante todo o intervalo. Como houve uma interrupção de 1 segundo, marca-se não ocorrência."
+        }
+      }
+    },
+    {
+      "item_code": "A-06-001",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-11-30",
+      "language_notes": "Language review of record signed 2026-11-30 (corrections applied word for word); English fingerprint 5430b6cd3ebe",
+      "stem": "O supervisor pede ao RBT que relate a taxa de mandos por minuto de cada dia. Na segunda-feira, o cliente emitiu 12 mandos em uma sessão de 30 minutos. Na terça-feira, o cliente emitiu 12 mandos em uma sessão de 60 minutos. Qual resumo está correto?",
+      "options": {
+        "A": {
+          "text": "Segunda-feira 0,4 por minuto; terça-feira 0,2 por minuto",
+          "rationale": "Taxa é a contagem dividida pelo tempo de observação: 12 ÷ 30 = 0,4 e 12 ÷ 60 = 0,2. A contagem foi a mesma nos dois dias, mas a taxa de mandos na terça-feira foi metade da taxa de segunda-feira."
+        },
+        "B": {
+          "text": "Segunda e terça-feira são iguais, com 12 mandos cada",
+          "rationale": "Contagens iguais não são taxas iguais quando as sessões têm durações diferentes. A contagem sozinha não leva em conta o tempo de observação."
+        },
+        "C": {
+          "text": "Segunda-feira 2,5 por minuto; terça-feira 5 por minuto",
+          "rationale": "Dividir minutos por mandos (30 ÷ 12 e 60 ÷ 12) dá a média de minutos por mando, não mandos por minuto."
+        },
+        "D": {
+          "text": "Os dois dias 0,27 por minuto, a partir de 24 mandos em 90 minutos",
+          "rationale": "Juntar os dois dias produz um único valor e esconde a mudança entre os dias. O supervisor pediu a taxa de cada dia."
+        }
+      }
+    },
+    {
+      "item_code": "A-07-001",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-11-30",
+      "language_notes": "Language review of record signed 2026-11-30 (corrections applied word for word); English fingerprint b3f74fbfc32d",
+      "stem": "Um RBT atualiza um gráfico de linha do número de tatos independentes que o cliente emite em cada sessão. Os últimos seis pontos de dados, em ordem, são 4, 6, 5, 7, 8 e 9. Qual descrição da tendência é precisa?",
+      "options": {
+        "A": {
+          "text": "Decrescente, porque o valor caiu da sessão 2 para a sessão 3",
+          "rationale": "Uma única mudança entre dois pontos adjacentes não define a tendência. A tendência descreve a direção ao longo de toda a trajetória dos dados."
+        },
+        "B": {
+          "text": "Crescente, porque os valores sobem de modo geral ao longo das seis sessões",
+          "rationale": "Tendência é a direção geral da trajetória dos dados ao longo de vários pontos de dados. A trajetória vai de 4 a 9, e a queda de 6 para 5 é um ponto de variabilidade que não inverte essa direção."
+        },
+        "C": {
+          "text": "Sem tendência, porque os valores não sobem em todas as sessões",
+          "rationale": "Uma tendência crescente não exige que cada ponto seja maior que o anterior. Alguma variabilidade é comum em dados comportamentais."
+        },
+        "D": {
+          "text": "Nenhuma tendência pode ser descrita até haver pelo menos 10 pontos de dados",
+          "rationale": "Nenhuma regra exige 10 pontos de dados para que uma tendência possa ser descrita. Seis pontos que se movem em uma direção geral consistente bastam para descrevê-la."
+        }
+      }
+    },
+    {
+      "item_code": "A-08-001",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-11-30",
+      "language_notes": "Language review of record signed 2026-11-30 (corrections applied word for word); English fingerprint 0dbd1deed6da",
+      "stem": "Durante duas semanas, um RBT anotou de memória, ao final de cada sessão, a contagem de vezes que o cliente disse “ajuda”, em vez de registrar cada resposta no momento em que ocorria. O supervisor usa o gráfico dessas contagens para decidir se muda o procedimento de ensino. Qual é o principal risco dessa coleta de dados?",
+      "options": {
+        "A": {
+          "text": "Nenhum, se o RBT estimar da mesma forma em todas as sessões, porque o gráfico se mantém consistente",
+          "rationale": "Uma estimativa feita da mesma forma a cada vez pode errar por uma margem semelhante a cada vez. Estimar sempre da mesma forma não garante que a contagem corresponda ao número de respostas que realmente ocorreram."
+        },
+        "B": {
+          "text": "As contagens ficarão abaixo do número real, então o gráfico mostrará uma tendência decrescente",
+          "rationale": "Contagens de memória podem ficar acima ou abaixo do real. A direção do erro é desconhecida, e por isso ele não pode ser corrigido no gráfico."
+        },
+        "C": {
+          "text": "O gráfico pode não refletir o que o cliente fez, então as decisões do plano podem se basear em dados inexatos",
+          "rationale": "Contagens reconstruídas de memória podem diferir das respostas que ocorreram. Como o supervisor usa o gráfico para decidir se muda o procedimento de ensino, contagens inexatas podem levar a uma decisão que não corresponde ao desempenho real do cliente. O Padrão 2.02 do RBT Ethics Code (2.0) exige que os RBTs preencham com precisão toda a documentação exigida, incluindo os dados do cliente."
+        },
+        "D": {
+          "text": "Nenhum, se o supervisor observar uma sessão por mês e as contagens parecerem semelhantes",
+          "rationale": "A concordância em uma sessão observada não garante a exatidão das contagens nas outras sessões. Essas contagens continuam sendo estimativas."
+        }
+      }
+    },
+    {
+      "item_code": "A-01-001",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-11-30",
+      "language_notes": "Language review of record signed 2026-11-30 (corrections applied word for word); English fingerprint 2b9651313709",
+      "stem": "Un plan de adquisición de habilidades tiene como objetivo la latencia para iniciar el trabajo independiente en el pupitre. El supervisor le pide al RBT que la mida después de la instrucción “Empieza tu hoja de trabajo”. ¿Qué procedimiento de registro mide la latencia?",
+      "options": {
+        "A": {
+          "text": "Empezar a medir el tiempo en la primera marca de lápiz del cliente y detenerlo cuando el cliente deja el lápiz después del último ejercicio",
+          "rationale": "Esto mide la duración: el tiempo desde el inicio hasta el final de la respuesta. No incluye el tiempo antes de que el cliente empezara."
+        },
+        "B": {
+          "text": "Empezar a medir el tiempo cuando el cliente termina un ejercicio y detenerlo cuando el cliente empieza el siguiente ejercicio",
+          "rationale": "Esto mide el tiempo entre respuestas (IRT), el tiempo entre dos respuestas sucesivas. No involucra la instrucción."
+        },
+        "C": {
+          "text": "Empezar a medir el tiempo cuando el RBT da la instrucción y detenerlo en la primera marca de lápiz del cliente en la hoja de trabajo",
+          "rationale": "La latencia es el tiempo desde el inicio de un estímulo, en este caso la instrucción, hasta el inicio de la respuesta. Detener el cronómetro en la primera marca de lápiz capta solo cuánto tardó el cliente en empezar."
+        },
+        "D": {
+          "text": "Empezar a medir el tiempo cuando el RBT da la instrucción y detenerlo cuando el cliente termina el último ejercicio",
+          "rationale": "Esto combina la latencia y el tiempo dedicado a trabajar, así que un cambio en cualquiera de los dos cambia el número. No aísla cuánto tardó el cliente en empezar."
+        }
+      }
+    },
+    {
+      "item_code": "A-02-001",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-11-30",
+      "language_notes": "Language review of record signed 2026-11-30 (corrections applied word for word); English fingerprint 1907d6c4836d",
+      "stem": "Un RBT está usando muestreo momentáneo de tiempo con intervalos de 2 minutos para registrar la escritura, definida como el lápiz del cliente en contacto con la hoja de trabajo. Durante el tercer intervalo, el cliente escribe durante los primeros 90 segundos. Cuando termina el intervalo, el lápiz del cliente está sobre el pupitre. ¿Cómo registra el RBT el tercer intervalo?",
+      "options": {
+        "A": {
+          "text": "No ocurrencia, porque la escritura no estaba ocurriendo en el momento en que terminó el intervalo",
+          "rationale": "El muestreo momentáneo de tiempo registra solo si la conducta está ocurriendo en el momento en que termina el intervalo. La escritura durante la parte anterior del intervalo no cuenta."
+        },
+        "B": {
+          "text": "Ocurrencia, porque la escritura ocurrió en algún momento durante el intervalo",
+          "rationale": "Esta es la regla del registro de intervalo parcial, que registra cualquier ocurrencia durante el intervalo. Es un procedimiento diferente."
+        },
+        "C": {
+          "text": "Ocurrencia, porque la escritura ocupó la mayor parte del intervalo",
+          "rationale": "El muestreo momentáneo de tiempo no registra un intervalo según si la conducta ocurrió durante la mayor parte de él. El registro de intervalo total requiere la conducta durante todo el intervalo, mientras que el registro de intervalo parcial requiere solo alguna ocurrencia durante el intervalo."
+        },
+        "D": {
+          "text": "Como 90 segundos de escritura",
+          "rationale": "Registrar segundos es medición de duración, un procedimiento continuo. El RBT está usando muestreo momentáneo de tiempo."
+        }
+      }
+    },
+    {
+      "item_code": "A-03-001",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-11-30",
+      "language_notes": "Language review of record signed 2026-11-30 (corrections applied word for word); English fingerprint c8082f0aa9c2",
+      "stem": "Al final de un período de 20 minutos de trabajo independiente, el RBT planea registrar el número de tarjetas con imágenes que el cliente emparejó correctamente contando las tarjetas en la carpeta del cliente. ¿Qué debe confirmar el RBT antes de registrar el conteo?",
+      "options": {
+        "A": {
+          "text": "Que un segundo observador cuente las tarjetas al mismo tiempo",
+          "rationale": "Un segundo conteo verifica el acuerdo entre observadores. No muestra quién produjo los emparejamientos."
+        },
+        "B": {
+          "text": "Que el RBT haya observado cada emparejamiento en el momento en que se hizo",
+          "rationale": "El registro de producto permanente mide el resultado después de que ocurrió la conducta, por lo que no es necesario observar cada respuesta."
+        },
+        "C": {
+          "text": "Que el conteo se convierta en una tasa por minuto antes de registrarlo",
+          "rationale": "El plan pide un conteo. Convertirlo en tasa es una decisión de resumen aparte y no afecta la validez del conteo."
+        },
+        "D": {
+          "text": "Que solo el cliente haya colocado tarjetas en la carpeta durante el período de trabajo",
+          "rationale": "Un conteo de producto permanente refleja la conducta del cliente solo si el cliente lo produjo por sí solo. Si un compañero, una persona cuidadora o un miembro del personal colocó tarjetas, el conteo ya no mide las respuestas del cliente."
+        }
+      }
+    },
+    {
+      "item_code": "A-04-001",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-11-30",
+      "language_notes": "Language review of record signed 2026-11-30 (corrections applied word for word); English fingerprint cc1faafc1741",
+      "stem": "Un RBT ingresa datos diarios de mandos en una gráfica de líneas. La sesión del miércoles se canceló porque el cliente faltó. ¿Cómo debe registrarse el miércoles?",
+      "options": {
+        "A": {
+          "text": "Ingresar un cero para el miércoles",
+          "rationale": "Un cero significa que la sesión ocurrió y que el cliente no emitió mandos. Eso no ocurrió, así que un cero tergiversaría los datos."
+        },
+        "B": {
+          "text": "No ingresar ningún punto de datos para el miércoles y anotar que la sesión no ocurrió",
+          "rationale": "No hubo observación, así que no hay ningún valor que graficar. Dejar el día sin punto de datos y anotar la cancelación mantiene la gráfica como un registro preciso de lo que se midió. El Estándar 2.02 del RBT Ethics Code (2.0) exige que los RBT completen con precisión toda la documentación requerida, incluidos los datos del cliente."
+        },
+        "C": {
+          "text": "Ingresar el promedio de los valores del martes y del jueves",
+          "rationale": "Un promedio es una estimación, no una observación. Graficarlo agregaría un punto de datos que nunca se recogió."
+        },
+        "D": {
+          "text": "Repetir el valor del martes para el miércoles",
+          "rationale": "Repetir un valor anterior crea un punto de datos que nunca se recogió."
+        }
+      }
+    },
+    {
+      "item_code": "A-05-001",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-11-30",
+      "language_notes": "Language review of record signed 2026-11-30 (corrections applied word for word); English fingerprint 49820b51e469",
+      "stem": "¿Qué definición de golpear está escrita en términos observables y medibles?",
+      "options": {
+        "A": {
+          "text": "El cliente golpea a compañeros o adultos con la mano abierta o cerrada cada vez que está molesto durante una tarea de trabajo",
+          "rationale": "“Molesto” nombra un estado interno inferido que un observador no puede ver ni contar."
+        },
+        "B": {
+          "text": "El cliente golpea a compañeros o adultos con la mano abierta o cerrada para obtener atención del personal en actividades grupales",
+          "rationale": "Esto afirma una función de la conducta. La función se identifica mediante una evaluación dirigida por el supervisor; una definición describe la forma de la conducta."
+        },
+        "C": {
+          "text": "Cualquier ocasión en que la mano abierta o cerrada del cliente parte de una distancia de al menos 6 pulgadas (aproximadamente 15 cm) y toca el cuerpo de otra persona, excepto chocar los cinco y dar la mano",
+          "rationale": "La definición indica la topografía, un criterio medible (la distancia) y ejemplos excluidos, de modo que dos observadores podrían contar las mismas ocurrencias."
+        },
+        "D": {
+          "text": "El cliente es agresivo con compañeros y adultos durante las transiciones entre actividades del salón de clases",
+          "rationale": "“Agresivo” es una etiqueta. No dice qué movimientos contar, así que los observadores podrían no estar de acuerdo sobre qué cuenta como ocurrencia."
+        }
+      }
+    },
+    {
+      "item_code": "A-01-002",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-11-30",
+      "language_notes": "Language review of record signed 2026-11-30 (corrections applied word for word); English fingerprint a76411c9178e",
+      "stem": "El plan del supervisor define hablar fuera de turno como hablar lo bastante alto para que se escuche al otro lado del salón sin que se le haya dado la palabra al cliente. Cada episodio cuenta como una respuesta, y un episodio termina después de 5 segundos consecutivos sin esa conducta. Durante una observación de 10 minutos, el cliente habla fuera de turno durante 3 segundos, se detiene durante 2 segundos, vuelve a hablar durante 4 segundos, se detiene durante 12 segundos y vuelve a hablar durante 2 segundos. No hay ninguna otra ocurrencia. ¿Qué registra el RBT?",
+      "options": {
+        "A": {
+          "text": "1 respuesta",
+          "rationale": "La pausa de 12 segundos es más larga que 5 segundos, así que termina el primer episodio. Tratar toda la observación como un solo episodio ignora el criterio de fin de episodio de la definición."
+        },
+        "B": {
+          "text": "2 respuestas",
+          "rationale": "La pausa de 2 segundos es más corta que el criterio de fin de episodio de 5 segundos, así que las dos primeras ocurrencias forman un episodio. La pausa de 12 segundos termina ese episodio, y la última ocurrencia inicia un segundo episodio."
+        },
+        "C": {
+          "text": "3 respuestas",
+          "rationale": "Contar cada ocurrencia por separado ignora el criterio de fin de episodio. Una pausa de menos de 5 segundos no termina un episodio."
+        },
+        "D": {
+          "text": "9 segundos de hablar fuera de turno",
+          "rationale": "El total de segundos es una medida de duración. El plan pide un conteo de episodios."
+        }
+      }
+    },
+    {
+      "item_code": "A-02-002",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-11-30",
+      "language_notes": "Language review of record signed 2026-11-30 (corrections applied word for word); English fingerprint a8870a8dc650",
+      "stem": "Un RBT está usando registro de intervalo total con intervalos de 15 segundos para registrar el contacto con juguetes, definido como la mano del cliente tocando un juguete. Durante el cuarto intervalo, el cliente sostiene un juguete durante los primeros 12 segundos, lo suelta durante 1 segundo y lo vuelve a tomar durante los últimos 2 segundos. ¿Cómo registra el RBT el cuarto intervalo?",
+      "options": {
+        "A": {
+          "text": "Ocurrencia, porque el cliente estaba tocando un juguete cuando terminó el intervalo",
+          "rationale": "Registrar según lo que ocurre cuando termina el intervalo es la regla del muestreo momentáneo de tiempo. El RBT está usando registro de intervalo total."
+        },
+        "B": {
+          "text": "Ocurrencia, porque el cliente tocó un juguete en algún momento del intervalo",
+          "rationale": "Registrar cualquier ocurrencia durante el intervalo es la regla del registro de intervalo parcial, un procedimiento diferente."
+        },
+        "C": {
+          "text": "Como 14 segundos de contacto con juguetes en ese intervalo",
+          "rationale": "Registrar segundos es medición de duración, un procedimiento continuo. El registro de intervalo total registra cada intervalo como ocurrencia o no ocurrencia."
+        },
+        "D": {
+          "text": "No ocurrencia, porque el contacto no continuó durante todo el intervalo",
+          "rationale": "En el registro de intervalo total, solo se marca ocurrencia cuando la conducta ocurre durante todo el intervalo. Como hubo una interrupción de 1 segundo, se marca no ocurrencia."
+        }
+      }
+    },
+    {
+      "item_code": "A-06-001",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-11-30",
+      "language_notes": "Language review of record signed 2026-11-30 (corrections applied word for word); English fingerprint 5430b6cd3ebe",
+      "stem": "El supervisor le pide al RBT que informe la tasa de mandos por minuto de cada día. El lunes, el cliente emitió 12 mandos en una sesión de 30 minutos. El martes, el cliente emitió 12 mandos en una sesión de 60 minutos. ¿Qué resumen es correcto?",
+      "options": {
+        "A": {
+          "text": "Lunes 0.4 por minuto; martes 0.2 por minuto",
+          "rationale": "La tasa es el conteo dividido entre el tiempo de observación: 12 ÷ 30 = 0.4 y 12 ÷ 60 = 0.2. El conteo fue el mismo ambos días, pero la tasa de mandos del martes fue la mitad de la del lunes."
+        },
+        "B": {
+          "text": "El lunes y el martes son iguales, con 12 mandos cada uno",
+          "rationale": "Conteos iguales no son tasas iguales cuando las sesiones tienen distinta duración. Un conteo por sí solo no tiene en cuenta el tiempo de observación."
+        },
+        "C": {
+          "text": "Lunes 2.5 por minuto; martes 5 por minuto",
+          "rationale": "Dividir minutos entre mandos (30 ÷ 12 y 60 ÷ 12) da el promedio de minutos por mando, no mandos por minuto."
+        },
+        "D": {
+          "text": "Ambos días 0.27 por minuto, a partir de 24 mandos en 90 minutos",
+          "rationale": "Combinar ambos días produce un solo valor y oculta el cambio entre los días. El supervisor pidió la tasa de cada día."
+        }
+      }
+    },
+    {
+      "item_code": "A-07-001",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-11-30",
+      "language_notes": "Language review of record signed 2026-11-30 (corrections applied word for word); English fingerprint b3f74fbfc32d",
+      "stem": "Un RBT actualiza una gráfica de líneas del número de tactos independientes que el cliente emite en cada sesión. Los últimos seis puntos de datos, en orden, son 4, 6, 5, 7, 8 y 9. ¿Qué descripción de la tendencia es precisa?",
+      "options": {
+        "A": {
+          "text": "Decreciente, porque el valor bajó de la sesión 2 a la sesión 3",
+          "rationale": "Un solo cambio entre dos puntos adyacentes no establece la tendencia. La tendencia describe la dirección a lo largo de toda la trayectoria de los datos."
+        },
+        "B": {
+          "text": "Creciente, porque los valores suben en general a lo largo de las seis sesiones",
+          "rationale": "La tendencia es la dirección general de la trayectoria de los datos a lo largo de varios puntos de datos. La trayectoria va de 4 a 9, y la bajada de 6 a 5 es un punto de variabilidad que no invierte esa dirección."
+        },
+        "C": {
+          "text": "Sin tendencia, porque los valores no suben en todas las sesiones",
+          "rationale": "Una tendencia creciente no requiere que cada punto sea más alto que el anterior. Cierta variabilidad es común en los datos conductuales."
+        },
+        "D": {
+          "text": "No se puede describir ninguna tendencia hasta tener al menos 10 puntos de datos",
+          "rationale": "Ninguna regla exige 10 puntos de datos para poder describir una tendencia. Seis puntos que se mueven en una dirección general constante bastan para describirla."
+        }
+      }
+    },
+    {
+      "item_code": "A-08-001",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-11-30",
+      "language_notes": "Language review of record signed 2026-11-30 (corrections applied word for word); English fingerprint 0dbd1deed6da",
+      "stem": "Durante dos semanas, un RBT ha anotado de memoria, al final de cada sesión, el conteo de las veces que el cliente dijo “ayuda”, en lugar de registrar cada respuesta en el momento en que ocurre. El supervisor usa la gráfica de esos conteos para decidir si cambia el procedimiento de enseñanza. ¿Cuál es el principal riesgo de esta recolección de datos?",
+      "options": {
+        "A": {
+          "text": "Ninguno, si el RBT estima de la misma manera en cada sesión, porque la gráfica se mantiene consistente",
+          "rationale": "Una estimación hecha de la misma manera cada vez puede desviarse en una cantidad similar cada vez. Estimar siempre de la misma manera no garantiza que el conteo coincida con el número de respuestas que realmente ocurrieron."
+        },
+        "B": {
+          "text": "Los conteos serán menores que el número real, así que la gráfica mostrará una tendencia decreciente",
+          "rationale": "Los conteos de memoria pueden ser demasiado altos o demasiado bajos. La dirección del error es desconocida, por eso no se puede corregir en la gráfica."
+        },
+        "C": {
+          "text": "La gráfica puede no reflejar lo que hizo el cliente, así que las decisiones del plan pueden basarse en datos inexactos",
+          "rationale": "Los conteos reconstruidos de memoria pueden diferir de las respuestas que ocurrieron. Como el supervisor usa la gráfica para decidir si cambia el procedimiento de enseñanza, los conteos inexactos podrían llevar a una decisión que no corresponda al desempeño real del cliente. El Estándar 2.02 del RBT Ethics Code (2.0) exige que los RBT completen con precisión toda la documentación requerida, incluidos los datos del cliente."
+        },
+        "D": {
+          "text": "Ninguno, si el supervisor observa una sesión al mes y los conteos parecen similares",
+          "rationale": "El acuerdo en una sesión observada no garantiza la exactitud de los conteos en las demás sesiones. Esos conteos siguen siendo estimaciones."
+        }
+      }
+    },
+    {
+      "item_code": "A-01-001",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04 (corrections applied word for word); English fingerprint 2b9651313709",
+      "stem": "План набуття навичок спрямований на латентність початку самостійної роботи за партою. Супервізор просить RBT вимірювати її після інструкції «Почни працювати з робочим аркушем». Яка процедура реєстрації вимірює латентність?",
+      "options": {
+        "A": {
+          "text": "Почати відлік часу з першої позначки олівцем, яку робить клієнт, і зупинити, коли клієнт кладе олівець після останнього завдання",
+          "rationale": "Так вимірюють тривалість: час від початку до кінця реакції. Час до того, як клієнт почав, сюди не входить."
+        },
+        "B": {
+          "text": "Почати відлік часу, коли клієнт завершує одне завдання, і зупинити, коли клієнт починає наступне завдання",
+          "rationale": "Так вимірюють міжреакційний інтервал (IRT), тобто час між двома послідовними реакціями. Інструкцію тут не враховують."
+        },
+        "C": {
+          "text": "Почати відлік часу, коли RBT дає інструкцію, і зупинити на першій позначці олівцем, яку клієнт робить на робочому аркуші",
+          "rationale": "Латентність означає час від початку дії стимулу, у цьому випадку інструкції, до початку реакції. Зупинка відліку на першій позначці олівцем фіксує лише те, скільки часу клієнтові знадобилося, щоб почати."
+        },
+        "D": {
+          "text": "Почати відлік часу, коли RBT дає інструкцію, і зупинити, коли клієнт завершує останнє завдання",
+          "rationale": "Це поєднує латентність і час роботи, тому зміна будь-якого з них змінює результат. Так не можна окремо виміряти, скільки часу клієнтові знадобилося, щоб почати."
+        }
+      }
+    },
+    {
+      "item_code": "A-02-001",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04 (corrections applied word for word); English fingerprint 1907d6c4836d",
+      "stem": "RBT використовує моментну часову вибірку з 2-хвилинними інтервалами, щоб реєструвати письмо, визначене як контакт олівця клієнта з робочим аркушем. Під час третього інтервалу клієнт пише перші 90 секунд. Коли інтервал закінчується, олівець клієнта лежить на парті. Як RBT має зареєструвати третій інтервал?",
+      "options": {
+        "A": {
+          "text": "Поведінка не відбувалася, бо в момент закінчення інтервалу клієнт не писав",
+          "rationale": "Під час моментної часової вибірки реєструють лише те, чи відбувається поведінка в момент закінчення інтервалу. Письмо в попередній частині інтервалу не враховують."
+        },
+        "B": {
+          "text": "Поведінка відбувалася, бо клієнт писав у якийсь момент протягом інтервалу",
+          "rationale": "Це правило реєстрації часткових інтервалів, за яким реєструють будь-який випадок поведінки протягом інтервалу. Це інша процедура."
+        },
+        "C": {
+          "text": "Поведінка відбувалася, бо клієнт писав більшу частину інтервалу",
+          "rationale": "Під час моментної часової вибірки результат інтервалу не визначають за тим, чи відбувалася поведінка більшу частину інтервалу. Реєстрація повних інтервалів вимагає, щоб поведінка тривала протягом усього інтервалу, а реєстрація часткових інтервалів вимагає лише, щоб вона хоча б раз відбулася протягом інтервалу."
+        },
+        "D": {
+          "text": "Як 90 секунд письма",
+          "rationale": "Реєстрація секунд є вимірюванням тривалості, тобто безперервною процедурою. RBT використовує моментну часову вибірку."
+        }
+      }
+    },
+    {
+      "item_code": "A-03-001",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04 (corrections applied word for word); English fingerprint c8082f0aa9c2",
+      "stem": "Наприкінці 20-хвилинного періоду самостійної роботи RBT планує зареєструвати кількість карток із зображеннями, які клієнт правильно зіставив, порахувавши картки в папці клієнта. У чому RBT має переконатися, перш ніж зареєструвати кількість?",
+      "options": {
+        "A": {
+          "text": "Що другий спостерігач рахує картки одночасно",
+          "rationale": "Другий підрахунок перевіряє узгодженість між спостерігачами. Він не показує, хто виконав зіставлення."
+        },
+        "B": {
+          "text": "Що RBT спостерігав кожне зіставлення в момент його виконання",
+          "rationale": "Реєстрація постійного продукту вимірює результат після того, як поведінка відбулася, тому спостерігати кожну реакцію не обов’язково."
+        },
+        "C": {
+          "text": "Що кількість перераховано в частоту за хвилину перед реєстрацією",
+          "rationale": "План передбачає підрахунок кількості. Перерахунок у частоту є окремим рішенням щодо способу узагальнення даних і не впливає на те, чи є підрахунок валідним."
+        },
+        "D": {
+          "text": "Що протягом періоду роботи картки в папку клав лише клієнт",
+          "rationale": "Підрахунок постійного продукту відображає поведінку клієнта, лише якщо цей продукт створив сам клієнт. Якщо картки клав ровесник, особа, яка доглядає за клієнтом, або працівник, підрахунок уже не вимірює реакцій клієнта."
+        }
+      }
+    },
+    {
+      "item_code": "A-04-001",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04 (corrections applied word for word); English fingerprint cc1faafc1741",
+      "stem": "RBT вносить щоденні дані про манди на лінійний графік. Сесію в середу скасували, бо клієнт був відсутній. Як слід зареєструвати середу?",
+      "options": {
+        "A": {
+          "text": "Внести нуль за середу",
+          "rationale": "Нуль означає, що сесія відбулася, а в клієнта не було жодного манду. Цього не було, тому нуль спотворив би дані."
+        },
+        "B": {
+          "text": "Не вносити точку даних за середу й зазначити, що сесія не відбулася",
+          "rationale": "Спостереження не було, тому немає значення, яке можна нанести на графік. Якщо залишити цей день без точки даних і зазначити скасування, графік залишиться точним записом того, що було виміряно. Стандарт 2.02 RBT Ethics Code (2.0) вимагає, щоб RBT точно заповнювали всю необхідну документацію, зокрема дані клієнта."
+        },
+        "C": {
+          "text": "Внести середнє значення вівторка й четверга",
+          "rationale": "Середнє значення є оцінкою, а не результатом спостереження. Нанесення його на графік додало б точку даних, яку ніколи не збирали."
+        },
+        "D": {
+          "text": "Повторити значення вівторка для середи",
+          "rationale": "Повторення попереднього значення створює точку даних, яку ніколи не збирали."
+        }
+      }
+    },
+    {
+      "item_code": "A-05-001",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04 (corrections applied word for word); English fingerprint 49820b51e469",
+      "stem": "Яке визначення поведінки «удари» сформульовано в спостережуваних і вимірюваних термінах?",
+      "options": {
+        "A": {
+          "text": "Клієнт б’є ровесників або дорослих розкритою або стиснутою в кулак кистю руки щоразу, коли засмучений під час виконання завдання",
+          "rationale": "«Засмучений» позначає внутрішній стан, про який лише роблять припущення; спостерігач не може його побачити чи порахувати."
+        },
+        "B": {
+          "text": "Клієнт б’є ровесників або дорослих розкритою або стиснутою в кулак кистю руки, щоб привернути увагу працівників під час групової діяльності",
+          "rationale": "Тут зазначено функцію поведінки. Функцію визначають за допомогою оцінювання, яке проводять під керівництвом супервізора; визначення описує, як поведінка виглядає."
+        },
+        "C": {
+          "text": "Будь-який випадок, коли розкрита або стиснута в кулак кисть руки клієнта контактує з тілом іншої людини з відстані щонайменше 15 см, за винятком жесту «дай п’ять» і рукостискань",
+          "rationale": "Визначення описує топографію, вимірюваний критерій (відстань) і винятки, тож два спостерігачі могли б порахувати ті самі випадки."
+        },
+        "D": {
+          "text": "Клієнт агресивно поводиться з ровесниками та дорослими під час переходів між видами діяльності в класі",
+          "rationale": "«Агресивно» є ярликом. Воно не вказує, які рухи рахувати, тож спостерігачі можуть не погодитися щодо того, що саме враховувати."
+        }
+      }
+    },
+    {
+      "item_code": "A-01-002",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04 (corrections applied word for word); English fingerprint a76411c9178e",
+      "stem": "У плані супервізора вигукування визначено як мовлення настільки гучне, що його чути в іншому кінці кімнати, коли клієнтові не надали слова. Кожен епізод рахують як одну реакцію, а епізод закінчується, коли минає 5 секунд без вигукування. Під час 10-хвилинного спостереження клієнт вигукує 3 секунди, не вигукує 2 секунди, вигукує 4 секунди, не вигукує 12 секунд і вигукує 2 секунди. Інших вигукувань немає. Що має зареєструвати RBT?",
+      "options": {
+        "A": {
+          "text": "1 реакцію",
+          "rationale": "Пауза у 12 секунд довша за 5 секунд, тому вона завершує перший епізод. Якщо вважати все спостереження одним епізодом, критерій завершення епізоду з визначення не враховується."
+        },
+        "B": {
+          "text": "2 реакції",
+          "rationale": "Пауза у 2 секунди коротша за 5-секундний критерій завершення епізоду, тому перші два вигукування становлять один епізод. Пауза у 12 секунд завершує цей епізод, а останнє вигукування починає другий."
+        },
+        "C": {
+          "text": "3 реакції",
+          "rationale": "Підрахунок кожного окремого вигукування не враховує критерію завершення епізоду. Пауза, коротша за 5 секунд, не завершує епізод."
+        },
+        "D": {
+          "text": "9 секунд вигукування",
+          "rationale": "Загальна кількість секунд є мірою тривалості. План передбачає підрахунок епізодів."
+        }
+      }
+    },
+    {
+      "item_code": "A-02-002",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04 (corrections applied word for word); English fingerprint a8870a8dc650",
+      "stem": "RBT використовує реєстрацію повних інтервалів із 15-секундними інтервалами, щоб реєструвати контакт з іграшкою, визначений як дотик руки клієнта до іграшки. Під час четвертого інтервалу клієнт тримає іграшку перші 12 секунд, кладе її на 1 секунду і знову бере її на останні 2 секунди. Як RBT має зареєструвати четвертий інтервал?",
+      "options": {
+        "A": {
+          "text": "Поведінка відбувалася, бо в момент закінчення інтервалу клієнт торкався іграшки",
+          "rationale": "Реєстрація за тим, що відбувається в момент закінчення інтервалу, є правилом моментної часової вибірки. RBT використовує реєстрацію повних інтервалів."
+        },
+        "B": {
+          "text": "Поведінка відбувалася, бо клієнт торкався іграшки в якийсь момент інтервалу",
+          "rationale": "Реєстрація будь-якого випадку поведінки протягом інтервалу є правилом реєстрації часткових інтервалів, тобто іншою процедурою."
+        },
+        "C": {
+          "text": "Як 14 секунд контакту з іграшкою в цьому інтервалі",
+          "rationale": "Реєстрація секунд є вимірюванням тривалості, тобто безперервною процедурою. Під час реєстрації повних інтервалів кожен інтервал позначають як такий, у якому поведінка відбувалася або не відбувалася."
+        },
+        "D": {
+          "text": "Поведінка не відбувалася, бо контакт не тривав протягом усього інтервалу",
+          "rationale": "Під час реєстрації повних інтервалів інтервал позначають як такий, у якому поведінка відбувалася, лише тоді, коли вона триває протягом усього інтервалу. Перерва в 1 секунду означає, що контакт не заповнив інтервал."
+        }
+      }
+    },
+    {
+      "item_code": "A-06-001",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04 (corrections applied word for word); English fingerprint 5430b6cd3ebe",
+      "stem": "Супервізор просить RBT повідомляти частоту мандів за хвилину окремо для кожного дня. У понеділок у клієнта було 12 мандів за 30-хвилинну сесію. У вівторок у клієнта було 12 мандів за 60-хвилинну сесію. Який підсумок правильний?",
+      "options": {
+        "A": {
+          "text": "Понеділок 0,4 за хвилину; вівторок 0,2 за хвилину",
+          "rationale": "Частота є кількістю, поділеною на час спостереження: 12 ÷ 30 = 0,4 і 12 ÷ 60 = 0,2. Кількість однакова, але у вівторок манди траплялися вдвічі рідше."
+        },
+        "B": {
+          "text": "Понеділок і вівторок однакові: по 12 мандів",
+          "rationale": "Однакова кількість не означає однакової частоти, якщо сесії мають різну тривалість. Сама кількість не враховує часу спостереження."
+        },
+        "C": {
+          "text": "Понеділок 2,5 за хвилину; вівторок 5 за хвилину",
+          "rationale": "Ділення хвилин на манди (30 ÷ 12 і 60 ÷ 12) дає середню кількість хвилин на один манд, а не кількість мандів за хвилину."
+        },
+        "D": {
+          "text": "Обидва дні 0,27 за хвилину: 24 манди за 90 хвилин",
+          "rationale": "Об’єднання двох днів дає одне значення й приховує зміну між днями. Супервізор просив частоту для кожного дня."
+        }
+      }
+    },
+    {
+      "item_code": "A-07-001",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04 (corrections applied word for word); English fingerprint b3f74fbfc32d",
+      "stem": "RBT оновлює лінійний графік кількості самостійних тактів клієнта в кожній сесії. Останні шість точок даних по порядку: 4, 6, 5, 7, 8 і 9. Який опис тренду точний?",
+      "options": {
+        "A": {
+          "text": "Спадний, бо значення знизилося від сесії 2 до сесії 3",
+          "rationale": "Одна зміна між двома сусідніми точками не визначає тренду. Тренд описує напрямок усієї кривої даних."
+        },
+        "B": {
+          "text": "Висхідний, бо загалом значення зростають протягом шести сесій",
+          "rationale": "Тренд є загальним напрямком кривої даних на відрізку з кількох точок даних. Крива йде від 4 до 9, а зниження з 6 до 5 є одним проявом варіативності, який не змінює цього напрямку на протилежний."
+        },
+        "C": {
+          "text": "Тренду немає, бо значення зростають не в кожній сесії",
+          "rationale": "Висхідний тренд не вимагає, щоб кожна точка була вищою за попередню. Певна варіативність є звичайною для поведінкових даних."
+        },
+        "D": {
+          "text": "Тренд не можна описати, доки не буде щонайменше 10 точок даних",
+          "rationale": "Немає правила, яке вимагало б 10 точок даних, щоб описати тренд. Шести точок, які загалом змінюються в одному напрямку, достатньо, щоб описати тренд."
+        }
+      }
+    },
+    {
+      "item_code": "A-08-001",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04 (corrections applied word for word); English fingerprint 0dbd1deed6da",
+      "stem": "Протягом двох тижнів RBT наприкінці кожної сесії записував з пам’яті, скільки разів клієнт сказав «допоможи», замість того щоб реєструвати кожну реакцію в момент, коли вона відбувається. Супервізор використовує графік цих даних, щоб вирішити, чи змінювати процедуру навчання. Який основний ризик такого збору даних?",
+      "options": {
+        "A": {
+          "text": "Ризику немає, якщо RBT щоразу оцінює однаково, бо графік залишається послідовним",
+          "rationale": "Оцінка, зроблена щоразу однаково, щоразу може відхилятися приблизно на ту саму величину. Те, що оцінювання щоразу здійснюють однаково, не робить підрахунок точним."
+        },
+        "B": {
+          "text": "Кількість буде меншою за справжню, тому графік покаже спадний тренд",
+          "rationale": "Кількість, записана з пам’яті, може бути як завищеною, так і заниженою. Напрямок помилки невідомий, тому її не можна виправити на графіку."
+        },
+        "C": {
+          "text": "Графік може не відображати того, що робив клієнт, тож рішення щодо плану можуть ґрунтуватися на неточних даних",
+          "rationale": "Кількість, відтворена з пам’яті, може відрізнятися від реакцій, які насправді відбулися. Оскільки супервізор використовує графік, щоб вирішити, чи змінювати процедуру навчання, неточні дані можуть призвести до рішення, яке не відповідає фактичному виконанню клієнта. Стандарт 2.02 RBT Ethics Code (2.0) вимагає, щоб RBT точно заповнювали всю необхідну документацію, зокрема дані клієнта."
+        },
+        "D": {
+          "text": "Ризику немає, якщо супервізор спостерігає одну сесію на місяць і кількість реакцій виглядає схожою",
+          "rationale": "Узгодженість в одній сесії, яку спостерігали, не робить точними інші сесії. Ці дані все одно є оцінками."
+        }
+      }
+    },
+    {
+      "item_code": "A-01-001",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04 (corrections applied word for word); English fingerprint 2b9651313709",
+      "stem": "План приобретения навыков предусматривает измерение латентного периода реакции перед началом самостоятельной работы за партой. Супервизор просит RBT измерять его после инструкции «Начни работать с рабочим листом». Какая процедура регистрации измеряет латентный период?",
+      "options": {
+        "A": {
+          "text": "Начать отсчёт времени с первой пометки карандашом, которую делает клиент, и остановить, когда клиент кладёт карандаш после последнего задания",
+          "rationale": "Так измеряют продолжительность: время от начала до конца реакции. Время до того, как клиент начал, сюда не входит."
+        },
+        "B": {
+          "text": "Начать отсчёт времени, когда клиент завершает одно задание, и остановить, когда клиент начинает следующее задание",
+          "rationale": "Так измеряют время между реакциями (IRT), то есть интервал между двумя последовательными реакциями. Инструкция здесь не учитывается."
+        },
+        "C": {
+          "text": "Начать отсчёт времени, когда RBT даёт инструкцию, и остановить на первой пометке карандашом, которую клиент делает в рабочем листе",
+          "rationale": "Латентный период означает время от начала действия стимула, в данном случае инструкции, до начала реакции. Остановка отсчёта на первой пометке карандашом фиксирует только то, сколько времени клиенту понадобилось, чтобы начать."
+        },
+        "D": {
+          "text": "Начать отсчёт времени, когда RBT даёт инструкцию, и остановить, когда клиент завершает последнее задание",
+          "rationale": "Это объединяет латентный период и время работы, поэтому изменение любого из них меняет результат. Так нельзя отдельно измерить, сколько времени клиенту понадобилось, чтобы начать."
+        }
+      }
+    },
+    {
+      "item_code": "A-02-001",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04 (corrections applied word for word); English fingerprint 1907d6c4836d",
+      "stem": "RBT использует моментный метод временных выборок с 2-минутными интервалами, чтобы регистрировать письмо, определённое как контакт карандаша клиента с рабочим листом. Во время третьего интервала клиент пишет первые 90 секунд. Когда интервал заканчивается, карандаш клиента лежит на парте. Как RBT должен зарегистрировать третий интервал?",
+      "options": {
+        "A": {
+          "text": "Поведение не происходило, так как в момент окончания интервала клиент не писал",
+          "rationale": "При моментном методе временных выборок регистрируют только то, происходит ли поведение в момент окончания интервала. Письмо в предыдущей части интервала не учитывается."
+        },
+        "B": {
+          "text": "Поведение происходило, так как клиент писал в какой-то момент в течение интервала",
+          "rationale": "Это правило эпизодного метода временных выборок, по которому регистрируют любой случай поведения в течение интервала. Это другая процедура."
+        },
+        "C": {
+          "text": "Поведение происходило, так как клиент писал большую часть интервала",
+          "rationale": "При моментном методе временных выборок результат интервала не определяют по тому, происходило ли поведение большую часть интервала. Полноинтервальный метод временных выборок требует, чтобы поведение продолжалось в течение всего интервала, а эпизодный метод временных выборок требует лишь, чтобы оно хотя бы раз произошло в течение интервала."
+        },
+        "D": {
+          "text": "Как 90 секунд письма",
+          "rationale": "Регистрация секунд является измерением продолжительности, то есть непрерывной процедурой. RBT использует моментный метод временных выборок."
+        }
+      }
+    },
+    {
+      "item_code": "A-03-001",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04 (corrections applied word for word); English fingerprint c8082f0aa9c2",
+      "stem": "В конце 20-минутного периода самостоятельной работы RBT планирует зарегистрировать количество карточек с изображениями, которые клиент правильно сопоставил, посчитав карточки в папке клиента. В чём RBT должен убедиться, прежде чем зарегистрировать количество?",
+      "options": {
+        "A": {
+          "text": "Что второй наблюдатель считает карточки одновременно",
+          "rationale": "Второй подсчёт проверяет согласие наблюдателей. Он не показывает, кто выполнил сопоставления."
+        },
+        "B": {
+          "text": "Что RBT наблюдал каждое сопоставление в момент его выполнения",
+          "rationale": "Оценка по продукту реакции измеряет результат после того, как поведение произошло, поэтому наблюдать каждую реакцию не обязательно."
+        },
+        "C": {
+          "text": "Что количество пересчитано в частоту в минуту перед регистрацией",
+          "rationale": "План предусматривает подсчёт количества. Пересчёт в частоту является отдельным решением о способе обобщения данных и не влияет на то, является ли подсчёт валидным."
+        },
+        "D": {
+          "text": "Что в течение периода работы карточки в папку клал только клиент",
+          "rationale": "Подсчёт по продукту реакции отражает поведение клиента, только если этот продукт создал сам клиент. Если карточки клал сверстник, лицо, осуществляющее уход за клиентом, или сотрудник, подсчёт уже не измеряет реакции клиента."
+        }
+      }
+    },
+    {
+      "item_code": "A-04-001",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04 (corrections applied word for word); English fingerprint cc1faafc1741",
+      "stem": "RBT вносит ежедневные данные о мандах в линейный график. Сеанс в среду отменили, так как клиент отсутствовал. Как следует зарегистрировать среду?",
+      "options": {
+        "A": {
+          "text": "Внести ноль за среду",
+          "rationale": "Ноль означает, что сеанс состоялся, а у клиента не было ни одного манда. Этого не было, поэтому ноль исказил бы данные."
+        },
+        "B": {
+          "text": "Не вносить точку данных за среду и отметить, что сеанс не состоялся",
+          "rationale": "Наблюдения не было, поэтому нет значения, которое можно нанести на график. Если оставить этот день без точки данных и отметить отмену, график останется точной записью того, что было измерено. Стандарт 2.02 RBT Ethics Code (2.0) требует, чтобы RBT точно заполняли всю необходимую документацию, включая данные клиента."
+        },
+        "C": {
+          "text": "Внести среднее значение вторника и четверга",
+          "rationale": "Среднее значение является оценкой, а не результатом наблюдения. Нанесение его на график добавило бы точку данных, которую никогда не собирали."
+        },
+        "D": {
+          "text": "Повторить значение вторника для среды",
+          "rationale": "Повторение предыдущего значения создаёт точку данных, которую никогда не собирали."
+        }
+      }
+    },
+    {
+      "item_code": "A-05-001",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04 (corrections applied word for word); English fingerprint 49820b51e469",
+      "stem": "Какое определение поведения «удары» сформулировано в наблюдаемых и измеримых терминах?",
+      "options": {
+        "A": {
+          "text": "Клиент бьёт сверстников или взрослых открытой или сжатой в кулак кистью руки каждый раз, когда расстроен во время выполнения задания",
+          "rationale": "«Расстроен» обозначает предполагаемое внутреннее состояние, которое наблюдатель не может увидеть или подсчитать."
+        },
+        "B": {
+          "text": "Клиент бьёт сверстников или взрослых открытой или сжатой в кулак кистью руки, чтобы привлечь внимание сотрудников во время групповой деятельности",
+          "rationale": "Здесь указана функция поведения. Функцию определяют с помощью оценки, которой руководит супервизор; определение описывает, как поведение выглядит."
+        },
+        "C": {
+          "text": "Любой случай, когда открытая или сжатая в кулак кисть руки клиента контактирует с телом другого человека с расстояния не менее 15 см, за исключением жеста «дай пять» и рукопожатий",
+          "rationale": "Определение описывает топографию, измеримый критерий (расстояние) и исключения, поэтому два наблюдателя могли бы подсчитать одни и те же случаи."
+        },
+        "D": {
+          "text": "Клиент ведёт себя агрессивно по отношению к сверстникам и взрослым во время переходов между видами деятельности в классе",
+          "rationale": "«Агрессивно» является ярлыком. Оно не указывает, какие движения подсчитывать, поэтому наблюдатели могут разойтись во мнениях о том, что учитывать."
+        }
+      }
+    },
+    {
+      "item_code": "A-01-002",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04 (corrections applied word for word); English fingerprint a76411c9178e",
+      "stem": "В плане супервизора выкрикивание определено как речь настолько громкая, что её слышно в другом конце комнаты, когда клиенту не предоставили слово. Каждый эпизод считается одной реакцией, а эпизод заканчивается, когда проходит 5 секунд без выкрикивания. Во время 10-минутного наблюдения клиент выкрикивает 3 секунды, не выкрикивает 2 секунды, выкрикивает 4 секунды, не выкрикивает 12 секунд и выкрикивает 2 секунды. Других выкрикиваний нет. Что должен зарегистрировать RBT?",
+      "options": {
+        "A": {
+          "text": "1 реакцию",
+          "rationale": "Пауза в 12 секунд длиннее 5 секунд, поэтому она завершает первый эпизод. Если считать всё наблюдение одним эпизодом, критерий окончания эпизода из определения не учитывается."
+        },
+        "B": {
+          "text": "2 реакции",
+          "rationale": "Пауза в 2 секунды короче 5-секундного критерия окончания эпизода, поэтому первые два выкрикивания составляют один эпизод. Пауза в 12 секунд завершает этот эпизод, а последнее выкрикивание начинает второй."
+        },
+        "C": {
+          "text": "3 реакции",
+          "rationale": "Подсчёт каждого отдельного выкрикивания не учитывает критерий окончания эпизода. Пауза короче 5 секунд не завершает эпизод."
+        },
+        "D": {
+          "text": "9 секунд выкрикивания",
+          "rationale": "Общее количество секунд является мерой продолжительности. План предусматривает подсчёт эпизодов."
+        }
+      }
+    },
+    {
+      "item_code": "A-02-002",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04 (corrections applied word for word); English fingerprint a8870a8dc650",
+      "stem": "RBT использует полноинтервальный метод временных выборок с 15-секундными интервалами, чтобы регистрировать контакт с игрушкой, определённый как прикосновение руки клиента к игрушке. Во время четвёртого интервала клиент держит игрушку первые 12 секунд, кладёт её на 1 секунду и снова берёт её на последние 2 секунды. Как RBT должен зарегистрировать четвёртый интервал?",
+      "options": {
+        "A": {
+          "text": "Поведение происходило, так как в момент окончания интервала клиент касался игрушки",
+          "rationale": "Регистрация по тому, что происходит в момент окончания интервала, является правилом моментного метода временных выборок. RBT использует полноинтервальный метод временных выборок."
+        },
+        "B": {
+          "text": "Поведение происходило, так как клиент касался игрушки в какой-то момент интервала",
+          "rationale": "Регистрация любого случая поведения в течение интервала является правилом эпизодного метода временных выборок, то есть другой процедурой."
+        },
+        "C": {
+          "text": "Как 14 секунд контакта с игрушкой в этом интервале",
+          "rationale": "Регистрация секунд является измерением продолжительности, то есть непрерывной процедурой. При полноинтервальном методе временных выборок каждый интервал отмечают как интервал, в котором поведение происходило или не происходило."
+        },
+        "D": {
+          "text": "Поведение не происходило, так как контакт не продолжался в течение всего интервала",
+          "rationale": "При полноинтервальном методе временных выборок интервал отмечают как интервал, в котором поведение происходило, только если оно продолжается в течение всего интервала. Перерыв в 1 секунду означает, что контакт не заполнил интервал."
+        }
+      }
+    },
+    {
+      "item_code": "A-06-001",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04 (corrections applied word for word); English fingerprint 5430b6cd3ebe",
+      "stem": "Супервизор просит RBT сообщать частоту мандов в минуту отдельно для каждого дня. В понедельник у клиента было 12 мандов за 30-минутный сеанс. Во вторник у клиента было 12 мандов за 60-минутный сеанс. Какая сводка верна?",
+      "options": {
+        "A": {
+          "text": "Понедельник 0,4 в минуту; вторник 0,2 в минуту",
+          "rationale": "Частота представляет собой количество, разделённое на время наблюдения: 12 ÷ 30 = 0,4 и 12 ÷ 60 = 0,2. Количество одинаковое, но во вторник манды возникали вдвое реже."
+        },
+        "B": {
+          "text": "Понедельник и вторник одинаковы: по 12 мандов",
+          "rationale": "Одинаковое количество не означает одинаковой частоты, если сеансы различаются по продолжительности. Само по себе количество не учитывает время наблюдения."
+        },
+        "C": {
+          "text": "Понедельник 2,5 в минуту; вторник 5 в минуту",
+          "rationale": "Деление минут на манды (30 ÷ 12 и 60 ÷ 12) даёт среднее количество минут на один манд, а не количество мандов в минуту."
+        },
+        "D": {
+          "text": "Оба дня 0,27 в минуту: 24 манда за 90 минут",
+          "rationale": "Объединение двух дней даёт одно значение и скрывает изменение между днями. Супервизор просил частоту для каждого дня."
+        }
+      }
+    },
+    {
+      "item_code": "A-07-001",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04 (corrections applied word for word); English fingerprint b3f74fbfc32d",
+      "stem": "RBT обновляет линейный график количества самостоятельных тактов клиента в каждом сеансе. Последние шесть точек данных по порядку: 4, 6, 5, 7, 8 и 9. Какое описание тренда точно?",
+      "options": {
+        "A": {
+          "text": "Нисходящий, так как значение снизилось от сеанса 2 к сеансу 3",
+          "rationale": "Одно изменение между двумя соседними точками не определяет тренд. Тренд описывает направление всей кривой данных."
+        },
+        "B": {
+          "text": "Восходящий, так как в целом значения растут на протяжении шести сеансов",
+          "rationale": "Тренд представляет собой общее направление кривой данных на протяжении нескольких точек данных. Кривая идёт от 4 к 9, а снижение с 6 до 5 является одним проявлением вариабельности, которое не меняет это направление на противоположное."
+        },
+        "C": {
+          "text": "Тренда нет, так как значения растут не в каждом сеансе",
+          "rationale": "Восходящий тренд не требует, чтобы каждая точка была выше предыдущей. Определённая вариабельность обычна для поведенческих данных."
+        },
+        "D": {
+          "text": "Тренд нельзя описать, пока нет хотя бы 10 точек данных",
+          "rationale": "Нет правила, которое требовало бы 10 точек данных, чтобы описать тренд. Шести точек, которые в целом изменяются в одном направлении, достаточно, чтобы описать тренд."
+        }
+      }
+    },
+    {
+      "item_code": "A-08-001",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-04",
+      "language_notes": "Language review of record signed 2026-12-04 (corrections applied word for word); English fingerprint 0dbd1deed6da",
+      "stem": "В течение двух недель RBT в конце каждого сеанса записывал по памяти, сколько раз клиент сказал «помоги», вместо того чтобы регистрировать каждую реакцию в момент, когда она происходит. Супервизор использует график этих данных, чтобы решить, нужно ли менять процедуру обучения. Каков основной риск такого сбора данных?",
+      "options": {
+        "A": {
+          "text": "Риска нет, если RBT каждый раз оценивает одинаково, так как график остаётся последовательным",
+          "rationale": "Оценка, сделанная каждый раз одинаково, каждый раз может отклоняться примерно на одну и ту же величину. То, что оценка каждый раз выполняется одинаково, не делает подсчёт точным."
+        },
+        "B": {
+          "text": "Количество будет меньше реального, поэтому график покажет нисходящий тренд",
+          "rationale": "Количество, записанное по памяти, может быть как завышенным, так и заниженным. Направление ошибки неизвестно, поэтому её нельзя исправить на графике."
+        },
+        "C": {
+          "text": "График может не отражать того, что делал клиент, поэтому решения по плану могут основываться на неточных данных",
+          "rationale": "Количество, восстановленное по памяти, может отличаться от реакций, которые действительно произошли. Поскольку супервизор использует график, чтобы решить, менять ли процедуру обучения, неточные данные могут привести к решению, которое не соответствует фактическому выполнению клиента. Стандарт 2.02 RBT Ethics Code (2.0) требует, чтобы RBT точно заполняли всю необходимую документацию, включая данные клиента."
+        },
+        "D": {
+          "text": "Риска нет, если супервизор наблюдает один сеанс в месяц и количество реакций выглядит похожим",
+          "rationale": "Согласованность в одном наблюдаемом сеансе не делает точными другие сеансы. Эти данные всё равно остаются оценками."
+        }
+      }
+    }
+  ]
+}

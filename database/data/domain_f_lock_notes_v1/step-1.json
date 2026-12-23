@@ -1,0 +1,101 @@
+{
+  "source": "Flow_ExamPrep_DomainF_Lock_Notes_10_Items_v1.xlsx",
+  "batch": "domain-f-lock-notes-v1",
+  "phase": 1,
+  "step": 1,
+  "contains": "English lock notes for 10 Domain F masters (en-US rows only). Each is added only if staging shows the same master_version and the full text hash. F-02-001, F-05-002, F-06-001-R and F-08-003 get theirs from ethics-update-v3 step 7.",
+  "lock_notes": {
+    "notes": [
+      {
+        "item_code": "F-01-001",
+        "locale": "en-US",
+        "master_version": 1,
+        "content_revision": 2,
+        "text_sha256": "7a9cc212d10941ccb42e80f9215d2654360405a9b0ddacc672f3ac9f68f4a800",
+        "english_lock_note": "English master v1 APPROVED 2026-10-29 (BCBA Review Record 2026-10-29, signed); fingerprint not stated in the signed record; content hash sha256 7a9cc212d109 (stem, options, rationales as in this file)",
+        "signed_records": "BCBA Review Record 2026-10-29, signed 2026-10-29"
+      },
+      {
+        "item_code": "F-03-001",
+        "locale": "en-US",
+        "master_version": 2,
+        "content_revision": 2,
+        "text_sha256": "6323a0560b0238a6888a93d9445067cde4dfcd2b22eadcd1ac54201592cd9a90",
+        "english_lock_note": "English master v2 APPROVED 2026-10-29 (BCBA Review Record 2026-10-29, signed); fingerprint not stated in the signed record; content hash sha256 6323a0560b02 (stem, options, rationales as in this file)",
+        "signed_records": "BCBA Review Record 2026-10-29, signed 2026-10-29"
+      },
+      {
+        "item_code": "F-04-001",
+        "locale": "en-US",
+        "master_version": 1,
+        "content_revision": 1,
+        "text_sha256": "d9739a0b03e1b4a4dc598ff0e617c5b2df417e792a6a76366f0a78726617b6a2",
+        "english_lock_note": "English master v1 APPROVED 2026-10-29 (BCBA Review Record 2026-10-29, signed); fingerprint not stated in the signed record; content hash sha256 d9739a0b03e1 (stem, options, rationales as in this file); bcba_verified_on not set (TCO F.4 only, no Code citation)",
+        "signed_records": "BCBA Review Record 2026-10-29, signed 2026-10-29"
+      },
+      {
+        "item_code": "F-05-001-R",
+        "locale": "en-US",
+        "master_version": 1,
+        "content_revision": 2,
+        "text_sha256": "72daf52bf0f8d7073e057226ac5b4a3c86846bd5ea79e9c9898988059004ddce",
+        "english_lock_note": "English master v1 APPROVED 2026-10-29 (BCBA Review Record 2026-10-29, signed); fingerprint not stated in the signed record; content hash sha256 72daf52bf0f8 (stem, options, rationales as in this file)",
+        "signed_records": "BCBA Review Record 2026-10-29, signed 2026-10-29"
+      },
+      {
+        "item_code": "F-06-002",
+        "locale": "en-US",
+        "master_version": 1,
+        "content_revision": 2,
+        "text_sha256": "d57039a69d5e76e370c467556370578be05b30bcaa88601a74c922a0cb839232",
+        "english_lock_note": "English master v1 APPROVED 2026-10-29 (BCBA Review Record 2026-10-29, signed); fingerprint not stated in the signed record; content hash sha256 d57039a69d5e (stem, options, rationales as in this file)",
+        "signed_records": "BCBA Review Record 2026-10-29, signed 2026-10-29"
+      },
+      {
+        "item_code": "F-07-001",
+        "locale": "en-US",
+        "master_version": 2,
+        "content_revision": 2,
+        "text_sha256": "0c218b891fc651e07424f4ce4689af54b5135d4400619abca87a1cd160e9c723",
+        "english_lock_note": "English master v2 APPROVED 2026-10-29 (BCBA Review Record 2026-10-29, signed); fingerprint not stated in the signed record; content hash sha256 0c218b891fc6 (stem, options, rationales as in this file)",
+        "signed_records": "BCBA Review Record 2026-10-29, signed 2026-10-29"
+      },
+      {
+        "item_code": "F-08-001-R",
+        "locale": "en-US",
+        "master_version": 1,
+        "content_revision": 2,
+        "text_sha256": "19d73f9fc75578696a049753386567c0aacf806797cdaa2af9c38aeab45bb11c",
+        "english_lock_note": "English master v1 APPROVED 2026-10-29 (BCBA Review Record 2026-10-29, signed); fingerprint not stated in the signed record; content hash sha256 19d73f9fc755 (stem, options, rationales as in this file)",
+        "signed_records": "BCBA Review Record 2026-10-29, signed 2026-10-29"
+      },
+      {
+        "item_code": "F-08-002",
+        "locale": "en-US",
+        "master_version": 1,
+        "content_revision": 2,
+        "text_sha256": "1ee89a08df3428c5bb895b7e466b0a2599a507f537591ec552c483985e108b20",
+        "english_lock_note": "English master v1 APPROVED 2026-10-29 (BCBA Review Record 2026-10-29, signed); fingerprint not stated in the signed record; content hash sha256 1ee89a08df34 (stem, options, rationales as in this file)",
+        "signed_records": "BCBA Review Record 2026-10-29, signed 2026-10-29"
+      },
+      {
+        "item_code": "F-09-001",
+        "locale": "en-US",
+        "master_version": 1,
+        "content_revision": 2,
+        "text_sha256": "0d7be06c38b0efc8624555b469f3045e7f2b60d554f028e73d16cb8880de7b92",
+        "english_lock_note": "English master v1 APPROVED 2026-10-29 (BCBA Review Record 2026-10-29, signed); fingerprint not stated in the signed record; content hash sha256 0d7be06c38b0 (stem, options, rationales as in this file)",
+        "signed_records": "BCBA Review Record 2026-10-29, signed 2026-10-29"
+      },
+      {
+        "item_code": "F-10-001",
+        "locale": "en-US",
+        "master_version": 2,
+        "content_revision": 3,
+        "text_sha256": "993ce4447e1a3ceadbc131cab67bca72a10f0c75be4c838b951df6f27213e5dc",
+        "english_lock_note": "English master v2 APPROVED 2026-10-29 (BCBA Review Record 2026-10-29 and Option-Length Proposals 4 Items, both signed 2026-10-29); fingerprint not stated in the signed records; content hash sha256 993ce4447e1a (stem, options, rationales as in this file)",
+        "signed_records": "BCBA Review Record 2026-10-29 and Option-Length Proposals 4 Items, both signed 2026-10-29"
+      }
+    ]
+  }
+}

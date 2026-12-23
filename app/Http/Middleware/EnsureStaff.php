@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
 class EnsureStaff
@@ -14,6 +15,15 @@ class EnsureStaff
 
         if (! $user) {
             return redirect()->guest(route('staff.login'));
+        }
+
+        // Deactivated while signed in (or by a remember-me cookie): end the session.
+        if (! $user->isActive()) {
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return redirect()->route('staff.login')->withErrors(['email' => 'This account no longer has access.']);
         }
 
         // "staff" alone: any staff account, read-only included.

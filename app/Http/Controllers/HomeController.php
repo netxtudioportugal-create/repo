@@ -37,7 +37,7 @@ class HomeController extends Controller
         return view('home', [
             'domains' => $domains,
             'total' => $available->count(),
-            'minutes' => PracticeService::timedMinutes($available->count()),
+            'seconds' => PracticeService::timedSeconds($available->count()),
             'staff' => $staff,
         ]);
     }

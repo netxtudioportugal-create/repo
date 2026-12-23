@@ -22,7 +22,8 @@ class ReleaseGateTest extends TestCase
     public function test_each_step_needs_its_role_and_release_waits_for_gate_zero(): void
     {
         $this->seedBank();
-        $item = Item::where('code', 'C-02')->first();
+        // B-01-001 has Yamile's fairness approval on its current master (packet of 2026-11-26).
+        $item = Item::where('code', 'B-01-001')->first();
         $tester = User::factory()->create();
         $bcba = User::factory()->role(StaffRole::BcbaReviewer)->create();
         $fair = User::factory()->role(StaffRole::FairnessReviewer)->create();
@@ -42,7 +43,15 @@ class ReleaseGateTest extends TestCase
         $this->advance($admin, $item)->assertSessionHasErrors('status');
         $this->assertSame(ItemStatus::Approved, $item->fresh()->status);
 
+        // Gate open, but IP clearance still pending: release refused.
         config(['examprep.release_gate_open' => true]);
+        $this->advance($admin, $item)->assertSessionHasErrors('status');
+        $this->assertSame(ItemStatus::Approved, $item->fresh()->status);
+
+        // Only an admin records IP clearance; then release goes through.
+        $this->actingAs($fair)->post(route('staff.items.ip-clearance', $item), ['decision' => 'cleared', 'reference' => 'X', 'version' => $item->version])->assertForbidden();
+        $this->actingAs($admin)->post(route('staff.items.ip-clearance', $item), ['decision' => 'cleared', 'reference' => 'IP review memo 2026-12', 'version' => $item->version])
+            ->assertRedirect(route('staff.items.show', $item));
         $this->advance($admin, $item);
         $this->assertSame(ItemStatus::Released, $item->fresh()->status);
         $this->assertSame(5, $item->statusChanges()->count()); // import + 4 steps

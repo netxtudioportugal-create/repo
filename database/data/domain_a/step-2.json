@@ -1,0 +1,450 @@
+{
+  "source": "Flow_ExamPrep_DomainA_Import_All_Locales_v1.xlsx (phase 1, step 2, en-US only)",
+  "batch": "domain-a",
+  "phase": 1,
+  "step": 2,
+  "contains": "10 English masters, 40 options. Batch 1 (A-01-001 to A-05-001) locked 2026-10-29; batch 2 (A-01-002, A-02-002, A-06-001, A-07-001, A-08-001) locked 2026-10-26, by Americo Silva, MS, BCBA, IBA.",
+  "masters": [
+    {
+      "item_code": "A-01-001",
+      "task_code": "A.1",
+      "master_version": 1,
+      "key_concept": "Latency versus duration, interresponse time, and total completion time",
+      "question_type": "scenario",
+      "difficulty_author": 2,
+      "source_standard": null,
+      "authority_source": "RBT Test Content Outline, 3rd ed., A.1; Cooper, 3rd ed., ch. 4, “Measuring Behavior”",
+      "authority_version": "Cooper 3rd ed. (2020)",
+      "source_checked_on": "2026-10-29",
+      "is_rule_dependent": false,
+      "requires_reverification": false,
+      "cadence_months": null,
+      "status": "draft",
+      "language_notes": "English master v1 LOCKED 2026-10-29, fingerprint 2b9651313709",
+      "stem": "A skill acquisition plan targets latency to begin independent seatwork. The supervisor asks the RBT to measure it after the instruction “Start your worksheet.” Which recording procedure measures latency?",
+      "options": {
+        "A": {
+          "text": "Start timing at the client’s first pencil mark and stop when the client puts the pencil down after the last problem",
+          "rationale": "This measures duration: the time from the start to the end of the response. It does not include the time before the client began.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "B": {
+          "text": "Start timing when the client finishes one problem and stop when the client starts the next problem",
+          "rationale": "This measures interresponse time (IRT), the time between two successive responses. It does not involve the instruction.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "Start timing when the RBT delivers the instruction and stop at the client’s first pencil mark on the worksheet",
+          "rationale": "Latency is the time from the onset of a stimulus, here the instruction, to the start of the response. Stopping the timer at the first pencil mark captures only how long the client took to begin.",
+          "is_key": true,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "Start timing when the RBT delivers the instruction and stop when the client finishes the last problem",
+          "rationale": "This combines latency and the time spent working, so a change in either one changes the number. It does not isolate how long the client took to begin.",
+          "is_key": false,
+          "is_target_misconception": false
+        }
+      }
+    },
+    {
+      "item_code": "A-02-001",
+      "task_code": "A.2",
+      "master_version": 1,
+      "key_concept": "Momentary time sampling scoring rule versus partial-interval, whole-interval, and duration",
+      "question_type": "scenario",
+      "difficulty_author": 2,
+      "source_standard": null,
+      "authority_source": "RBT Test Content Outline, 3rd ed., A.2; Cooper, 3rd ed., ch. 4, “Measuring Behavior”",
+      "authority_version": "Cooper 3rd ed. (2020)",
+      "source_checked_on": "2026-10-29",
+      "is_rule_dependent": false,
+      "requires_reverification": false,
+      "cadence_months": null,
+      "status": "draft",
+      "language_notes": "English master v2 LOCKED 2026-10-29, fingerprint 1907d6c4836d",
+      "stem": "An RBT is using momentary time sampling with 2-minute intervals to record writing, defined as the client’s pencil in contact with the worksheet. During the third interval, the client writes for the first 90 seconds. When the interval ends, the client’s pencil is on the desk. How does the RBT score the third interval?",
+      "options": {
+        "A": {
+          "text": "Not occurring, because writing was not happening at the moment the interval ended",
+          "rationale": "Momentary time sampling scores only whether the behavior is occurring at the moment the interval ends. Writing during the earlier part of the interval does not count.",
+          "is_key": true,
+          "is_target_misconception": false
+        },
+        "B": {
+          "text": "Occurring, because writing happened at some point during the interval",
+          "rationale": "This is the partial-interval rule, which scores any occurrence during the interval. It is a different procedure.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "Occurring, because writing filled most of the interval",
+          "rationale": "Momentary time sampling does not score an interval according to whether the behavior occurred for most of the interval. Whole-interval recording requires the behavior throughout the entire interval, while partial-interval recording requires only some occurrence during the interval.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "As 90 seconds of writing",
+          "rationale": "Recording seconds is duration measurement, a continuous procedure. The RBT is using momentary time sampling.",
+          "is_key": false,
+          "is_target_misconception": false
+        }
+      }
+    },
+    {
+      "item_code": "A-03-001",
+      "task_code": "A.3",
+      "master_version": 1,
+      "key_concept": "Confirming that a permanent product was produced only by the client",
+      "question_type": "scenario",
+      "difficulty_author": 2,
+      "source_standard": null,
+      "authority_source": "RBT Test Content Outline, 3rd ed., A.3; Cooper, 3rd ed., ch. 4, “Measuring Behavior”",
+      "authority_version": "Cooper 3rd ed. (2020)",
+      "source_checked_on": "2026-10-29",
+      "is_rule_dependent": false,
+      "requires_reverification": false,
+      "cadence_months": null,
+      "status": "draft",
+      "language_notes": "English master v1 LOCKED 2026-10-29, fingerprint c8082f0aa9c2",
+      "stem": "At the end of a 20-minute independent work period, the RBT plans to record the number of picture cards the client matched correctly by counting the cards in the client’s folder. What must the RBT confirm before recording the count?",
+      "options": {
+        "A": {
+          "text": "That a second observer counts the cards at the same time",
+          "rationale": "A second count checks agreement between observers. It does not show who produced the matches.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "B": {
+          "text": "That the RBT watched each match as it was made",
+          "rationale": "Permanent product recording measures the outcome after the behavior has occurred, so watching each response is not required.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "That the count is converted to a rate per minute before it is recorded",
+          "rationale": "The plan calls for a count. Converting to rate is a separate summary decision and does not affect whether the count is valid.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "That only the client placed cards in the folder during the work period",
+          "rationale": "A permanent product count reflects the client’s behavior only if the client alone produced it. If a peer, caregiver, or staff member placed cards, the count no longer measures the client’s responses.",
+          "is_key": true,
+          "is_target_misconception": false
+        }
+      }
+    },
+    {
+      "item_code": "A-04-001",
+      "task_code": "A.4",
+      "master_version": 1,
+      "key_concept": "Recording a session that did not occur",
+      "question_type": "scenario",
+      "difficulty_author": 1,
+      "source_standard": "2.02",
+      "authority_source": "RBT Test Content Outline, 3rd ed., A.4; Cooper, 3rd ed., ch. 6, “Constructing and Interpreting Graphic Displays of Behavioral Data”; BACB RBT Ethics Code (2.0), Standard 2.02",
+      "authority_version": "Cooper 3rd ed. (2020); RBT Ethics Code (2.0), updated 08/2024",
+      "source_checked_on": "2026-10-26",
+      "is_rule_dependent": false,
+      "requires_reverification": false,
+      "cadence_months": null,
+      "status": "draft",
+      "language_notes": "English master v2 LOCKED 2026-10-29, fingerprint cc1faafc1741; Standard 2.02 verified by Americo Silva 2026-10-29",
+      "stem": "An RBT enters daily mand data on a line graph. Wednesday’s session was canceled because the client was absent. How should Wednesday be recorded?",
+      "options": {
+        "A": {
+          "text": "Enter a zero for Wednesday",
+          "rationale": "A zero means the session took place and the client emitted no mands. That did not happen, so a zero would misrepresent the data.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "B": {
+          "text": "Enter no data point for Wednesday and note that the session did not occur",
+          "rationale": "No observation took place, so there is no value to plot. Leaving the day without a data point and noting the cancellation keeps the graph an accurate record of what was measured. RBT Ethics Code (2.0) Standard 2.02 requires RBTs to accurately complete all required documentation, including client data.",
+          "is_key": true,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "Enter the average of Tuesday’s and Thursday’s values",
+          "rationale": "An average is an estimate, not an observation. Plotting it would add a data point that was never collected.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "Repeat Tuesday’s value for Wednesday",
+          "rationale": "Repeating a previous value creates a data point that was never collected.",
+          "is_key": false,
+          "is_target_misconception": false
+        }
+      }
+    },
+    {
+      "item_code": "A-05-001",
+      "task_code": "A.5",
+      "master_version": 1,
+      "key_concept": "Topography-based definition versus a label, an inferred state, and an inferred function",
+      "question_type": "concept",
+      "difficulty_author": 1,
+      "source_standard": null,
+      "authority_source": "RBT Test Content Outline, 3rd ed., A.5; Cooper, 3rd ed., ch. 3, “Selecting and Defining Target Behaviors”",
+      "authority_version": "Cooper 3rd ed. (2020)",
+      "source_checked_on": "2026-10-29",
+      "is_rule_dependent": false,
+      "requires_reverification": false,
+      "cadence_months": null,
+      "status": "draft",
+      "language_notes": "English master v2 LOCKED 2026-10-29, fingerprint 49820b51e469",
+      "stem": "Which definition of hitting is written in observable and measurable terms?",
+      "options": {
+        "A": {
+          "text": "The client hits peers or adults with an open or closed hand whenever the client is upset during a work task",
+          "rationale": "“Upset” names an inferred internal state that an observer cannot see or count.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "B": {
+          "text": "The client hits peers or adults with an open or closed hand to get attention from staff during group activities",
+          "rationale": "This states a function of the behavior. Function is identified through assessment directed by the supervisor; a definition describes what the behavior looks like.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "Any instance of the client’s open or closed hand contacting another person’s body from at least 6 inches (15 cm) away, excluding high-fives and handshakes",
+          "rationale": "The definition states the topography, a measurable criterion (distance), and excluded examples, so two observers could count the same instances.",
+          "is_key": true,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "The client is aggressive toward peers and adults during transitions between classroom activities",
+          "rationale": "“Aggressive” is a label. It does not say which movements to count, so observers could disagree about what qualifies.",
+          "is_key": false,
+          "is_target_misconception": false
+        }
+      }
+    },
+    {
+      "item_code": "A-01-002",
+      "task_code": "A.1",
+      "master_version": 1,
+      "key_concept": "Counting episodes with an end-of-episode criterion versus counting each instance and recording duration",
+      "question_type": "scenario",
+      "difficulty_author": 3,
+      "source_standard": null,
+      "authority_source": "RBT Test Content Outline, 3rd ed., A.1; Cooper, 3rd ed., ch. 4, “Measuring Behavior”",
+      "authority_version": "Cooper 3rd ed. (2020)",
+      "source_checked_on": "2026-10-26",
+      "is_rule_dependent": false,
+      "requires_reverification": false,
+      "cadence_months": null,
+      "status": "draft",
+      "language_notes": "English master v1 LOCKED 2026-10-26, fingerprint a76411c9178e",
+      "stem": "The supervisor's plan defines calling out as speaking loud enough to be heard across the room without being called on. Each episode counts as one response, and an episode ends when 5 seconds pass with no calling out. During a 10-minute observation, the client calls out for 3 seconds, does not call out for 2 seconds, calls out for 4 seconds, does not call out for 12 seconds, and calls out for 2 seconds. No other calling out occurs. What does the RBT record?",
+      "options": {
+        "A": {
+          "text": "1 response",
+          "rationale": "The 12-second pause is longer than 5 seconds, so it ends the first episode. Treating the whole observation as one episode ignores the end-of-episode criterion in the definition.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "B": {
+          "text": "2 responses",
+          "rationale": "The 2-second pause is shorter than the 5-second end-of-episode criterion, so the first two calls form one episode. The 12-second pause ends that episode, and the last call starts a second one.",
+          "is_key": true,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "3 responses",
+          "rationale": "Counting each separate call ignores the end-of-episode criterion. A pause shorter than 5 seconds does not end an episode.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "9 seconds of calling out",
+          "rationale": "Total seconds is a duration measure. The plan calls for a count of episodes.",
+          "is_key": false,
+          "is_target_misconception": false
+        }
+      }
+    },
+    {
+      "item_code": "A-02-002",
+      "task_code": "A.2",
+      "master_version": 1,
+      "key_concept": "Whole-interval scoring rule versus momentary time sampling, partial-interval, and duration",
+      "question_type": "scenario",
+      "difficulty_author": 2,
+      "source_standard": null,
+      "authority_source": "RBT Test Content Outline, 3rd ed., A.2; Cooper, 3rd ed., ch. 4, “Measuring Behavior”",
+      "authority_version": "Cooper 3rd ed. (2020)",
+      "source_checked_on": "2026-10-26",
+      "is_rule_dependent": false,
+      "requires_reverification": false,
+      "cadence_months": null,
+      "status": "draft",
+      "language_notes": "English master v1 LOCKED 2026-10-26, fingerprint a8870a8dc650",
+      "stem": "An RBT is using whole-interval recording with 15-second intervals to record toy contact, defined as the client's hand touching a toy. During the fourth interval, the client holds a toy for the first 12 seconds, sets it down for 1 second, and picks it up again for the last 2 seconds. How does the RBT score the fourth interval?",
+      "options": {
+        "A": {
+          "text": "Occurring, because the client was touching a toy when the interval ended",
+          "rationale": "Scoring by what happens when the interval ends is the momentary time sampling rule. The RBT is using whole-interval recording.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "B": {
+          "text": "Occurring, because the client touched a toy at some point in the interval",
+          "rationale": "Scoring any occurrence during the interval is the partial-interval rule, a different procedure.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "As 14 seconds of toy contact for that interval",
+          "rationale": "Recording seconds is duration measurement, a continuous procedure. Whole-interval recording scores each interval as occurring or not occurring.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "Not occurring, because contact did not continue for the entire interval",
+          "rationale": "Whole-interval recording scores an interval only when the behavior occurs throughout it. The 1-second break means contact did not fill the interval.",
+          "is_key": true,
+          "is_target_misconception": false
+        }
+      }
+    },
+    {
+      "item_code": "A-06-001",
+      "task_code": "A.6",
+      "master_version": 1,
+      "key_concept": "Rate when observation periods differ",
+      "question_type": "scenario",
+      "difficulty_author": 2,
+      "source_standard": null,
+      "authority_source": "RBT Test Content Outline, 3rd ed., A.6; Cooper, 3rd ed., ch. 4, “Measuring Behavior”",
+      "authority_version": "Cooper 3rd ed. (2020)",
+      "source_checked_on": "2026-10-26",
+      "is_rule_dependent": false,
+      "requires_reverification": false,
+      "cadence_months": null,
+      "status": "draft",
+      "language_notes": "English master v1 LOCKED 2026-10-26, fingerprint 5430b6cd3ebe",
+      "stem": "The supervisor asks the RBT to report each day's rate of mands per minute. On Monday, the client emitted 12 mands in a 30-minute session. On Tuesday, the client emitted 12 mands in a 60-minute session. Which summary is correct?",
+      "options": {
+        "A": {
+          "text": "Monday 0.4 per minute; Tuesday 0.2 per minute",
+          "rationale": "Rate is the count divided by the observation time: 12 ÷ 30 = 0.4 and 12 ÷ 60 = 0.2. The counts match, but mands occurred half as often on Tuesday.",
+          "is_key": true,
+          "is_target_misconception": false
+        },
+        "B": {
+          "text": "Monday and Tuesday are equal, at 12 mands each",
+          "rationale": "Equal counts are not equal rates when the sessions differ in length. A count alone does not account for observation time.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "Monday 2.5 per minute; Tuesday 5 per minute",
+          "rationale": "Dividing minutes by mands (30 ÷ 12 and 60 ÷ 12) gives the average minutes per mand, not mands per minute.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "Both days 0.27 per minute, from 24 mands in 90 minutes",
+          "rationale": "Pooling both days produces one value and hides the change between days. The supervisor asked for each day's rate.",
+          "is_key": false,
+          "is_target_misconception": false
+        }
+      }
+    },
+    {
+      "item_code": "A-07-001",
+      "task_code": "A.7",
+      "master_version": 1,
+      "key_concept": "Overall trend versus a single change between two data points",
+      "question_type": "scenario",
+      "difficulty_author": 2,
+      "source_standard": null,
+      "authority_source": "RBT Test Content Outline, 3rd ed., A.7; Cooper, 3rd ed., ch. 6, “Constructing and Interpreting Graphic Displays of Behavioral Data”",
+      "authority_version": "Cooper 3rd ed. (2020)",
+      "source_checked_on": "2026-10-26",
+      "is_rule_dependent": false,
+      "requires_reverification": false,
+      "cadence_months": null,
+      "status": "draft",
+      "language_notes": "English master v1 LOCKED 2026-10-26, fingerprint b3f74fbfc32d",
+      "stem": "An RBT updates a line graph of the number of independent tacts the client emits in each session. The last six data points, in order, are 4, 6, 5, 7, 8, and 9. Which description of the trend is accurate?",
+      "options": {
+        "A": {
+          "text": "Decreasing, because the value dropped from session 2 to session 3",
+          "rationale": "One change between two adjacent points does not set the trend. Trend describes the direction across the whole data path.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "B": {
+          "text": "Increasing, because the values rise overall across the six sessions",
+          "rationale": "Trend is the overall direction of the data path across several data points. The path moves from 4 to 9, and the drop from 6 to 5 is one point of variability that does not reverse that direction.",
+          "is_key": true,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "No trend, because the values do not rise in every session",
+          "rationale": "An increasing trend does not require every point to be higher than the one before it. Some variability is common in behavioral data.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "No trend can be described until there are at least 10 data points",
+          "rationale": "No rule requires 10 data points before a trend can be described. Six points moving in a consistent overall direction are enough to describe it.",
+          "is_key": false,
+          "is_target_misconception": false
+        }
+      }
+    },
+    {
+      "item_code": "A-08-001",
+      "task_code": "A.8",
+      "master_version": 1,
+      "key_concept": "Risk of recording counts from memory: plan decisions based on data that may not reflect the client's behavior",
+      "question_type": "scenario",
+      "difficulty_author": 2,
+      "source_standard": "2.02",
+      "authority_source": "RBT Test Content Outline, 3rd ed., A.8; Cooper, 3rd ed., ch. 5, “Improving and Assessing the Quality of Behavioral Measurement”; BACB RBT Ethics Code (2.0), Standard 2.02",
+      "authority_version": "Cooper 3rd ed. (2020); RBT Ethics Code (2.0), updated 08/2024",
+      "source_checked_on": "2026-10-26",
+      "is_rule_dependent": false,
+      "requires_reverification": false,
+      "cadence_months": null,
+      "status": "draft",
+      "language_notes": "English master v1 LOCKED 2026-10-26, fingerprint 0dbd1deed6da; Standard 2.02 verified by Americo Silva 2026-10-26",
+      "stem": "For two weeks, an RBT has written each session's count of the client saying \"help\" from memory at the end of the session, instead of recording each response as it occurs. The supervisor uses the graph of these counts to decide whether to change the teaching procedure. What is the main risk of this data collection?",
+      "options": {
+        "A": {
+          "text": "None, if the RBT estimates the same way every session, because the graph stays consistent",
+          "rationale": "An estimate made the same way each time can be off by a similar amount each time. Consistency does not make a count accurate.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "B": {
+          "text": "The counts will be lower than the true number, so the graph will show a decreasing trend",
+          "rationale": "Counts from memory can be too high or too low. The direction of the error is unknown, which is why it cannot be corrected on the graph.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "The graph may not reflect what the client did, so plan decisions may rest on inaccurate data",
+          "rationale": "Counts reconstructed from memory may differ from the responses that occurred. Because the supervisor uses the graph to decide whether to change the teaching procedure, inaccurate counts could lead to a decision that does not match the client’s actual performance. RBT Ethics Code (2.0) Standard 2.02 requires RBTs to accurately complete all required documentation, including client data.",
+          "is_key": true,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "None, if the supervisor observes one session a month and the counts look similar",
+          "rationale": "Agreement in one observed session does not make the other sessions accurate. Those counts are still estimates.",
+          "is_key": false,
+          "is_target_misconception": false
+        }
+      }
+    }
+  ],
+  "languages": []
+}
