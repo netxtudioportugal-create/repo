@@ -74,6 +74,9 @@ class ItemImporter
 
     private array $errors = [];
 
+    /** full_record_v1 computed for each master in the file, by item code. */
+    private array $fingerprints = [];
+
     private ?int $step = null;
 
     /**
@@ -88,7 +91,7 @@ class ItemImporter
         $this->validate($file);
 
         $empty = ['created' => [], 'updated' => [], 'unchanged' => [], 'skipped' => []];
-        $report = ['masters' => $empty, 'languages' => $empty, 'stale' => []];
+        $report = ['masters' => $empty, 'languages' => $empty, 'stale' => [], 'hashes' => []];
         $this->errors = [];
         $this->step = isset($file['step']) ? (int) $file['step'] : null;
 
@@ -136,6 +139,8 @@ class ItemImporter
         $version = (int) $row['master_version'];
         $domainCode = Domain::whereKey($domainId)->value('code');
         $hash = $this->hash($row, $domainCode, $key, $target);
+        // Shown by the dry run: what this master will be stored with.
+        $report['hashes'][$code] = ['key' => $key, 'target_misconception' => $target, 'content_hash' => $hash, 'full_record_v1' => $this->fingerprints[$code] ?? null];
 
         $content = [
             'domain_id' => $domainId,
@@ -457,6 +462,7 @@ class ItemImporter
                             'source' => $row['authority_source'] ?? null,
                             'scope' => $fr['scope'] ?? null,
                         ]);
+                        $this->fingerprints[$code] = $computed;
                         if (! hash_equals((string) ($fr['approved_fingerprint'] ?? ''), $computed)) {
                             $v->errors()->add("masters.{$i}.full_record", "{$code}: computed full_record_v1 {$computed} is not the approved fingerprint ".($fr['approved_fingerprint'] ?? '(none)').'. Nothing was written.');
                         }

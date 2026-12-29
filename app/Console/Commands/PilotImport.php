@@ -48,7 +48,7 @@ class PilotImport extends Command
         // checked their dry run and authorized the real run in writing (write_authorization
         // in the file). Without it the step runs as a dry run, and is refused if it would write.
         $this->dry = (bool) $this->option('dry-run');
-        $guarded = isset($file['bcba_approvals']) || isset($file['master_source_corrections']);
+        $guarded = isset($file['bcba_approvals']) || isset($file['master_source_corrections']) || ! empty($batch['requires_write_authorization']);
         $authorized = $guarded ? $this->writeAuthorization($file) : null;
         $forced = $guarded && ! $this->dry && ! $authorized;
         if ($forced) {
@@ -135,6 +135,7 @@ class PilotImport extends Command
     private function fairness(FairnessDecisions $service, array $data, string $source): void
     {
         $report = $service->record($data, $this->dry, $source);
+        $this->writes = count($report['recorded']) + count($report['completed']);
 
         $this->table(['Fairness decisions', 'Count'], [
             ['Recorded now', count($report['recorded'])],
@@ -266,6 +267,12 @@ class PilotImport extends Command
             ['Masters', ...array_map('count', array_values($report['masters']))],
             ['Language records', ...array_map('count', array_values($report['languages']))],
         ]);
+        $this->writes = count($report['masters']['created']) + count($report['masters']['updated']) + count($report['languages']['created']) + count($report['languages']['updated']);
+        foreach ($report['hashes'] as $code => $h) {
+            $this->line("  {$code}: key {$h['key']}, target misconception ".($h['target_misconception'] ?? 'none')
+                .($h['full_record_v1'] ? ", full_record_v1 {$h['full_record_v1']} (equals the approved fingerprint)" : '')
+                .", content_hash {$h['content_hash']}");
+        }
         foreach ([...$report['masters']['skipped'], ...$report['languages']['skipped']] as $skipped) {
             $this->line("  skipped: {$skipped}");
         }

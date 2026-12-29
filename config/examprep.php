@@ -207,16 +207,17 @@ return [
             // imported the corrected file reports nothing to correct.
             // Domain E, batch 1: 4 English masters, 16 rationale-only translations (Mirror
             // Mode), Yamile Diaz Yut's fairness decisions. Step 4 (retire the 2 Domain E test
-            // items) is done in staging with items:retire. Dry run first.
+            // items) is done in staging with items:retire. Dry run first; the real run needs
+            // the written authorization of the dry run.
             'domain-e' => [
                 'label' => 'Domain E, batch 1, all locales v1',
                 'path' => database_path('data/domain_e'),
                 'domain' => 'E',
                 'steps' => [2, 3, 5],
-                // The 4 signed full_record_v1 fingerprints are not reproduced from the
-                // workbook and the signed forms: the import stops on them (dry run shows
-                // expected and computed). Not seeded until they are resolved.
-                'held' => 'full_record_v1 fingerprints not reproduced yet',
+                // The 4 full_record_v1 fingerprints are recomputed with the claim and scope
+                // of Flow_ExamPrep_DomainE_Batch1_Masters_LOCKED_2026-12-18.json. The real
+                // import waits for the written authorization (write_authorization in the file).
+                'requires_write_authorization' => true,
             ],
             'domain-d-format-v1' => [
                 'label' => 'Domain D source_standard format correction v1 (D-05, D-07)',
