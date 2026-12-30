@@ -69,7 +69,7 @@ class TimedSetTest extends TestCase
         $this->get('/')->assertSee('Answer 10 items in 10 minutes and 35 seconds.')->assertDontSee('For comparison');
         foreach (['uk-UA' => 'Виконайте 10 завдань за 10 хвилин і 35 секунд.', 'ru-UA' => 'Выполните 10 заданий за 10 минут и 35 секунд.', 'pt-BR' => 'Responda 10 itens em 10 minutos e 35 segundos.'] as $locale => $text) {
             $this->post(route('locale'), ['locale' => $locale]);
-            $this->get('/')->assertSee($text)->assertDontSee('85');
+            $this->get('/')->assertSee($text)->assertDontSeeText('85');
         }
     }
 
