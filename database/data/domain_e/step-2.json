@@ -3,7 +3,7 @@
   "batch": "domain-e",
   "phase": 1,
   "step": 2,
-  "contains": "4 English masters (E-01-001 v1.3, E-02-001 v1.3, E-03-001 v1.0.1, E-04-001 v1.2), 16 options, keys A1 B1 C1 D1. Each must give its approved full_record_v1 fingerprint (checked on import) and its text_sha256 (checked against the file). E-03-001: option B is the target misconception (metadata only; key A, text and explanations unchanged). Status draft; no review, release, fairness, IP or BCBA field.",
+  "contains": "4 English masters (E-01-001 v1.3, E-02-001 v1.3, E-03-001 v1.0.1, E-04-001 v1.2), 16 options, keys A1 B1 C1 D1. Each must give its approved full_record_v1 fingerprint (checked on import) and its text_sha256 (checked against the file). Target misconception from the locked file, metadata only (keys, text and explanations unchanged): E-01-001 A, E-02-001 D, E-03-001 B, E-04-001 A. Status draft; no review, release, fairness, IP or BCBA field.",
   "masters": [
     {
       "item_code": "E-01-001",
@@ -27,7 +27,7 @@
           "text": "Tell the father she will bring his concern to her next scheduled supervision meeting.",
           "rationale": "Ana does plan to pass the concern on, but the meeting is two weeks away. The agency in this scenario asks for caregiver concerns to reach the supervisor the same day, so waiting for the meeting misses that timeframe.",
           "is_key": false,
-          "is_target_misconception": false
+          "is_target_misconception": true
         },
         "B": {
           "text": "Explain to the father why the supervisor changed the schedule, and message his concern to the supervisor today.",
@@ -96,7 +96,7 @@
           "text": "Keep running the program as written for another week before contacting the supervisor.",
           "rationale": "Following the written program is right, but three weeks without a consistent upward trend, with no clear cause, is a reason to seek direction now. Waiting another week delays a decision the supervisor needs to make.",
           "is_key": false,
-          "is_target_misconception": false
+          "is_target_misconception": true
         }
       },
       "full_record": {
@@ -180,7 +180,7 @@
           "text": "Completed programs 1 to 4. He became frustrated during program 4, pushed materials off the table twice and cried for about 4 minutes. Program 5 not run (time ended).",
           "rationale": "\"Became frustrated\" describes an internal state that the RBT cannot observe. An objective note records what Mateus did, not what he may have felt.",
           "is_key": false,
-          "is_target_misconception": false
+          "is_target_misconception": true
         },
         "B": {
           "text": "Completed programs 1 to 4. He pushed materials off the table twice and cried for about 4 minutes to get out of program 4. Program 5 not run (time ended).",

@@ -57,9 +57,9 @@ class DomainEImportTest extends TestCase
             $this->assertSame(['draft', 'pending', 1], [$item->status->value, $item->ip_clearance instanceof \BackedEnum ? $item->ip_clearance->value : $item->ip_clearance, $item->fairnessReviews->count()]);
             $this->assertCount(4, $item->currentTranslations()->reject(fn ($t) => $t->locale === 'en-US')->filter(fn ($t) => $t->language_status->value === 'approved'));
         }
-        $e03 = $items->firstWhere('code', 'E-03-001');
-        $this->assertSame(['A', 'B'], [$e03->key, $e03->target_misconception]);
-        $this->assertSame([null], $items->where('code', '!=', 'E-03-001')->pluck('target_misconception')->unique()->values()->all());
+        // Target misconception from the locked file; keys unchanged.
+        $this->assertSame(['E-01-001' => ['D', 'A'], 'E-02-001' => ['B', 'D'], 'E-03-001' => ['A', 'B'], 'E-04-001' => ['C', 'A']],
+            $items->mapWithKeys(fn ($i) => [$i->code => [$i->key, $i->target_misconception]])->all());
         $this->assertSame(4, FairnessReview::whereIn('item_id', $items->pluck('id'))->where('decision', 'approve')->count());
     }
 }
