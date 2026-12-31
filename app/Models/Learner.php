@@ -11,7 +11,8 @@ class Learner extends Model
 {
     use HasUuids;
 
-    protected $fillable = ['locale', 'acknowledged_at', 'last_seen_at'];
+    /** acknowledged_at and last_seen_at are server-only times: never mass-assigned. */
+    protected $fillable = ['locale'];
 
     protected function casts(): array
     {

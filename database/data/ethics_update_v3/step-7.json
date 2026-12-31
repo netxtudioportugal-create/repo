@@ -1,0 +1,186 @@
+{
+  "source": "Flow_ExamPrep_Ethics_Update_Import_v3.xlsx",
+  "batch": "ethics-update-v3",
+  "phase": 3,
+  "step": 7,
+  "contains": "4 English masters: F-02-001 v4, F-05-002 v3, F-06-001-R v2, F-08-003 v3. Only the key rationale changes; the lock note is in the English notes. Their language records turn stale.",
+  "masters": [
+    {
+      "item_code": "F-02-001",
+      "task_code": "F.2",
+      "master_version": 4,
+      "key_concept": "Competence before service delivery",
+      "question_type": "scenario",
+      "difficulty_author": 1,
+      "source_standard": "1.06; 2.04",
+      "authority_source": "BACB RBT Ethics Code (2.0)",
+      "authority_version": "Updated 08/2024",
+      "source_checked_on": "2026-10-29",
+      "is_rule_dependent": false,
+      "requires_reverification": false,
+      "cadence_months": null,
+      "status": "draft",
+      "language_notes": "English master v4 LOCKED 2026-12-10 (Domain F Rationale and Source Sign-off v2, signed 2026-12-10); content hash sha256 f5e281c7f6cc (stem, options, rationales as in this file). Only the key rationale (D) changes from master v3; stem, options and key unchanged.",
+      "stem": "A supervisor adds a token economy procedure that the RBT has never implemented. The written plan is available, but the RBT has not received training or demonstrated the procedure. What should the RBT do first?",
+      "options": {
+        "A": {
+          "text": "Read the written plan carefully and implement the procedure independently at the next session",
+          "rationale": "A written plan alone does not establish competence.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "B": {
+          "text": "Ask the caregiver, who has seen the procedure used before, to demonstrate it during the session",
+          "rationale": "A caregiver does not replace required clinical training and supervision.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "Refuse to work with this client again and ask the supervisor to reassign the case",
+          "rationale": "The issue can ordinarily be addressed through training. Withdrawing from the case, even through reassignment, is not the first step.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "Tell the supervisor that training and competency verification are needed before implementation",
+          "rationale": "Standards 1.06 and 2.04 require appropriate training and supervisor verification of competence before an RBT uses an unfamiliar procedure. The RBT should notify the supervisor, document the communication, and complete those steps before implementation.",
+          "is_key": true,
+          "is_target_misconception": false
+        }
+      }
+    },
+    {
+      "item_code": "F-05-002",
+      "task_code": "F.5",
+      "master_version": 3,
+      "key_concept": "Workplace system compliance (isolated)",
+      "question_type": "scenario",
+      "difficulty_author": 2,
+      "source_standard": "2.08",
+      "authority_source": "BACB RBT Ethics Code (2.0)",
+      "authority_version": "Updated 08/2024",
+      "source_checked_on": "2026-10-03",
+      "is_rule_dependent": true,
+      "requires_reverification": true,
+      "cadence_months": 12,
+      "status": "draft",
+      "language_notes": "English master v3 LOCKED 2026-12-10 (Domain F Rationale and Source Sign-off v2, signed 2026-12-10); content hash sha256 88e60f2f622b (stem, options, rationales as in this file). Only the key rationale (D) changes from master v2; stem, options and key unchanged.",
+      "stem": "An RBT's employer requires all session notes to be entered only through a specific secure software platform. The RBT also owns a personal encrypted note-taking application that is not approved by the employer. What should the RBT do?",
+      "options": {
+        "A": {
+          "text": "Use the personal encrypted app, since it independently satisfies confidentiality requirements",
+          "rationale": "Encryption alone does not satisfy the Code, because the Code requires compliance with employer requirements, and the employer has not approved this application.",
+          "is_key": false,
+          "is_target_misconception": true
+        },
+        "B": {
+          "text": "Ask the client's family which of the two systems they prefer for their child's session notes",
+          "rationale": "System selection is a workplace requirement, not a family preference.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "Alternate between both systems, depending on which device is more convenient during each session",
+          "rationale": "Inconsistent practice undermines the employer's system-based control and creates data fragmentation.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "Use the employer's required platform, even though the personal app also encrypts notes",
+          "rationale": "Standard 2.08 ties confidentiality to the requirements of the BACB, the employer, and applicable law. The employer's required platform is one of those requirements, so it governs the RBT's conduct even if the alternative application provides encryption.",
+          "is_key": true,
+          "is_target_misconception": false
+        }
+      }
+    },
+    {
+      "item_code": "F-06-001-R",
+      "task_code": "F.6",
+      "master_version": 2,
+      "key_concept": "Credential representation in public statements (isolated)",
+      "question_type": "scenario",
+      "difficulty_author": 2,
+      "source_standard": "1.05; 2.09",
+      "authority_source": "BACB RBT Ethics Code (2.0)",
+      "authority_version": "Updated 08/2024",
+      "source_checked_on": "2026-10-03",
+      "is_rule_dependent": true,
+      "requires_reverification": true,
+      "cadence_months": 12,
+      "status": "draft",
+      "language_notes": "English master v2 LOCKED 2026-12-10 (Domain F Rationale and Source Sign-off v2, signed 2026-12-10); content hash sha256 c9332b12d481 (stem, options, rationales as in this file). Only the key rationale (B) changes from master v1; stem, options and key unchanged.",
+      "stem": "An RBT's professional social media profile lists her title as \"Behavior Analyst.\" She holds RBT certification and no other behavior-analytic credential. What is the primary ethical concern?",
+      "options": {
+        "A": {
+          "text": "None, because she implements behavior-analytic procedures every workday",
+          "rationale": "Implementing procedures under supervision is the RBT role. It does not make the title \"Behavior Analyst\" accurate.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "B": {
+          "text": "The title misrepresents her professional credentials; her public statements should describe her RBT certification accurately",
+          "rationale": "Under Standard 1.05, an RBT must represent professional qualifications accurately and must not overstate them. The title \"Behavior Analyst\" suggests qualifications or authority beyond her RBT certification. Listing it misrepresents her qualifications regardless of her daily duties.",
+          "is_key": true,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "The profile is a concern only if a client can be identified from it",
+          "rationale": "Credential misrepresentation is a concern whether or not any client is identifiable. Client identification is a separate issue under Standard 2.09.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "Her social media profile is personal activity and falls outside the RBT Ethics Code",
+          "rationale": "A profile that states her professional title is a public statement about professional activities, which Standard 1.05 and TCO task F.6 cover.",
+          "is_key": false,
+          "is_target_misconception": false
+        }
+      }
+    },
+    {
+      "item_code": "F-08-003",
+      "task_code": "F.8",
+      "master_version": 3,
+      "key_concept": "Cumulative and repeated gifts",
+      "question_type": "scenario",
+      "difficulty_author": 3,
+      "source_standard": "1.11",
+      "authority_source": "BACB RBT Ethics Code (2.0)",
+      "authority_version": "Updated 08/2024",
+      "source_checked_on": "2026-10-03",
+      "is_rule_dependent": true,
+      "requires_reverification": true,
+      "cadence_months": 6,
+      "status": "draft",
+      "language_notes": "English master v3 LOCKED 2026-12-11 (Addendum 1 to Domain F Sign-off v2, signed 2026-12-11); content hash sha256 4f7fb63a542f (stem, options, rationales as in this file). Only the key rationale (C) changes from master v1; stem, options and key unchanged.",
+      "stem": "Over twelve consecutive weekly sessions, a caregiver gives the RBT a small item worth approximately $5 each time. The RBT's employer has no gift policy. Each individual gift is within the Ethics Code limit. How should the RBT evaluate this situation?",
+      "options": {
+        "A": {
+          "text": "No concern arises, because each gift is individually within the limit",
+          "rationale": "Item-by-item compliance is exactly the reasoning the cumulative provision addresses.",
+          "is_key": false,
+          "is_target_misconception": true
+        },
+        "B": {
+          "text": "No concern arises, because the RBT never requested any of the items",
+          "rationale": "The Code governs acceptance, not solicitation.",
+          "is_key": false,
+          "is_target_misconception": false
+        },
+        "C": {
+          "text": "A repeated pattern may raise a concern under the Code despite individual values; the RBT should raise it with the supervisor",
+          "rationale": "Under Standard 1.11, the value of each gift is not the only consideration. Receiving a gift every week for twelve weeks in a row is a regular pattern, not an occasional gesture. In this case, the RBT should discuss the pattern with the supervisor, even though each gift is below the monetary limit.",
+          "is_key": true,
+          "is_target_misconception": false
+        },
+        "D": {
+          "text": "No concern arises provided the RBT shares the items with colleagues",
+          "rationale": "Redistribution does not alter the pattern of acceptance.",
+          "is_key": false,
+          "is_target_misconception": false
+        }
+      }
+    }
+  ],
+  "languages": []
+}

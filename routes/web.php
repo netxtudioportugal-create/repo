@@ -45,7 +45,10 @@ Route::prefix('staff')->name('staff.')->group(function () {
     // Acting staff only. The response log holds candidate data, so read-only accounts do not see it.
     Route::middleware('staff:full')->group(function () {
         Route::post('/items/{item}/transition', [ItemReviewController::class, 'transition'])->name('items.transition');
+        Route::post('/items/{item}/ip-clearance', [ItemReviewController::class, 'ipClearance'])->name('items.ip-clearance');
+        Route::post('/items/{item}/ip-clearance/{entry}/void', [ItemReviewController::class, 'voidIpClearance'])->whereNumber('entry')->name('items.ip-clearance.void');
         Route::post('/items/{item}/language', [ItemReviewController::class, 'language'])->name('items.language');
+        Route::get('/exports/ip-review', [ItemReviewController::class, 'exportIp'])->name('exports.ip-review');
         Route::get('/notes', NotesController::class)->name('notes');
     });
 });

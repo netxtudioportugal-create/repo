@@ -16,6 +16,7 @@ class BlockReadOnly
     public function handle(Request $request, Closure $next): Response
     {
         abort_if($request->user()?->isReadOnly(), 403, 'Read-only access: use the item preview in the staff area.');
+        abort_if($request->user() && ! $request->user()->isActive(), 403, 'This account no longer has access.');
 
         return $next($request);
     }

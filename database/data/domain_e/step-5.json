@@ -1,0 +1,146 @@
+{
+  "source": "Yamile Diaz Yut signed fairness packet: Flow_ExamPrep_DomainE_Fairness_Review_Packet_v2_Yamile_SIGNED.pdf",
+  "batch": "domain-e",
+  "phase": 1,
+  "step": 5,
+  "contains": "Yamile Diaz Yut's fairness decisions on Domain E (packet v2, signed 2026-12-18): Approve with six checks OK on E-01-001 v1.3, E-02-001 v1.3, E-03-001 v1.0.1, E-04-001 v1.2. Her first choice without the key matched the key on all four.",
+  "fairness": {
+    "reviewer": "Yamile Diaz Yut",
+    "rounds": [
+      {
+        "round": 1,
+        "packet": "Flow_ExamPrep_DomainE_Fairness_Review_Packet_v2_Yamile_SIGNED.pdf",
+        "english_version": "as listed per item",
+        "signed_by": "Yamile Diaz Yut",
+        "signed_on": "2026-12-18",
+        "independence_confirmed": true,
+        "decisions": [
+          {
+            "item_code": "E-01-001",
+            "task_code": "E.1",
+            "english_version": "1.3",
+            "fingerprint": "a389ec2898d3",
+            "stem": "Last week, the supervisor changed the break schedule that Ana, an RBT, uses in sessions with Tomás: Tomás now earns a break after 5 completed tasks instead of 3. At pickup, Tomás's father tells Ana that since the change Tomás cries when homework starts at home, and he asks whether the old schedule can come back. Ana's agency asks RBTs to pass caregiver concerns to the supervisor the same day. Her next scheduled supervision meeting is in two weeks. What should Ana do?",
+            "options": {
+              "A": "Tell the father she will bring his concern to her next scheduled supervision meeting.",
+              "B": "Explain to the father why the supervisor changed the schedule, and message his concern to the supervisor today.",
+              "C": "Tell the father the old schedule will come back, and message his concern to the supervisor today.",
+              "D": "Thank the father for telling her, and message his concern to the supervisor today."
+            },
+            "option_lengths": {
+              "A": 85,
+              "B": 111,
+              "C": 97,
+              "D": 82
+            },
+            "key": "D",
+            "key_rationale": "Correct. Ana follows the agency's same day procedure and sends the caregiver's concern to the supervisor, without explaining the clinical decision or promising a change. RBT Ethics Code (2.0), §2.06, supports referring service related questions or concerns raised by caregivers to the supervisor.",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "E-02-001",
+            "task_code": "E.2",
+            "english_version": "1.3",
+            "fingerprint": "cb7d5bca64b6",
+            "stem": "Dmytro, an RBT, has run a written matching program with a client for 3 weeks. Across the last 12 sessions, the client's correct responding has stayed between 40% and 50%, without a consistent upward trend. Dmytro has followed the written steps. The session data do not show which factors contributed to this pattern. What should he do next?",
+            "options": {
+              "A": "Ask another RBT on the team to watch a session and tell him what to change.",
+              "B": "Ask the supervisor to observe him running the program and give him feedback.",
+              "C": "Have another RBT run the program for a week and compare the two sets of data.",
+              "D": "Keep running the program as written for another week before contacting the supervisor."
+            },
+            "option_lengths": {
+              "A": 75,
+              "B": 76,
+              "C": 77,
+              "D": 86
+            },
+            "key": "B",
+            "key_rationale": "Correct. The supervisor can observe Dmytro's implementation, provide feedback, and determine whether additional training or review of the procedure is needed.",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "E-03-001",
+            "task_code": "E.3",
+            "english_version": "1.0.1",
+            "fingerprint": "f022e14aca97",
+            "stem": "At the start of a home session, Lucía's mother tells Iryna, the RBT, that Lucía began sharing a bedroom with her younger sister this week and has been waking up several times a night. In this team, the procedure is to record variables reported by caregivers in the session note and to inform the supervisor the same day through the agency's messaging system. What should Iryna do?",
+            "options": {
+              "A": "Write in the session note that the mother reported it, and message the supervisor today.",
+              "B": "Message the supervisor about the change today, and leave it out of the session note.",
+              "C": "Wait to report the change until Lucía's data in today's session fall below her recent levels.",
+              "D": "Ask the mother to tell the supervisor about the change directly, since she saw it at home."
+            },
+            "option_lengths": {
+              "A": 88,
+              "B": 84,
+              "C": 93,
+              "D": 90
+            },
+            "key": "A",
+            "key_rationale": "Correct. The change in sleep and the shared bedroom could affect Lucía's progress. Iryna records it as reported by the mother and informs the supervisor the same day, which is the procedure this team set.",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          },
+          {
+            "item_code": "E-04-001",
+            "task_code": "E.4",
+            "english_version": "1.2",
+            "fingerprint": "68ffccdb21d7",
+            "stem": "During a clinic session, Mateus completed programs 1 to 3. When the RBT presented program 4, Mateus pushed the materials off the table twice and cried for about 4 minutes. The RBT followed the behavior plan, and Mateus then completed program 4. Program 5 was not run because the session time ended. Which session note describes what occurred objectively?",
+            "options": {
+              "A": "Completed programs 1 to 4. He became frustrated during program 4, pushed materials off the table twice and cried for about 4 minutes. Program 5 not run (time ended).",
+              "B": "Completed programs 1 to 4. He pushed materials off the table twice and cried for about 4 minutes to get out of program 4. Program 5 not run (time ended).",
+              "C": "Completed programs 1 to 4. During program 4 he pushed materials off the table twice and cried for about 4 minutes. Program 5 not run (time ended).",
+              "D": "Completed programs 1 to 4. During program 4 he threw materials across the room twice and cried for about 4 minutes. Program 5 not run (time ended)."
+            },
+            "option_lengths": {
+              "A": 165,
+              "B": 153,
+              "C": 146,
+              "D": 147
+            },
+            "key": "C",
+            "key_rationale": "Correct. Every detail in this note is in the scenario and can be observed: the programs completed, the behaviors with their count and duration, and why program 5 was not run. It adds no internal state, no inferred reason and no action the scenario does not describe.",
+            "checks": {
+              "length_and_form_do_not_cue_the_key": "ok",
+              "every_distractor_is_plausible": "ok",
+              "people_and_cultural_context_are_fair": "ok",
+              "reading_load_is_fair": "ok",
+              "language_is_respectful": "ok",
+              "only_one_defensible_answer": "ok"
+            },
+            "decision": "approve",
+            "note": null
+          }
+        ]
+      }
+    ]
+  }
+}

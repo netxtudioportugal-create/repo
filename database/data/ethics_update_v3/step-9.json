@@ -1,0 +1,91 @@
+{
+  "source": "Flow_ExamPrep_Ethics_Update_Import_v3.xlsx (sheet Source corrections)",
+  "batch": "ethics-update-v3",
+  "phase": 3,
+  "step": 9,
+  "contains": "10 source record revisions: F-04-001 (authority_source, authority_version, source_checked_on) and the authority_source of B-01-001, B-01-002, B-01-003, B-02-001, B-03-001, B-03-002, B-03-003. No new master, no new revision, hashes unchanged.",
+  "source_revisions": {
+    "revisions": [
+      {
+        "item_code": "F-04-001",
+        "field": "authority_source",
+        "current_value": null,
+        "new_value": "RBT Test Content Outline, 3rd ed., F.4 (alignment); Parsons, M. B., Rollyson, J. H., and Reid, D. H. (2012), Evidence-based staff training: A guide for practitioners, Behavior Analysis in Practice, 5(2), 2 to 11, doi:10.1007/BF03391819 (content source)",
+        "approved_in": "Domain F Rationale and Source Sign-off v2",
+        "approved_on": "2026-12-10"
+      },
+      {
+        "item_code": "F-04-001",
+        "field": "authority_version",
+        "current_value": null,
+        "new_value": "Parsons, Rollyson, and Reid (2012); RBT TCO 3rd ed.",
+        "approved_in": "Domain F Rationale and Source Sign-off v2",
+        "approved_on": "2026-12-10"
+      },
+      {
+        "item_code": "F-04-001",
+        "field": "source_checked_on",
+        "current_value": null,
+        "new_value": "2026-12-10",
+        "approved_in": "Domain F Rationale and Source Sign-off v2",
+        "approved_on": "2026-12-10"
+      },
+      {
+        "item_code": "B-01-001",
+        "field": "authority_source",
+        "current_value": "RBT Test Content Outline, 3rd ed., B.1; Cooper, 3rd ed., ch. 11, “Stimulus Preference Assessment,” subsection “Multiple Stimulus Without Replacement”; DeLeon & Iwata (1996), pp. 520 to 522, especially pp. 521 to 522.",
+        "new_value": "RBT Test Content Outline, 3rd ed., B.1; Cooper, 3rd ed., ch. 11, “Positive Reinforcement,” section “Identifying Potential Reinforcers,” subsection “Stimulus Preference Assessment,” “Trial-based Methods” (multiple stimulus without replacement); DeLeon & Iwata (1996), pp. 520 to 522, especially pp. 521 to 522.",
+        "approved_in": "Domain F Rationale and Source Sign-off v2; exact Cooper headings checked in Cooper, Heron, and Heward, 3rd ed., ISBN 978-0-13-475255-6",
+        "approved_on": "2026-12-10; headings 2026-12-11"
+      },
+      {
+        "item_code": "B-01-002",
+        "field": "authority_source",
+        "current_value": "RBT Test Content Outline, 3rd ed., B.1; Cooper, 3rd ed., ch. 11, “Stimulus Preference Assessment,” subsection “Paired Stimuli”; Fisher et al. (1992), pp. 491 to 493, especially pp. 492 to 493.",
+        "new_value": "RBT Test Content Outline, 3rd ed., B.1; Cooper, 3rd ed., ch. 11, “Positive Reinforcement,” section “Identifying Potential Reinforcers,” subsection “Stimulus Preference Assessment,” “Trial-based Methods,” “Paired Stimuli”; Fisher et al. (1992), pp. 491 to 493, especially pp. 492 to 493.",
+        "approved_in": "Domain F Rationale and Source Sign-off v2; exact Cooper headings checked in Cooper, Heron, and Heward, 3rd ed., ISBN 978-0-13-475255-6",
+        "approved_on": "2026-12-10; headings 2026-12-11"
+      },
+      {
+        "item_code": "B-01-003",
+        "field": "authority_source",
+        "current_value": "RBT Test Content Outline, 3rd ed., B.1; Cooper, 3rd ed., ch. 11, “Stimulus Preference Assessment,” subsection “Free Operant”; Roane et al. (1998), pp. 607 to 609.",
+        "new_value": "RBT Test Content Outline, 3rd ed., B.1; Cooper, 3rd ed., ch. 11, “Positive Reinforcement,” section “Identifying Potential Reinforcers,” subsection “Stimulus Preference Assessment,” “Free Operant Observation”; Roane et al. (1998), pp. 607 to 609.",
+        "approved_in": "Domain F Rationale and Source Sign-off v2; exact Cooper headings checked in Cooper, Heron, and Heward, 3rd ed., ISBN 978-0-13-475255-6",
+        "approved_on": "2026-12-10; headings 2026-12-11"
+      },
+      {
+        "item_code": "B-02-001",
+        "field": "authority_source",
+        "current_value": "RBT Test Content Outline, 3rd ed., B.2; Cooper, 3rd ed., ch. 10, “Treatment Integrity”; RBT Ethics Code 2.0, Standard 2.02; item specific written protocol stated in the item stem.",
+        "new_value": "RBT Test Content Outline, 3rd ed., B.2; Cooper, 3rd ed., ch. 10, “Planning and Evaluating Applied Behavior Analysis Research,” section “Internal Validity: Controlling Potential Sources of Confounding in Experimental Design,” subsection “Treatment Integrity/Procedural Fidelity” (p. 226 onward); RBT Ethics Code 2.0, Standard 2.02; item specific written protocol stated in the item stem.",
+        "approved_in": "Domain F Rationale and Source Sign-off v2; exact Cooper headings checked in Cooper, Heron, and Heward, 3rd ed., ISBN 978-0-13-475255-6",
+        "approved_on": "2026-12-10; headings 2026-12-11"
+      },
+      {
+        "item_code": "B-03-001",
+        "field": "authority_source",
+        "current_value": "RBT Test Content Outline, 3rd ed., A.5 and B.3; Cooper, 3rd ed., ch. 3, “Selecting, Defining, and Measuring Behavior”; ch. 27, “Descriptive Functional Behavior Assessment,” especially the ABC recording section.",
+        "new_value": "RBT Test Content Outline, 3rd ed., A.5 and B.3; Cooper, 3rd ed., ch. 3, “Selecting and Defining Target Behaviors”; ch. 27, “Functional Behavior Assessment,” section “Overview of FBA Methods,” subsection “Descriptive Functional Behavior Assessment” (ABC Continuous Recording; ABC Narrative Recording).",
+        "approved_in": "Domain F Rationale and Source Sign-off v2; exact Cooper headings checked in Cooper, Heron, and Heward, 3rd ed., ISBN 978-0-13-475255-6",
+        "approved_on": "2026-12-10; headings 2026-12-11"
+      },
+      {
+        "item_code": "B-03-002",
+        "field": "authority_source",
+        "current_value": "RBT Test Content Outline, 3rd ed., B.3; Cooper, 3rd ed., ch. 27, “Standard Functional Analysis,” attention condition and termination criteria; Iwata et al. (1994), pp. 199 to 202; RBT Ethics Code 2.0, Standards 1.06, 2.02, and 2.04.",
+        "new_value": "RBT Test Content Outline, 3rd ed., B.3; Cooper, 3rd ed., ch. 27, “Functional Behavior Assessment,” section “Overview of FBA Methods,” subsection “Functional (Experimental) Analysis,” attention condition and termination criteria; Iwata et al. (1994), pp. 199 to 202; RBT Ethics Code 2.0, Standards 1.06, 2.02, and 2.04.",
+        "approved_in": "Domain F Rationale and Source Sign-off v2; exact Cooper headings checked in Cooper, Heron, and Heward, 3rd ed., ISBN 978-0-13-475255-6",
+        "approved_on": "2026-12-10; headings 2026-12-11"
+      },
+      {
+        "item_code": "B-03-003",
+        "field": "authority_source",
+        "current_value": "RBT Test Content Outline, 3rd ed., B.3; Cooper, 3rd ed., ch. 27, “Descriptive Functional Behavior Assessment,” including interpretation, limitations, and hypothesis development; RBT Ethics Code 2.0, Standards 1.03, 1.06, 2.02, and 2.06.",
+        "new_value": "RBT Test Content Outline, 3rd ed., B.3; Cooper, 3rd ed., ch. 27, “Functional Behavior Assessment,” section “Overview of FBA Methods,” subsection “Descriptive Functional Behavior Assessment,” including interpretation, limitations, and hypothesis development; RBT Ethics Code 2.0, Standards 1.03, 1.06, 2.02, and 2.06.",
+        "approved_in": "Domain F Rationale and Source Sign-off v2; exact Cooper headings checked in Cooper, Heron, and Heward, 3rd ed., ISBN 978-0-13-475255-6",
+        "approved_on": "2026-12-10; headings 2026-12-11"
+      }
+    ]
+  }
+}

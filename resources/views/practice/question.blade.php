@@ -10,6 +10,8 @@
     $isLast = $index === $count;
     $locale = app()->getLocale();
     $contentLang = $fallback ? config('examprep.fallback_locale') : $locale;
+    // Mirror Mode: the question and options are the English master's; the rationales are in $contentLang.
+    $questionLang = $content->questionInEnglish ? config('examprep.fallback_locale') : $contentLang;
 @endphp
 
 @section('content')
@@ -18,11 +20,22 @@
             {{ $mode === 'review' ? __('app.reviewOf', ['i' => $index, 't' => $count]) : __('app.qOf', ['i' => $index, 't' => $count]) }}
         </span>
         @if ($mode === 'timed')
-            <span class="timer" id="timer" data-ends-at="{{ $session->ends_at->toIso8601String() }}" aria-label="{{ __('app.timeLeft') }}">--:--</span>
+            @php
+                $total = $session->started_at->diffInSeconds($session->ends_at, true);
+                $left = max(0, (int) now()->diffInSeconds($session->ends_at, false));
+                $warnAt = \App\Services\PracticeService::timedWarnings((int) round($total));
+                $warnings = collect($warnAt)->mapWithKeys(fn ($m) => [$m * 60 => __('app.timeWarning', ['time' => \App\Support\Duration::words($m * 60, 'left')])]);
+                $current = $warnings->filter(fn ($text, $at) => $left <= $at)->sortKeys()->first();
+            @endphp
+            <span class="timer" id="timer" data-ends-at="{{ $session->ends_at->toIso8601String() }}" data-warnings='@json($warnings)' aria-label="{{ __('app.timeLeft') }}">{{ sprintf('%d:%02d', intdiv($left, 60), $left % 60) }}</span>
         @elseif ($mode === 'domain')
             <a class="btn ghost" style="min-height:36px;padding:6px 14px" href="{{ route('home') }}">{{ __('app.exit') }}</a>
         @endif
     </div>
+    @if ($mode === 'timed')
+        {{-- Warnings at 15, 5 and 1 minutes left (only those inside the set). Shown on load without JavaScript; app.js updates it live. --}}
+        <p class="pending" id="timeWarning" role="alert" @if (! $current) hidden @endif>{{ $current }}</p>
+    @endif
     <div class="progress" aria-hidden="true"><span style="width:{{ $index / $count * 100 }}%"></span></div>
 
     @if ($staffView)
@@ -43,17 +56,17 @@
                 @foreach (config('examprep.locales') as $code => $meta)
                     <a href="{{ route('staff.items.preview', [$item, 'locale' => $code, 'reveal' => $revealed ? 1 : null]) }}" @if ($code === $previewLocale) aria-current="true" @endif>{{ $code }}</a>@if (! $loop->last) · @endif
                 @endforeach
-                — <a href="{{ route('staff.items.preview', [$item, 'locale' => $previewLocale, 'reveal' => $revealed ? null : 1]) }}">{{ $revealed ? 'Hide answer' : 'Show answer screen' }}</a>
-                — <a href="{{ route('staff.items.show', $item) }}">Back to item</a>
+                · <a href="{{ route('staff.items.preview', [$item, 'locale' => $previewLocale, 'reveal' => $revealed ? null : 1]) }}">{{ $revealed ? 'Hide answer' : 'Show answer screen' }}</a>
+                · <a href="{{ route('staff.items.show', $item) }}">Back to item</a>
             </span>
         </div>
     @endif
 
     <form method="POST" action="{{ in_array($mode, ['review', 'preview'], true) ? '#' : route('practice.answer', [$session, $si->position]) }}">
         @csrf
-        <p class="stem" lang="{{ $contentLang }}">{{ $content->stem }}</p>
+        <p class="stem" lang="{{ $questionLang }}">{{ $content->stem }}</p>
 
-        <ul class="opts" lang="{{ $contentLang }}">
+        <ul class="opts" lang="{{ $questionLang }}">
             @foreach ($order as $i => $canon)
                 @php
                     $cls = '';
@@ -126,10 +139,19 @@
     @endif
 
     <p class="meta">
-        @if ($staffView && $item->task)
-            {{ __('app.itemMeta2', ['id' => $item->code, 'v' => $si->item_version, 'task' => $item->task->code, 'label' => $item->task->label()]) }}
-        @elseif ($staffView)
-            {{ __('app.itemMeta', ['id' => $item->code]) }}
+        @if ($staffView)
+            @php $rs = $item->reviewState(); @endphp
+            {{ $item->task
+                ? __('app.itemMetaStaff', ['id' => $item->code, 'mv' => $item->masterVersionAt($si->item_version) ?? '?', 'rev' => $si->item_version, 'task' => $item->task->code, 'label' => $item->task->label()])
+                : __('app.itemMetaStaffNoTask', ['id' => $item->code, 'mv' => $item->masterVersionAt($si->item_version) ?? '?', 'rev' => $si->item_version]) }}
+            {{ __('app.reviewState', [
+                'status' => __('app.state.'.$rs['status']),
+                'bcba' => ($b = $rs['bcba_approval']) ? __('app.bcbaApprovedRef', ['ref' => $b['parsed']
+                    ? $b['record'].', '.__($b['signed_on'] ? ($b['signed_both'] ? 'app.signedBothOn' : 'app.signedOn') : 'app.signed', ['date' => $b['signed_on']])
+                    : $b['reference']]) : __('app.state.'.$rs['bcba']),
+                'fairness' => __('app.state.'.$rs['fairness']),
+                'ip' => __('app.state.'.$rs['ip']),
+            ]) }}
         @else
             {{ __('app.itemMetaPublic', ['id' => $item->code, 'v' => $si->item_version]) }}
         @endif

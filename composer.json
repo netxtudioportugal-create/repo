@@ -1,7 +1,7 @@
 {
     "name": "asbmhs/flow-exam-prep",
     "type": "project",
-    "description": "Flow Exam Prep: independent practice for the RBT® examination (Laravel).",
+    "description": "Flow ABA Exam Prep: independent practice for the RBT® examination (Laravel).",
     "license": "proprietary",
     "require": {
         "php": "^8.2",

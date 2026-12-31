@@ -1,0 +1,822 @@
+{
+  "source": "Flow_ExamPrep_DomainD_Import_All_Locales_v2.xlsx (phase 1, step 3)",
+  "batch": "domain-d",
+  "phase": 1,
+  "step": 3,
+  "contains": "28 language records (pt-BR, es-419 approved by Americo Silva 2026-12-11; uk-UA, ru-UA approved by Yevheniia Lobas 2026-12-13), 112 options, rationales only (Mirror Mode): stem and option text blank on purpose.",
+  "masters": [],
+  "languages": [
+    {
+      "item_code": "D-01-001",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-11",
+      "language_notes": "Language review of record: pt-BR/es-419 form v2 and addendum D-02/D-07, both signed 2026-12-11, approved as drafted; rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Nada na contingência acrescenta atenção do adulto depois dos gritos. A consequência descrita é a retirada da tarefa."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Nenhum item ou atividade é entregue depois dos gritos. A tarefa é retirada, não dada."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Os gritos são seguidos pela retirada da tarefa e continuam a ocorrer nesse arranjo. Essa é a função de fuga (reforçamento negativo)."
+        },
+        "D": {
+          "text": null,
+          "rationale": "A consequência é apresentada por outra pessoa (o adulto retira a tarefa), então a contingência é socialmente mediada, não automática."
+        }
+      }
+    },
+    {
+      "item_code": "D-02-001",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-11",
+      "language_notes": "Language review of record: pt-BR/es-419 form v2 and addendum D-02/D-07, both signed 2026-12-11, approved as drafted; rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "O reforçamento não contingente (NCR) apresenta o estímulo segundo um esquema de tempo, independentemente da resposta-alvo. O plano marca a entrega às 1:02:00, tenha ou não ocorrido o comportamento de bater."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Suspender o elogio e a conversa porque o comportamento de bater ocorreu torna a entrega dependente da ausência desse comportamento. Isso é reforçamento diferencial de outros comportamentos (DRO), não o NCR escrito neste plano."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Esperar por um pedido adequado é um arranjo de reforçamento diferencial (como DRA ou FCT), não o esquema de tempo fixo deste plano."
+        },
+        "D": {
+          "text": null,
+          "rationale": "1:03:20 reinicia o intervalo de 2 minutos a partir da batida às 1:01:20. Isso é uma regra de reinício própria do DRO. Este plano de NCR não tem regra de reinício, e o RBT não tem autorização para mudar o plano."
+        }
+      }
+    },
+    {
+      "item_code": "D-03-001",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-11",
+      "language_notes": "Language review of record: pt-BR/es-419 form v2 and addendum D-02/D-07, both signed 2026-12-11, approved as drafted; rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Uma ficha logo depois de cuspir faria o reforçamento seguir a resposta-alvo, o oposto do DRO."
+        },
+        "B": {
+          "text": null,
+          "rationale": "10:05 é o fim do intervalo original. Pela regra de reinício deste plano, a resposta de cuspir às 10:03 reiniciou o intervalo."
+        },
+        "C": {
+          "text": null,
+          "rationale": "10:06 trata o intervalo reiniciado como se tivesse 3 minutos. O plano reinicia os 5 minutos completos."
+        },
+        "D": {
+          "text": null,
+          "rationale": "A resposta de cuspir às 10:03 reinicia o intervalo de 5 minutos. Sem novas respostas de cuspir, o intervalo termina às 10:08, quando a ficha deve ser entregue."
+        }
+      }
+    },
+    {
+      "item_code": "D-04-001",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-11",
+      "language_notes": "Language review of record: pt-BR/es-419 form v2 and addendum D-02/D-07, both signed 2026-12-11, approved as drafted; rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "O plano diz para manter a tarefa disponível e repetir a instrução quando o passo de segurança não é acionado. O objeto não atingiu ninguém, então o passo de segurança não se aplica."
+        },
+        "B": {
+          "text": null,
+          "rationale": "O plano prevê uma pausa para o pedido com o cartão de pausa, não para o arremesso. Carlos não fez nenhum pedido, então dar uma pausa não segue o plano."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Registrar o arremesso está correto, mas retirar a tarefa ainda produz fuga depois do arremesso."
+        },
+        "D": {
+          "text": null,
+          "rationale": "O plano não orienta o RBT a dar uma dica para que Carlos peça uma pausa depois do arremesso. O cartão de pausa continua disponível, e o RBT atende ao pedido de pausa como o plano especifica."
+        }
+      }
+    },
+    {
+      "item_code": "D-05-001",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-11",
+      "language_notes": "Language review of record: pt-BR/es-419 form v2 and addendum D-02/D-07, both signed 2026-12-11, approved as drafted; rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Dana agarra o lápis às 2:01:55, nos últimos 10 segundos, então a extensão prevista no plano se aplica. Terminar às 2:02:00 ignora essa extensão."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Depois de agarrar o lápis às 2:01:55, passam 10 segundos sem agarrar novamente, às 2:02:05. Isso cumpre o critério de término e fica dentro da duração máxima prevista no plano. O RBT aplica o procedimento porque ele está no plano de mudança de comportamento documentado de Dana e o supervisor verificou a competência do RBT (RBT Ethics Code 2.0, §2.05)."
+        },
+        "C": {
+          "text": null,
+          "rationale": "2:03:55 reinicia os 2 minutos completos depois de agarrar o lápis. O plano estende o time-out só até passarem 10 segundos sem agarrar novamente."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Quatro minutos é a duração máxima prevista no plano. O procedimento termina antes, quando o critério de término é cumprido."
+        }
+      }
+    },
+    {
+      "item_code": "D-06-001",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-11",
+      "language_notes": "Language review of record: pt-BR/es-419 form v2 and addendum D-02/D-07, both signed 2026-12-11, approved as drafted; rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Recuperação espontânea é o reaparecimento de uma resposta depois de um período em que ela não ocorria sob extinção. Aqui, o aumento ocorreu logo depois do início da extinção."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Explosão de extinção é um aumento na frequência da resposta logo depois do início da extinção, em comparação com o período anterior. É um efeito possível, não uma prova de que o procedimento está funcionando."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Ressurgência é o retorno de uma resposta reforçada anteriormente quando uma resposta mais recente é colocada em extinção. Aqui nenhuma resposta anterior voltou."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Variação da resposta é uma mudança na forma da resposta. Os dados mostram mais gritos, não uma forma nova."
+        }
+      }
+    },
+    {
+      "item_code": "D-07-001",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-11",
+      "language_notes": "Language review of record: pt-BR/es-419 form v2 and addendum D-02/D-07, both signed 2026-12-11, approved as drafted; rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Esta é a parte do protocolo para quando Malik fica dentro do prédio. Malik saiu para o estacionamento, então o protocolo exige acionar o alerta imediatamente, mesmo que o RBT ainda consiga vê-lo."
+        },
+        "B": {
+          "text": null,
+          "rationale": "O alerta vem primeiro, o que está correto, mas este protocolo coloca o aviso ao supervisor e ao cuidador depois da chegada da equipe de apoio treinada, não ao mesmo tempo que o alerta."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Malik saiu do prédio, então se aplica a segunda parte do protocolo: acionar o alerta imediatamente, mantendo contato visual a uma distância segura, e avisar o supervisor e o cuidador depois da chegada da equipe de apoio treinada. A seção 2.07 do RBT Ethics Code (2.0) apoia tomar as ações de proteção necessárias, seguir as políticas da organização, informar o supervisor e documentar a resposta."
+        },
+        "D": {
+          "text": null,
+          "rationale": "O alerta vem primeiro, o que está correto, mas este protocolo coloca o aviso depois da chegada da equipe de apoio treinada, não depois do fim do episódio. Esperar até o fim atrasa o aviso ao supervisor e ao cuidador."
+        }
+      }
+    },
+    {
+      "item_code": "D-01-001",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-11",
+      "language_notes": "Language review of record: pt-BR/es-419 form v2 and addendum D-02/D-07, both signed 2026-12-11, approved as drafted; rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Nada en la contingencia agrega atención del adulto después de los gritos. La consecuencia descrita es el retiro de la tarea."
+        },
+        "B": {
+          "text": null,
+          "rationale": "No se entrega ningún objeto ni actividad después de los gritos. La tarea se retira, no se da."
+        },
+        "C": {
+          "text": null,
+          "rationale": "A los gritos les sigue el retiro de la tarea, y siguen ocurriendo en ese arreglo. Esa es la función de escape (reforzamiento negativo)."
+        },
+        "D": {
+          "text": null,
+          "rationale": "La consecuencia la entrega otra persona (el adulto retira la tarea), así que la contingencia está mediada socialmente, no es automática."
+        }
+      }
+    },
+    {
+      "item_code": "D-02-001",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-11",
+      "language_notes": "Language review of record: pt-BR/es-419 form v2 and addendum D-02/D-07, both signed 2026-12-11, approved as drafted; rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "El reforzamiento no contingente (NCR) entrega el estímulo según un programa de tiempo, independientemente de la respuesta objetivo. El plan fija la entrega a la 1:02:00, haya ocurrido o no la conducta de golpear la mesa."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Omitir los elogios y la conversación porque ocurrió el golpe hace que la entrega dependa de la ausencia de golpes. Eso es reforzamiento diferencial de otras conductas (DRO), no el NCR escrito en este plan."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Esperar una petición adecuada es un arreglo de reforzamiento diferencial (como DRA o FCT), no el programa de tiempo fijo de este plan."
+        },
+        "D": {
+          "text": null,
+          "rationale": "La 1:03:20 reinicia el intervalo de 2 minutos a partir del golpe de la 1:01:20. Esa es una regla de reinicio propia del DRO. Este plan de NCR no tiene regla de reinicio, y el RBT no está autorizado para cambiar el plan."
+        }
+      }
+    },
+    {
+      "item_code": "D-03-001",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-11",
+      "language_notes": "Language review of record: pt-BR/es-419 form v2 and addendum D-02/D-07, both signed 2026-12-11, approved as drafted; rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Una ficha justo después de escupir haría que el reforzamiento siguiera a la respuesta objetivo, lo opuesto al DRO."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Las 10:05 son el final del intervalo original. Según la regla de reinicio de este plan, la respuesta de escupir de las 10:03 reinició el intervalo."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Las 10:06 tratan el intervalo reiniciado como si durara 3 minutos. El plan reinicia los 5 minutos completos."
+        },
+        "D": {
+          "text": null,
+          "rationale": "La respuesta de escupir de las 10:03 reinicia el intervalo de 5 minutos. Sin más respuestas de escupir, el intervalo termina a las 10:08, cuando corresponde entregar la ficha."
+        }
+      }
+    },
+    {
+      "item_code": "D-04-001",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-11",
+      "language_notes": "Language review of record: pt-BR/es-419 form v2 and addendum D-02/D-07, both signed 2026-12-11, approved as drafted; rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "El plan indica mantener la tarea disponible y repetir la instrucción cuando no se activa el paso de seguridad. El objeto no golpeó a nadie, así que el paso de seguridad no se aplica."
+        },
+        "B": {
+          "text": null,
+          "rationale": "El plan prevé un descanso cuando se pide con la tarjeta de descanso, no cuando se lanza algo. Carlos no hizo ninguna petición, así que dar un descanso no sigue el plan."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Registrar el lanzamiento es correcto, pero retirar la tarea todavía produce escape después del lanzamiento."
+        },
+        "D": {
+          "text": null,
+          "rationale": "El plan no indica al RBT que dé una ayuda para que Carlos pida un descanso después del lanzamiento. La tarjeta de descanso sigue disponible, y el RBT atiende la petición de descanso como lo especifica el plan."
+        }
+      }
+    },
+    {
+      "item_code": "D-05-001",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-11",
+      "language_notes": "Language review of record: pt-BR/es-419 form v2 and addendum D-02/D-07, both signed 2026-12-11, approved as drafted; rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Dana agarra el lápiz a las 2:01:55, dentro de los últimos 10 segundos, así que se aplica la extensión del plan. Terminar a las 2:02:00 la omite."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Después de agarrar el lápiz a las 2:01:55, pasan 10 segundos sin volver a agarrar, a las 2:02:05. Esto cumple el criterio de finalización y está dentro de la duración máxima que especifica el plan. El RBT aplica el procedimiento porque está incluido en el plan documentado de cambio de conducta de Dana y el supervisor verificó la competencia del RBT (RBT Ethics Code 2.0, §2.05)."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Las 2:03:55 reinician los 2 minutos completos después de agarrar el lápiz. El plan extiende el tiempo fuera solo hasta que pasen 10 segundos sin volver a agarrar."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Cuatro minutos es la duración máxima que especifica el plan. El procedimiento termina antes, cuando se cumple el criterio de finalización."
+        }
+      }
+    },
+    {
+      "item_code": "D-06-001",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-11",
+      "language_notes": "Language review of record: pt-BR/es-419 form v2 and addendum D-02/D-07, both signed 2026-12-11, approved as drafted; rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "La recuperación espontánea es la reaparición de una respuesta después de un periodo en que no ocurría bajo extinción. Aquí, el aumento ocurrió inmediatamente después de que comenzara la extinción."
+        },
+        "B": {
+          "text": null,
+          "rationale": "El estallido de extinción es un aumento en la frecuencia de la respuesta poco después de que comienza la extinción, en comparación con el periodo anterior. Es un efecto posible, no una prueba de que el procedimiento está funcionando."
+        },
+        "C": {
+          "text": null,
+          "rationale": "El resurgimiento es el regreso de una respuesta reforzada anteriormente cuando una respuesta más reciente se somete a extinción. Aquí no regresó ninguna respuesta anterior."
+        },
+        "D": {
+          "text": null,
+          "rationale": "La variación de la respuesta es un cambio en la forma de la respuesta. Los datos muestran más gritos, no una forma nueva."
+        }
+      }
+    },
+    {
+      "item_code": "D-07-001",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-11",
+      "language_notes": "Language review of record: pt-BR/es-419 form v2 and addendum D-02/D-07, both signed 2026-12-11, approved as drafted; rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Esta es la parte del protocolo para cuando Malik se queda dentro del edificio. Malik salió al estacionamiento, así que el protocolo exige activar la alerta de inmediato, aunque el RBT todavía pueda verlo."
+        },
+        "B": {
+          "text": null,
+          "rationale": "La alerta va primero, lo cual es correcto, pero este protocolo ubica el aviso al supervisor y al cuidador después de que llega el personal de apoyo capacitado, no al mismo tiempo que la alerta."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Malik salió del edificio, así que se aplica la segunda parte del protocolo: activar la alerta de inmediato, manteniendo contacto visual a una distancia segura, y avisar al supervisor y al cuidador después de que llega el personal de apoyo capacitado. La sección 2.07 del RBT Ethics Code (2.0) respalda tomar las acciones de protección necesarias, seguir las políticas de la organización, informar al supervisor y documentar la respuesta."
+        },
+        "D": {
+          "text": null,
+          "rationale": "La alerta va primero, lo cual es correcto, pero este protocolo ubica el aviso después de que llega el personal de apoyo capacitado, no después de que termina el episodio. Esperar hasta el final retrasa el aviso al supervisor y al cuidador."
+        }
+      }
+    },
+    {
+      "item_code": "D-01-001",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-13",
+      "language_notes": "Language review of record: main form v3 and addendum v3, both signed 2026-12-13 (56 corrections applied word for word); rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "У цій контингенції після крику клієнт не отримує додаткової уваги дорослого. Описаним наслідком є усунення завдання."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Після крику клієнт не отримує жодного предмета чи доступу до будь-якої діяльності. Завдання усувають, а не пред’являють."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Після крику завдання усувають, і за таких умов крик продовжує виникати. Це функція втечі (escape; негативне підкріплення)."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Наслідок забезпечує інша людина (дорослий усуває завдання), тому контингенція є соціально опосередкованою, а не автоматичною."
+        }
+      }
+    },
+    {
+      "item_code": "D-02-001",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-13",
+      "language_notes": "Language review of record: main form v3 and addendum v3, both signed 2026-12-13 (56 corrections applied word for word); rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "За неконтингентного підкріплення (NCR) стимул надають відповідно до часового режиму незалежно від цільової реакції. План передбачає надання стимулу о 1:02:00 незалежно від того, чи відбувалися удари."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Якщо не надавати похвалу й не розмовляти з клієнтом через те, що відбувалися удари, надання цих стимулів стає залежним від відсутності ударів. Це диференційне підкріплення відсутності цільової реакції (DRO), а не NCR, передбачене цим планом."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Очікування доречного прохання відповідає процедурі диференційного підкріплення (наприклад, DRA або FCT), а не режиму з фіксованим часом, передбаченому цим планом."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Надання стимулу о 1:03:20 означає, що відлік 2-хвилинного інтервалу починають заново з моменту удару о 1:01:20. Це правило повторного відліку інтервалу, яке застосовують у DRO. Цей план NCR не передбачає повторного відліку інтервалу, а RBT не має повноважень змінювати план."
+        }
+      }
+    },
+    {
+      "item_code": "D-03-001",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-13",
+      "language_notes": "Language review of record: main form v3 and addendum v3, both signed 2026-12-13 (56 corrections applied word for word); rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Надання жетона одразу після плювання означало б підкріплення цільової реакції, що суперечить принципу DRO."
+        },
+        "B": {
+          "text": null,
+          "rationale": "О 10:05 мав би завершитися початковий інтервал. Відповідно до передбаченого планом правила повторного відліку інтервалу після плювка о 10:03 відлік почали заново."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Надання жетона о 10:06 означало б, що новий інтервал триває лише 3 хвилини. Відповідно до плану відлік повного 5-хвилинного інтервалу починають заново."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Після плювка о 10:03 відлік 5-хвилинного інтервалу починають заново. Оскільки плювання більше не відбувається, інтервал завершується о 10:08, і саме тоді слід надати жетон."
+        }
+      }
+    },
+    {
+      "item_code": "D-04-001",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-13",
+      "language_notes": "Language review of record: main form v3 and addendum v3, both signed 2026-12-13 (56 corrections applied word for word); rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "План передбачає залишати завдання доступним і повторно пред’являти інструкцію, якщо немає підстав для застосування заходу безпеки. Предмет ні в кого не влучив, тому захід безпеки не застосовується."
+        },
+        "B": {
+          "text": null,
+          "rationale": "План передбачає надання перерви у відповідь на прохання з використанням картки для перерви, а не у відповідь на кидання предметів. Карлос не звертався з таким проханням, тому надання перерви не відповідає плану."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Реєстрація випадку кидання предмета є правильною дією, однак усунення завдання все одно забезпечує втечу від вимог (escape) після кидання предмета."
+        },
+        "D": {
+          "text": null,
+          "rationale": "План не передбачає, що RBT підказує прохання про перерву після кидання предметів. Картка для перерви залишається доступною, і RBT надає перерву у відповідь на відповідне прохання згідно з планом."
+        }
+      }
+    },
+    {
+      "item_code": "D-05-001",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-13",
+      "language_notes": "Language review of record: main form v3 and addendum v3, both signed 2026-12-13 (56 corrections applied word for word); rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Дана хапає олівець о 2:01:55, тобто протягом останніх 10 секунд, тому відповідно до плану процедуру необхідно продовжити. Завершення процедури о 2:02:00 не враховувало б цієї вимоги."
+        },
+        "B": {
+          "text": null,
+          "rationale": "О 2:02:05 минає 10 секунд після того, як Дана схопила олівець о 2:01:55, і протягом цього часу цільова реакція не повторювалася. Таким чином, критерій завершення процедури виконано, а її максимальну тривалість, визначену планом, не перевищено. RBT застосовує цю процедуру, оскільки вона передбачена задокументованим планом зміни поведінки Дани, а супервізор перевірив компетентність RBT (RBT Ethics Code 2.0, §2.05)."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Завершення процедури о 2:03:55 означало б, що після хапання олівця відлік повного 2-хвилинного інтервалу почали заново. Відповідно до плану тайм-аут продовжують лише до моменту, коли мине 10 секунд без повторення цільової реакції."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Чотири хвилини є максимальною тривалістю процедури, визначеною планом. Якщо критерій завершення виконано раніше, процедуру завершують до спливу цього часу."
+        }
+      }
+    },
+    {
+      "item_code": "D-06-001",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-13",
+      "language_notes": "Language review of record: main form v3 and addendum v3, both signed 2026-12-13 (56 corrections applied word for word); rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Спонтанне відновлення означає повторну появу реакції після періоду, протягом якого вона не виникала в умовах згасання. У цьому випадку частота реакції зросла одразу після початку процедури згасання."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Спалах згасання означає зростання частоти реакції невдовзі після початку процедури згасання порівняно з періодом до її застосування. Це один із можливих ефектів згасання, а не доказ ефективності процедури."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Резургенція (resurgence) означає повторну появу раніше підкріплюваної реакції, коли до реакції, яку підкріплювали пізніше, застосовують процедуру згасання. У цьому випадку повторної появи раніше підкріплюваної реакції не спостерігалося."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Варіативність реакції означає зміну її форми. Дані свідчать про зростання частоти крику, а не про появу нової форми реакції."
+        }
+      }
+    },
+    {
+      "item_code": "D-07-001",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-13",
+      "language_notes": "Language review of record: main form v3 and addendum v3, both signed 2026-12-13 (56 corrections applied word for word); rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Ця частина протоколу застосовується, коли Малік залишається в будівлі. Малік вийшов на автостоянку, тому відповідно до протоколу необхідно негайно подати сигнал тривоги, хоча Малік усе ще перебуває в полі зору RBT."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Правильно насамперед подати сигнал тривоги, однак цей протокол передбачає повідомлення супервізора та особи, яка доглядає за клієнтом, після прибуття спеціально навченого персоналу підтримки, а не одночасно з поданням сигналу тривоги."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Малік вийшов із будівлі, тому застосовується друга частина протоколу: необхідно негайно подати сигнал тривоги, підтримувати візуальний контакт із безпечної відстані та після прибуття спеціально навченого персоналу підтримки повідомити супервізора й особу, яка доглядає за клієнтом. Стандарт 2.07 RBT Ethics Code (2.0) узгоджується з необхідністю вживати заходів для забезпечення безпеки, дотримуватися правил організації, повідомляти супервізора та документувати вжиті заходи."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Правильно насамперед подати сигнал тривоги, однак цей протокол передбачає повідомлення після прибуття спеціально навченого персоналу підтримки, а не після завершення епізоду. Очікування до завершення епізоду призводить до затримки повідомлення супервізора та особи, яка доглядає за клієнтом."
+        }
+      }
+    },
+    {
+      "item_code": "D-01-001",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-13",
+      "language_notes": "Language review of record: main form v3 and addendum v3, both signed 2026-12-13 (56 corrections applied word for word); rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "В данной контингенции после крика клиент не получает дополнительного внимания взрослого. Описанным последствием является устранение задания."
+        },
+        "B": {
+          "text": null,
+          "rationale": "После крика клиент не получает ни предмета, ни доступа к какой-либо деятельности. Задание устраняют, а не предъявляют."
+        },
+        "C": {
+          "text": null,
+          "rationale": "После крика задание устраняют, и в этих условиях крик продолжает возникать. Это функция реактивного избегания (escape; отрицательное подкрепление)."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Последствие обеспечивает другой человек (взрослый устраняет задание), поэтому контингенция является социально опосредованной, а не автоматической."
+        }
+      }
+    },
+    {
+      "item_code": "D-02-001",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-13",
+      "language_notes": "Language review of record: main form v3 and addendum v3, both signed 2026-12-13 (56 corrections applied word for word); rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "При необусловленном подкреплении (NCR) стимул предъявляется в соответствии с временным режимом независимо от целевой реакции. План предусматривает предъявление стимула в 1:02:00 независимо от того, происходили ли удары."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Если не предоставлять похвалу и не разговаривать с клиентом из-за того, что происходили удары, предъявление этих стимулов становится зависимым от отсутствия ударов. Это дифференцированное подкрепление отсутствия реакций (DRO), а не NCR, предусмотренное данным планом."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Ожидание уместной просьбы соответствует процедуре дифференцированного подкрепления (например, DRA или FCT), а не режиму с фиксированным временем, предусмотренному данным планом."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Предъявление стимула в 1:03:20 означает, что отсчёт 2-минутного интервала начинается заново с момента удара в 1:01:20. Это правило повторного отсчёта интервала, применяемое в DRO. Данный план NCR не предусматривает повторного отсчёта интервала, а RBT не уполномочен изменять план."
+        }
+      }
+    },
+    {
+      "item_code": "D-03-001",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-13",
+      "language_notes": "Language review of record: main form v3 and addendum v3, both signed 2026-12-13 (56 corrections applied word for word); rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Предоставление жетона сразу после плевка означало бы подкрепление целевой реакции, что противоречит принципу DRO."
+        },
+        "B": {
+          "text": null,
+          "rationale": "В 10:05 должен был закончиться исходный интервал. В соответствии с предусмотренным планом правилом повторного отсчёта интервала после плевка в 10:03 отсчёт начали заново."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Предоставление жетона в 10:06 означало бы, что новый интервал составляет всего 3 минуты. В соответствии с планом отсчёт полного 5-минутного интервала начинается заново."
+        },
+        "D": {
+          "text": null,
+          "rationale": "После плевка в 10:03 отсчёт 5-минутного интервала начинается заново. Поскольку плевки больше не происходят, интервал заканчивается в 10:08, и именно в этот момент следует предоставить жетон."
+        }
+      }
+    },
+    {
+      "item_code": "D-04-001",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-13",
+      "language_notes": "Language review of record: main form v3 and addendum v3, both signed 2026-12-13 (56 corrections applied word for word); rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "План предусматривает сохранение доступности задания и повторное предъявление инструкции, если нет оснований для применения меры безопасности. Предмет ни в кого не попал, поэтому мера безопасности не применяется."
+        },
+        "B": {
+          "text": null,
+          "rationale": "План предусматривает предоставление перерыва в ответ на просьбу с использованием карточки для перерыва, а не в ответ на бросание предметов. Карлос не обращался с такой просьбой, поэтому предоставление перерыва не соответствует плану."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Регистрация случая бросания предмета является правильным действием, однако устранение задания всё равно обеспечивает реактивное избегание требований (escape) после бросания предмета."
+        },
+        "D": {
+          "text": null,
+          "rationale": "План не предусматривает, что RBT подсказывает просьбу о перерыве после бросания предметов. Карточка для перерыва остаётся доступной, и RBT предоставляет перерыв в ответ на соответствующую просьбу согласно плану."
+        }
+      }
+    },
+    {
+      "item_code": "D-05-001",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-13",
+      "language_notes": "Language review of record: main form v3 and addendum v3, both signed 2026-12-13 (56 corrections applied word for word); rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Дана хватает карандаш в 2:01:55, то есть в течение последних 10 секунд, поэтому в соответствии с планом процедуру необходимо продлить. Завершение процедуры в 2:02:00 не учитывало бы этого требования."
+        },
+        "B": {
+          "text": null,
+          "rationale": "В 2:02:05 истекают 10 секунд с момента, когда Дана схватила карандаш в 2:01:55, и в течение этого времени целевая реакция не повторялась. Таким образом, критерий окончания процедуры выполнен, а её максимальная продолжительность, установленная планом, не превышена. RBT применяет данную процедуру, поскольку она предусмотрена задокументированным планом изменения поведения Даны, а супервизор проверил компетентность RBT (RBT Ethics Code 2.0, §2.05)."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Окончание процедуры в 2:03:55 означало бы, что после захвата карандаша отсчёт полного 2-минутного интервала начали заново. В соответствии с планом отстранение от подкрепления (тайм-аут) продлевают лишь до истечения 10 секунд без повторения целевой реакции."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Четыре минуты являются максимальной продолжительностью процедуры, установленной планом. Если критерий окончания выполнен раньше, процедуру прекращают до истечения этого времени."
+        }
+      }
+    },
+    {
+      "item_code": "D-06-001",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-13",
+      "language_notes": "Language review of record: main form v3 and addendum v3, both signed 2026-12-13 (56 corrections applied word for word); rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Спонтанное восстановление означает повторное появление реакции после периода, в течение которого она не возникала в условиях гашения. В данном случае частота реакции увеличилась сразу после начала процедуры гашения."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Угасательное обострение означает увеличение частоты реакции вскоре после начала процедуры гашения по сравнению с периодом до её применения. Это один из возможных эффектов гашения, а не доказательство эффективности процедуры."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Резургенция (resurgence) означает повторное появление ранее подкреплявшейся реакции, когда к реакции, которую подкрепляли позднее, применяют процедуру гашения. В данном случае повторного появления ранее подкреплявшейся реакции не наблюдалось."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Вариативность реакции означает изменение её формы. Данные свидетельствуют об увеличении частоты крика, а не о появлении новой формы реакции."
+        }
+      }
+    },
+    {
+      "item_code": "D-07-001",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-13",
+      "language_notes": "Language review of record: main form v3 and addendum v3, both signed 2026-12-13 (56 corrections applied word for word); rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Эта часть протокола применяется, когда Малик остаётся в здании. Малик вышел на парковку, поэтому в соответствии с протоколом необходимо незамедлительно подать сигнал тревоги, хотя Малик всё ещё находится в поле зрения RBT."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Правильно в первую очередь подать сигнал тревоги, однако данный протокол предусматривает уведомление супервизора и лица, осуществляющего уход за клиентом, после прибытия специально обученного персонала поддержки, а не одновременно с подачей сигнала тревоги."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Малик вышел из здания, поэтому применяется вторая часть протокола: необходимо незамедлительно подать сигнал тревоги, поддерживать визуальный контакт с безопасного расстояния и после прибытия специально обученного персонала поддержки уведомить супервизора и лицо, осуществляющее уход за клиентом. Стандарт 2.07 RBT Ethics Code (2.0) согласуется с необходимостью принимать меры для обеспечения безопасности, соблюдать правила организации, информировать супервизора и документировать принятые меры."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Правильно в первую очередь подать сигнал тревоги, однако данный протокол предусматривает уведомление после прибытия специально обученного персонала поддержки, а не после окончания эпизода. Ожидание до окончания эпизода приводит к задержке уведомления супервизора и лица, осуществляющего уход за клиентом."
+        }
+      }
+    }
+  ]
+}

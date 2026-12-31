@@ -1,0 +1,146 @@
+{
+  "source": "Signed BCBA records of Domain F: BCBA Review Record 2026-10-29, Option-Length Proposals (2026-10-29), Rationale and Source Sign-off v2 (2026-12-10), Addendum 1 for F-08-003 v3 (2026-12-11)",
+  "batch": "bcba-approvals-v1",
+  "phase": 1,
+  "step": 2,
+  "contains": "Domain F BCBA content approvals (14 items, 15 records: F-10-001 has two signed records), decided by Americo Silva, MS, BCBA, IBA, recorded by --by. The 2026-10-29 records print no text hash: they are matched by master version and the text_sha256 in the lock notes; the Sign-off v2 and the Addendum print the approved key rationales, which match the current masters word for word.",
+  "bcba_approvals": {
+    "approvals": [
+      {
+        "item_code": "F-01-001",
+        "english_version": "v1",
+        "text_sha256": "7a9cc212d10941ccb42e80f9215d2654360405a9b0ddacc672f3ac9f68f4a800",
+        "full_record_v1": null,
+        "reference": "Flow_ExamPrep_BCBA_Review_Record_2026-10-29__SIGNED.pdf",
+        "signed_on": "2026-10-29",
+        "decided_by": "Americo Silva, MS, BCBA, IBA"
+      },
+      {
+        "item_code": "F-03-001",
+        "english_version": "v2",
+        "text_sha256": "6323a0560b0238a6888a93d9445067cde4dfcd2b22eadcd1ac54201592cd9a90",
+        "full_record_v1": null,
+        "reference": "Flow_ExamPrep_BCBA_Review_Record_2026-10-29__SIGNED.pdf",
+        "signed_on": "2026-10-29",
+        "decided_by": "Americo Silva, MS, BCBA, IBA"
+      },
+      {
+        "item_code": "F-04-001",
+        "english_version": "v1",
+        "text_sha256": "d9739a0b03e1b4a4dc598ff0e617c5b2df417e792a6a76366f0a78726617b6a2",
+        "full_record_v1": null,
+        "reference": "Flow_ExamPrep_BCBA_Review_Record_2026-10-29__SIGNED.pdf",
+        "signed_on": "2026-10-29",
+        "decided_by": "Americo Silva, MS, BCBA, IBA"
+      },
+      {
+        "item_code": "F-05-001-R",
+        "english_version": "v1",
+        "text_sha256": "72daf52bf0f8d7073e057226ac5b4a3c86846bd5ea79e9c9898988059004ddce",
+        "full_record_v1": null,
+        "reference": "Flow_ExamPrep_BCBA_Review_Record_2026-10-29__SIGNED.pdf",
+        "signed_on": "2026-10-29",
+        "decided_by": "Americo Silva, MS, BCBA, IBA"
+      },
+      {
+        "item_code": "F-06-002",
+        "english_version": "v1",
+        "text_sha256": "d57039a69d5e76e370c467556370578be05b30bcaa88601a74c922a0cb839232",
+        "full_record_v1": null,
+        "reference": "Flow_ExamPrep_BCBA_Review_Record_2026-10-29__SIGNED.pdf",
+        "signed_on": "2026-10-29",
+        "decided_by": "Americo Silva, MS, BCBA, IBA"
+      },
+      {
+        "item_code": "F-07-001",
+        "english_version": "v2",
+        "text_sha256": "0c218b891fc651e07424f4ce4689af54b5135d4400619abca87a1cd160e9c723",
+        "full_record_v1": null,
+        "reference": "Flow_ExamPrep_BCBA_Review_Record_2026-10-29__SIGNED.pdf",
+        "signed_on": "2026-10-29",
+        "decided_by": "Americo Silva, MS, BCBA, IBA"
+      },
+      {
+        "item_code": "F-08-001-R",
+        "english_version": "v1",
+        "text_sha256": "19d73f9fc75578696a049753386567c0aacf806797cdaa2af9c38aeab45bb11c",
+        "full_record_v1": null,
+        "reference": "Flow_ExamPrep_BCBA_Review_Record_2026-10-29__SIGNED.pdf",
+        "signed_on": "2026-10-29",
+        "decided_by": "Americo Silva, MS, BCBA, IBA"
+      },
+      {
+        "item_code": "F-08-002",
+        "english_version": "v1",
+        "text_sha256": "1ee89a08df3428c5bb895b7e466b0a2599a507f537591ec552c483985e108b20",
+        "full_record_v1": null,
+        "reference": "Flow_ExamPrep_BCBA_Review_Record_2026-10-29__SIGNED.pdf",
+        "signed_on": "2026-10-29",
+        "decided_by": "Americo Silva, MS, BCBA, IBA"
+      },
+      {
+        "item_code": "F-09-001",
+        "english_version": "v1",
+        "text_sha256": "0d7be06c38b0efc8624555b469f3045e7f2b60d554f028e73d16cb8880de7b92",
+        "full_record_v1": null,
+        "reference": "Flow_ExamPrep_BCBA_Review_Record_2026-10-29__SIGNED.pdf",
+        "signed_on": "2026-10-29",
+        "decided_by": "Americo Silva, MS, BCBA, IBA"
+      },
+      {
+        "item_code": "F-10-001",
+        "english_version": "v2",
+        "text_sha256": "993ce4447e1a3ceadbc131cab67bca72a10f0c75be4c838b951df6f27213e5dc",
+        "full_record_v1": null,
+        "reference": "Flow_ExamPrep_BCBA_Review_Record_2026-10-29__SIGNED.pdf",
+        "signed_on": "2026-10-29",
+        "decided_by": "Americo Silva, MS, BCBA, IBA"
+      },
+      {
+        "item_code": "F-10-001",
+        "english_version": "v2",
+        "text_sha256": "993ce4447e1a3ceadbc131cab67bca72a10f0c75be4c838b951df6f27213e5dc",
+        "full_record_v1": null,
+        "reference": "Flow_ExamPrep_Option_Length_Proposals_4_Items__SIGNED.pdf",
+        "signed_on": "2026-10-29",
+        "decided_by": "Americo Silva, MS, BCBA, IBA"
+      },
+      {
+        "item_code": "F-02-001",
+        "english_version": "v4",
+        "text_sha256": "f5e281c7f6cc05b395122d56d36eca6a1491c333437a96939339a789f6e40d9f",
+        "full_record_v1": null,
+        "reference": "Flow_ExamPrep_DomainF_Rationale_and_Source_Signoff_v2_SIGNED.pdf",
+        "signed_on": "2026-12-10",
+        "decided_by": "Americo Silva, MS, BCBA, IBA"
+      },
+      {
+        "item_code": "F-05-002",
+        "english_version": "v3",
+        "text_sha256": "88e60f2f622b5fbc57156c05a9c3ca2e27f3ceb97ba538602775841a7d3f8e1c",
+        "full_record_v1": null,
+        "reference": "Flow_ExamPrep_DomainF_Rationale_and_Source_Signoff_v2_SIGNED.pdf",
+        "signed_on": "2026-12-10",
+        "decided_by": "Americo Silva, MS, BCBA, IBA"
+      },
+      {
+        "item_code": "F-06-001-R",
+        "english_version": "v2",
+        "text_sha256": "c9332b12d481ba949c95e1da1db4b1b981464b85bea2a34b4b6ce93d17f0108b",
+        "full_record_v1": null,
+        "reference": "Flow_ExamPrep_DomainF_Rationale_and_Source_Signoff_v2_SIGNED.pdf",
+        "signed_on": "2026-12-10",
+        "decided_by": "Americo Silva, MS, BCBA, IBA"
+      },
+      {
+        "item_code": "F-08-003",
+        "english_version": "v3",
+        "text_sha256": "4f7fb63a542f93b34009f99a6b36c2fe2e1957e69aab4565906c10e570a78432",
+        "full_record_v1": null,
+        "reference": "Flow_ExamPrep_DomainF_Signoff_v2_Addendum1_F-08-003_v3.pdf",
+        "signed_on": "2026-12-11",
+        "decided_by": "Americo Silva, MS, BCBA, IBA"
+      }
+    ]
+  }
+}

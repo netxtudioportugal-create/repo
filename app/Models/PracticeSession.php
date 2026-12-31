@@ -12,7 +12,8 @@ class PracticeSession extends Model
 {
     use HasUuids;
 
-    protected $fillable = ['learner_id', 'mode', 'domain_id', 'is_staff_test', 'started_at', 'ends_at', 'finished_at'];
+    /** started_at, ends_at and finished_at are server-only times: never mass-assigned. */
+    protected $fillable = ['learner_id', 'mode', 'domain_id', 'is_staff_test'];
 
     protected function casts(): array
     {

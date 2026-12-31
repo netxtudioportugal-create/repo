@@ -35,7 +35,8 @@ class AuthController extends Controller
             ]);
         }
 
-        if (! Auth::attempt($credentials, $request->boolean('remember'))) {
+        // A deactivated account cannot sign in; it gets the same answer as a wrong password.
+        if (! Auth::attemptWhen($credentials, fn ($user) => $user->isActive(), $request->boolean('remember'))) {
             RateLimiter::hit($key, 60);
             throw ValidationException::withMessages(['email' => 'Those credentials do not match a staff account.']);
         }

@@ -22,6 +22,9 @@ return Application::configure(basePath: dirname(__DIR__))
         // directly; see docs/CLOUDFLARE.md (Cloudflare Tunnel or origin firewall).
         $middleware->trustProxies(at: '*');
 
+        // The device time zone, set by public/js/app.js; display only (App\Support\AuditTime).
+        $middleware->encryptCookies(except: ['tz']);
+
         $middleware->web(append: [
             ResolveLearner::class,
             SetLocale::class,

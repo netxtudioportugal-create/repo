@@ -1,0 +1,1084 @@
+{
+  "source": "Flow_ExamPrep_DomainA_Import_All_Locales_v2.xlsx",
+  "batch": "domain-a",
+  "phase": 1,
+  "step": 1,
+  "contains": "Domain A terms: 25 terms x 5 locales = 125 records, all approved.",
+  "terminology": [
+    {
+      "dictionary_id": "flow_exam_prep_aba_terms",
+      "dictionary_version": "1.0",
+      "package": "Flow_ExamPrep_DomainA_Import_All_Locales_v2.xlsx (sheet Terminology, en-US)",
+      "language_label": "English",
+      "locales": [
+        "en-US"
+      ],
+      "review_status": "not_applicable",
+      "reviewer": null,
+      "effective_on": null,
+      "approved_by": null,
+      "terms": [
+        {
+          "term_key": "session",
+          "source_term_en": "Session",
+          "locale": "en-US",
+          "localized_term": "Session",
+          "status": "canonical",
+          "notes": "Domain A"
+        },
+        {
+          "term_key": "caregiver",
+          "source_term_en": "Caregiver",
+          "locale": "en-US",
+          "localized_term": "Caregiver",
+          "status": "canonical",
+          "notes": "Domain A"
+        },
+        {
+          "term_key": "skill_acquisition_plan",
+          "source_term_en": "Skill acquisition plan",
+          "locale": "en-US",
+          "localized_term": "Skill acquisition plan",
+          "status": "canonical",
+          "notes": "Domain A"
+        },
+        {
+          "term_key": "latency",
+          "source_term_en": "Latency",
+          "locale": "en-US",
+          "localized_term": "Latency",
+          "status": "canonical",
+          "notes": "Domain A"
+        },
+        {
+          "term_key": "duration",
+          "source_term_en": "Duration",
+          "locale": "en-US",
+          "localized_term": "Duration",
+          "status": "canonical",
+          "notes": "Domain A"
+        },
+        {
+          "term_key": "irt",
+          "source_term_en": "Interresponse time (IRT)",
+          "locale": "en-US",
+          "localized_term": "Interresponse time (IRT)",
+          "status": "canonical",
+          "notes": "Domain A"
+        },
+        {
+          "term_key": "rate",
+          "source_term_en": "Rate",
+          "locale": "en-US",
+          "localized_term": "Rate",
+          "status": "canonical",
+          "notes": "Domain A"
+        },
+        {
+          "term_key": "count",
+          "source_term_en": "Count",
+          "locale": "en-US",
+          "localized_term": "Count",
+          "status": "canonical",
+          "notes": "Domain A"
+        },
+        {
+          "term_key": "continuous_measurement",
+          "source_term_en": "Continuous measurement",
+          "locale": "en-US",
+          "localized_term": "Continuous measurement",
+          "status": "canonical",
+          "notes": "Domain A"
+        },
+        {
+          "term_key": "discontinuous_measurement",
+          "source_term_en": "Discontinuous measurement",
+          "locale": "en-US",
+          "localized_term": "Discontinuous measurement",
+          "status": "canonical",
+          "notes": "Domain A"
+        },
+        {
+          "term_key": "momentary_time_sampling",
+          "source_term_en": "Momentary time sampling",
+          "locale": "en-US",
+          "localized_term": "Momentary time sampling",
+          "status": "canonical",
+          "notes": "Domain A"
+        },
+        {
+          "term_key": "partial_interval",
+          "source_term_en": "Partial-interval recording",
+          "locale": "en-US",
+          "localized_term": "Partial-interval recording",
+          "status": "canonical",
+          "notes": "Domain A"
+        },
+        {
+          "term_key": "whole_interval",
+          "source_term_en": "Whole-interval recording",
+          "locale": "en-US",
+          "localized_term": "Whole-interval recording",
+          "status": "canonical",
+          "notes": "Domain A"
+        },
+        {
+          "term_key": "permanent_product",
+          "source_term_en": "Permanent product",
+          "locale": "en-US",
+          "localized_term": "Permanent product",
+          "status": "canonical",
+          "notes": "Domain A"
+        },
+        {
+          "term_key": "observer_agreement",
+          "source_term_en": "Agreement between observers",
+          "locale": "en-US",
+          "localized_term": "Agreement between observers",
+          "status": "canonical",
+          "notes": "Domain A"
+        },
+        {
+          "term_key": "data_point",
+          "source_term_en": "Data point",
+          "locale": "en-US",
+          "localized_term": "Data point",
+          "status": "canonical",
+          "notes": "Domain A"
+        },
+        {
+          "term_key": "line_graph",
+          "source_term_en": "Line graph",
+          "locale": "en-US",
+          "localized_term": "Line graph",
+          "status": "canonical",
+          "notes": "Domain A"
+        },
+        {
+          "term_key": "topography",
+          "source_term_en": "Topography",
+          "locale": "en-US",
+          "localized_term": "Topography",
+          "status": "canonical",
+          "notes": "Domain A"
+        },
+        {
+          "term_key": "function_of_behavior",
+          "source_term_en": "Function (of behavior)",
+          "locale": "en-US",
+          "localized_term": "Function (of behavior)",
+          "status": "canonical",
+          "notes": "Domain A"
+        },
+        {
+          "term_key": "observable_measurable",
+          "source_term_en": "Observable and measurable",
+          "locale": "en-US",
+          "localized_term": "Observable and measurable",
+          "status": "canonical",
+          "notes": "Domain A"
+        },
+        {
+          "term_key": "episode",
+          "source_term_en": "Episode",
+          "locale": "en-US",
+          "localized_term": "Episode",
+          "status": "canonical",
+          "notes": "Domain A"
+        },
+        {
+          "term_key": "end_of_episode_criterion",
+          "source_term_en": "End-of-episode criterion",
+          "locale": "en-US",
+          "localized_term": "End-of-episode criterion",
+          "status": "canonical",
+          "notes": "Domain A"
+        },
+        {
+          "term_key": "trend",
+          "source_term_en": "Trend",
+          "locale": "en-US",
+          "localized_term": "Trend",
+          "status": "canonical",
+          "notes": "Domain A"
+        },
+        {
+          "term_key": "data_path",
+          "source_term_en": "Data path",
+          "locale": "en-US",
+          "localized_term": "Data path",
+          "status": "canonical",
+          "notes": "Domain A"
+        },
+        {
+          "term_key": "variability",
+          "source_term_en": "Variability",
+          "locale": "en-US",
+          "localized_term": "Variability",
+          "status": "canonical",
+          "notes": "Domain A"
+        }
+      ]
+    },
+    {
+      "dictionary_id": "flow_exam_prep_aba_terms",
+      "dictionary_version": "1.0",
+      "package": "Flow_ExamPrep_DomainA_Import_All_Locales_v2.xlsx (sheet Terminology, pt-BR)",
+      "language_label": "Portuguese (Brazil)",
+      "locales": [
+        "pt-BR"
+      ],
+      "review_status": "completed",
+      "reviewer": "Americo Silva",
+      "effective_on": null,
+      "approved_by": null,
+      "terms": [
+        {
+          "term_key": "session",
+          "source_term_en": "Session",
+          "locale": "pt-BR",
+          "localized_term": "sessão",
+          "status": "approved",
+          "notes": "approved in Domain B item review (2026-11-19)"
+        },
+        {
+          "term_key": "caregiver",
+          "source_term_en": "Caregiver",
+          "locale": "pt-BR",
+          "localized_term": "pessoa cuidadora",
+          "status": "approved",
+          "notes": "approved in Domain B item review (2026-11-19)"
+        },
+        {
+          "term_key": "skill_acquisition_plan",
+          "source_term_en": "Skill acquisition plan",
+          "locale": "pt-BR",
+          "localized_term": "plano de aquisição de habilidades",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "latency",
+          "source_term_en": "Latency",
+          "locale": "pt-BR",
+          "localized_term": "latência",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "duration",
+          "source_term_en": "Duration",
+          "locale": "pt-BR",
+          "localized_term": "duração",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "irt",
+          "source_term_en": "Interresponse time (IRT)",
+          "locale": "pt-BR",
+          "localized_term": "tempo entre respostas (IRT)",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "rate",
+          "source_term_en": "Rate",
+          "locale": "pt-BR",
+          "localized_term": "taxa",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "count",
+          "source_term_en": "Count",
+          "locale": "pt-BR",
+          "localized_term": "contagem",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "continuous_measurement",
+          "source_term_en": "Continuous measurement",
+          "locale": "pt-BR",
+          "localized_term": "medida contínua",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "discontinuous_measurement",
+          "source_term_en": "Discontinuous measurement",
+          "locale": "pt-BR",
+          "localized_term": "medida descontínua",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "momentary_time_sampling",
+          "source_term_en": "Momentary time sampling",
+          "locale": "pt-BR",
+          "localized_term": "amostragem momentânea de tempo",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "partial_interval",
+          "source_term_en": "Partial-interval recording",
+          "locale": "pt-BR",
+          "localized_term": "registro por intervalo parcial",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "whole_interval",
+          "source_term_en": "Whole-interval recording",
+          "locale": "pt-BR",
+          "localized_term": "registro por intervalo total",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "permanent_product",
+          "source_term_en": "Permanent product",
+          "locale": "pt-BR",
+          "localized_term": "produto permanente",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "observer_agreement",
+          "source_term_en": "Agreement between observers",
+          "locale": "pt-BR",
+          "localized_term": "concordância entre observadores",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "data_point",
+          "source_term_en": "Data point",
+          "locale": "pt-BR",
+          "localized_term": "ponto de dados",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "line_graph",
+          "source_term_en": "Line graph",
+          "locale": "pt-BR",
+          "localized_term": "gráfico de linha",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "topography",
+          "source_term_en": "Topography",
+          "locale": "pt-BR",
+          "localized_term": "topografia",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "function_of_behavior",
+          "source_term_en": "Function (of behavior)",
+          "locale": "pt-BR",
+          "localized_term": "função",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "observable_measurable",
+          "source_term_en": "Observable and measurable",
+          "locale": "pt-BR",
+          "localized_term": "observáveis e mensuráveis",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "episode",
+          "source_term_en": "Episode",
+          "locale": "pt-BR",
+          "localized_term": "episódio",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "end_of_episode_criterion",
+          "source_term_en": "End-of-episode criterion",
+          "locale": "pt-BR",
+          "localized_term": "critério de fim de episódio",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "trend",
+          "source_term_en": "Trend",
+          "locale": "pt-BR",
+          "localized_term": "tendência",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "data_path",
+          "source_term_en": "Data path",
+          "locale": "pt-BR",
+          "localized_term": "trajetória dos dados",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "variability",
+          "source_term_en": "Variability",
+          "locale": "pt-BR",
+          "localized_term": "variabilidade",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        }
+      ]
+    },
+    {
+      "dictionary_id": "flow_exam_prep_aba_terms",
+      "dictionary_version": "1.0",
+      "package": "Flow_ExamPrep_DomainA_Import_All_Locales_v2.xlsx (sheet Terminology, es-419)",
+      "language_label": "Spanish (Latin America)",
+      "locales": [
+        "es-419"
+      ],
+      "review_status": "completed",
+      "reviewer": "Americo Silva",
+      "effective_on": null,
+      "approved_by": null,
+      "terms": [
+        {
+          "term_key": "session",
+          "source_term_en": "Session",
+          "locale": "es-419",
+          "localized_term": "sesión",
+          "status": "approved",
+          "notes": "approved in Domain B item review (2026-11-19)"
+        },
+        {
+          "term_key": "caregiver",
+          "source_term_en": "Caregiver",
+          "locale": "es-419",
+          "localized_term": "persona cuidadora",
+          "status": "approved",
+          "notes": "approved in Domain B item review (2026-11-19)"
+        },
+        {
+          "term_key": "skill_acquisition_plan",
+          "source_term_en": "Skill acquisition plan",
+          "locale": "es-419",
+          "localized_term": "plan de adquisición de habilidades",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "latency",
+          "source_term_en": "Latency",
+          "locale": "es-419",
+          "localized_term": "latencia",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "duration",
+          "source_term_en": "Duration",
+          "locale": "es-419",
+          "localized_term": "duración",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "irt",
+          "source_term_en": "Interresponse time (IRT)",
+          "locale": "es-419",
+          "localized_term": "tiempo entre respuestas (IRT)",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "rate",
+          "source_term_en": "Rate",
+          "locale": "es-419",
+          "localized_term": "tasa",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "count",
+          "source_term_en": "Count",
+          "locale": "es-419",
+          "localized_term": "conteo",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "continuous_measurement",
+          "source_term_en": "Continuous measurement",
+          "locale": "es-419",
+          "localized_term": "medición continua",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "discontinuous_measurement",
+          "source_term_en": "Discontinuous measurement",
+          "locale": "es-419",
+          "localized_term": "medición discontinua",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "momentary_time_sampling",
+          "source_term_en": "Momentary time sampling",
+          "locale": "es-419",
+          "localized_term": "muestreo momentáneo de tiempo",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "partial_interval",
+          "source_term_en": "Partial-interval recording",
+          "locale": "es-419",
+          "localized_term": "registro de intervalo parcial",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "whole_interval",
+          "source_term_en": "Whole-interval recording",
+          "locale": "es-419",
+          "localized_term": "registro de intervalo total",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "permanent_product",
+          "source_term_en": "Permanent product",
+          "locale": "es-419",
+          "localized_term": "producto permanente",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "observer_agreement",
+          "source_term_en": "Agreement between observers",
+          "locale": "es-419",
+          "localized_term": "acuerdo entre observadores",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "data_point",
+          "source_term_en": "Data point",
+          "locale": "es-419",
+          "localized_term": "punto de datos",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "line_graph",
+          "source_term_en": "Line graph",
+          "locale": "es-419",
+          "localized_term": "gráfica de líneas",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "topography",
+          "source_term_en": "Topography",
+          "locale": "es-419",
+          "localized_term": "topografía",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "function_of_behavior",
+          "source_term_en": "Function (of behavior)",
+          "locale": "es-419",
+          "localized_term": "función",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "observable_measurable",
+          "source_term_en": "Observable and measurable",
+          "locale": "es-419",
+          "localized_term": "observables y medibles",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "episode",
+          "source_term_en": "Episode",
+          "locale": "es-419",
+          "localized_term": "episodio",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "end_of_episode_criterion",
+          "source_term_en": "End-of-episode criterion",
+          "locale": "es-419",
+          "localized_term": "criterio de fin de episodio",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "trend",
+          "source_term_en": "Trend",
+          "locale": "es-419",
+          "localized_term": "tendencia",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "data_path",
+          "source_term_en": "Data path",
+          "locale": "es-419",
+          "localized_term": "trayectoria de los datos",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        },
+        {
+          "term_key": "variability",
+          "source_term_en": "Variability",
+          "locale": "es-419",
+          "localized_term": "variabilidad",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-11-30"
+        }
+      ]
+    },
+    {
+      "dictionary_id": "flow_exam_prep_aba_terms",
+      "dictionary_version": "1.0",
+      "package": "Flow_ExamPrep_DomainA_Import_All_Locales_v2.xlsx (sheet Terminology, uk-UA)",
+      "language_label": "Ukrainian",
+      "locales": [
+        "uk-UA"
+      ],
+      "review_status": "completed",
+      "reviewer": "Yevheniia Lobas",
+      "effective_on": null,
+      "approved_by": null,
+      "terms": [
+        {
+          "term_key": "session",
+          "source_term_en": "Session",
+          "locale": "uk-UA",
+          "localized_term": "сесія",
+          "status": "approved",
+          "notes": "approved in Domain B item review (2026-11-20)"
+        },
+        {
+          "term_key": "caregiver",
+          "source_term_en": "Caregiver",
+          "locale": "uk-UA",
+          "localized_term": "особа, яка доглядає за клієнтом",
+          "status": "approved",
+          "notes": "approved in Domain B item review (2026-11-20)"
+        },
+        {
+          "term_key": "skill_acquisition_plan",
+          "source_term_en": "Skill acquisition plan",
+          "locale": "uk-UA",
+          "localized_term": "план набуття навичок",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04"
+        },
+        {
+          "term_key": "latency",
+          "source_term_en": "Latency",
+          "locale": "uk-UA",
+          "localized_term": "латентність",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04"
+        },
+        {
+          "term_key": "duration",
+          "source_term_en": "Duration",
+          "locale": "uk-UA",
+          "localized_term": "тривалість",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04"
+        },
+        {
+          "term_key": "irt",
+          "source_term_en": "Interresponse time (IRT)",
+          "locale": "uk-UA",
+          "localized_term": "міжреакційний інтервал (IRT)",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04"
+        },
+        {
+          "term_key": "rate",
+          "source_term_en": "Rate",
+          "locale": "uk-UA",
+          "localized_term": "частота",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04"
+        },
+        {
+          "term_key": "count",
+          "source_term_en": "Count",
+          "locale": "uk-UA",
+          "localized_term": "кількість",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04"
+        },
+        {
+          "term_key": "continuous_measurement",
+          "source_term_en": "Continuous measurement",
+          "locale": "uk-UA",
+          "localized_term": "безперервне вимірювання",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04"
+        },
+        {
+          "term_key": "discontinuous_measurement",
+          "source_term_en": "Discontinuous measurement",
+          "locale": "uk-UA",
+          "localized_term": "переривчасте вимірювання",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04"
+        },
+        {
+          "term_key": "momentary_time_sampling",
+          "source_term_en": "Momentary time sampling",
+          "locale": "uk-UA",
+          "localized_term": "моментна часова вибірка",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04"
+        },
+        {
+          "term_key": "partial_interval",
+          "source_term_en": "Partial-interval recording",
+          "locale": "uk-UA",
+          "localized_term": "реєстрація часткових інтервалів",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04"
+        },
+        {
+          "term_key": "whole_interval",
+          "source_term_en": "Whole-interval recording",
+          "locale": "uk-UA",
+          "localized_term": "реєстрація повних інтервалів",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04"
+        },
+        {
+          "term_key": "permanent_product",
+          "source_term_en": "Permanent product",
+          "locale": "uk-UA",
+          "localized_term": "постійний продукт",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04"
+        },
+        {
+          "term_key": "observer_agreement",
+          "source_term_en": "Agreement between observers",
+          "locale": "uk-UA",
+          "localized_term": "узгодженість між спостерігачами",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04"
+        },
+        {
+          "term_key": "data_point",
+          "source_term_en": "Data point",
+          "locale": "uk-UA",
+          "localized_term": "точка даних",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04"
+        },
+        {
+          "term_key": "line_graph",
+          "source_term_en": "Line graph",
+          "locale": "uk-UA",
+          "localized_term": "лінійний графік",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04"
+        },
+        {
+          "term_key": "topography",
+          "source_term_en": "Topography",
+          "locale": "uk-UA",
+          "localized_term": "топографія",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04"
+        },
+        {
+          "term_key": "function_of_behavior",
+          "source_term_en": "Function (of behavior)",
+          "locale": "uk-UA",
+          "localized_term": "функція",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04"
+        },
+        {
+          "term_key": "observable_measurable",
+          "source_term_en": "Observable and measurable",
+          "locale": "uk-UA",
+          "localized_term": "спостережувані й вимірювані",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04"
+        },
+        {
+          "term_key": "episode",
+          "source_term_en": "Episode",
+          "locale": "uk-UA",
+          "localized_term": "епізод",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04"
+        },
+        {
+          "term_key": "end_of_episode_criterion",
+          "source_term_en": "End-of-episode criterion",
+          "locale": "uk-UA",
+          "localized_term": "критерій завершення епізоду",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04"
+        },
+        {
+          "term_key": "trend",
+          "source_term_en": "Trend",
+          "locale": "uk-UA",
+          "localized_term": "тренд",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04"
+        },
+        {
+          "term_key": "data_path",
+          "source_term_en": "Data path",
+          "locale": "uk-UA",
+          "localized_term": "крива даних",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04"
+        },
+        {
+          "term_key": "variability",
+          "source_term_en": "Variability",
+          "locale": "uk-UA",
+          "localized_term": "варіативність",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04"
+        }
+      ]
+    },
+    {
+      "dictionary_id": "flow_exam_prep_aba_terms",
+      "dictionary_version": "1.0",
+      "package": "Flow_ExamPrep_DomainA_Import_All_Locales_v2.xlsx (sheet Terminology, ru-UA)",
+      "language_label": "Russian (Ukraine)",
+      "locales": [
+        "ru-UA"
+      ],
+      "review_status": "completed",
+      "reviewer": "Yevheniia Lobas",
+      "effective_on": null,
+      "approved_by": null,
+      "terms": [
+        {
+          "term_key": "session",
+          "source_term_en": "Session",
+          "locale": "ru-UA",
+          "localized_term": "сеанс",
+          "status": "approved",
+          "notes": "approved in Domain B item review (2026-11-20)"
+        },
+        {
+          "term_key": "caregiver",
+          "source_term_en": "Caregiver",
+          "locale": "ru-UA",
+          "localized_term": "лицо, осуществляющее уход за клиентом",
+          "status": "approved",
+          "notes": "approved in Domain B item review (2026-11-20)"
+        },
+        {
+          "term_key": "skill_acquisition_plan",
+          "source_term_en": "Skill acquisition plan",
+          "locale": "ru-UA",
+          "localized_term": "план приобретения навыков",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04; Russian Cooper glossary (Praktika, 2016)"
+        },
+        {
+          "term_key": "latency",
+          "source_term_en": "Latency",
+          "locale": "ru-UA",
+          "localized_term": "латентный период (реакции)",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04; Russian Cooper glossary (Praktika, 2016)"
+        },
+        {
+          "term_key": "duration",
+          "source_term_en": "Duration",
+          "locale": "ru-UA",
+          "localized_term": "продолжительность",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04; Russian Cooper glossary (Praktika, 2016)"
+        },
+        {
+          "term_key": "irt",
+          "source_term_en": "Interresponse time (IRT)",
+          "locale": "ru-UA",
+          "localized_term": "время между реакциями (IRT)",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04; Russian Cooper glossary (Praktika, 2016)"
+        },
+        {
+          "term_key": "rate",
+          "source_term_en": "Rate",
+          "locale": "ru-UA",
+          "localized_term": "частота",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04; Russian Cooper glossary (Praktika, 2016)"
+        },
+        {
+          "term_key": "count",
+          "source_term_en": "Count",
+          "locale": "ru-UA",
+          "localized_term": "количество реакций",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04; Russian Cooper glossary (Praktika, 2016)"
+        },
+        {
+          "term_key": "continuous_measurement",
+          "source_term_en": "Continuous measurement",
+          "locale": "ru-UA",
+          "localized_term": "непрерывное измерение",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04; Russian Cooper glossary (Praktika, 2016)"
+        },
+        {
+          "term_key": "discontinuous_measurement",
+          "source_term_en": "Discontinuous measurement",
+          "locale": "ru-UA",
+          "localized_term": "дискретное измерение",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04; Russian Cooper glossary (Praktika, 2016)"
+        },
+        {
+          "term_key": "momentary_time_sampling",
+          "source_term_en": "Momentary time sampling",
+          "locale": "ru-UA",
+          "localized_term": "моментный метод временных выборок",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04; Russian Cooper glossary (Praktika, 2016)"
+        },
+        {
+          "term_key": "partial_interval",
+          "source_term_en": "Partial-interval recording",
+          "locale": "ru-UA",
+          "localized_term": "эпизодный метод временных выборок",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04; Russian Cooper glossary (Praktika, 2016)"
+        },
+        {
+          "term_key": "whole_interval",
+          "source_term_en": "Whole-interval recording",
+          "locale": "ru-UA",
+          "localized_term": "полноинтервальный метод временных выборок",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04; Russian Cooper glossary (Praktika, 2016)"
+        },
+        {
+          "term_key": "permanent_product",
+          "source_term_en": "Permanent product",
+          "locale": "ru-UA",
+          "localized_term": "оценка по продукту реакции",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04; Russian Cooper glossary (Praktika, 2016)"
+        },
+        {
+          "term_key": "observer_agreement",
+          "source_term_en": "Agreement between observers",
+          "locale": "ru-UA",
+          "localized_term": "согласие наблюдателей",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04; Russian Cooper glossary (Praktika, 2016)"
+        },
+        {
+          "term_key": "data_point",
+          "source_term_en": "Data point",
+          "locale": "ru-UA",
+          "localized_term": "точка данных",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04; Russian Cooper glossary (Praktika, 2016)"
+        },
+        {
+          "term_key": "line_graph",
+          "source_term_en": "Line graph",
+          "locale": "ru-UA",
+          "localized_term": "линейный график",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04; Russian Cooper glossary (Praktika, 2016)"
+        },
+        {
+          "term_key": "topography",
+          "source_term_en": "Topography",
+          "locale": "ru-UA",
+          "localized_term": "топография",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04; Russian Cooper glossary (Praktika, 2016)"
+        },
+        {
+          "term_key": "function_of_behavior",
+          "source_term_en": "Function (of behavior)",
+          "locale": "ru-UA",
+          "localized_term": "функция",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04; Russian Cooper glossary (Praktika, 2016)"
+        },
+        {
+          "term_key": "observable_measurable",
+          "source_term_en": "Observable and measurable",
+          "locale": "ru-UA",
+          "localized_term": "наблюдаемые и измеримые",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04; Russian Cooper glossary (Praktika, 2016)"
+        },
+        {
+          "term_key": "episode",
+          "source_term_en": "Episode",
+          "locale": "ru-UA",
+          "localized_term": "эпизод",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04; Russian Cooper glossary (Praktika, 2016)"
+        },
+        {
+          "term_key": "end_of_episode_criterion",
+          "source_term_en": "End-of-episode criterion",
+          "locale": "ru-UA",
+          "localized_term": "критерий окончания эпизода",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04; Russian Cooper glossary (Praktika, 2016)"
+        },
+        {
+          "term_key": "trend",
+          "source_term_en": "Trend",
+          "locale": "ru-UA",
+          "localized_term": "тренд",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04; Russian Cooper glossary (Praktika, 2016)"
+        },
+        {
+          "term_key": "data_path",
+          "source_term_en": "Data path",
+          "locale": "ru-UA",
+          "localized_term": "кривая данных",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04; Russian Cooper glossary (Praktika, 2016)"
+        },
+        {
+          "term_key": "variability",
+          "source_term_en": "Variability",
+          "locale": "ru-UA",
+          "localized_term": "вариабельность",
+          "status": "approved",
+          "notes": "Domain A; approved 2026-12-04; Russian Cooper glossary (Praktika, 2016)"
+        }
+      ]
+    }
+  ]
+}

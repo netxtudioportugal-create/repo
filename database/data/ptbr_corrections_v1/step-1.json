@@ -1,0 +1,346 @@
+{
+  "source": "Flow_ExamPrep_ptBR_Corrections_and_Approvals_Import_v1.xlsx",
+  "batch": "ptbr-corrections-v1",
+  "phase": 1,
+  "step": 1,
+  "contains": "5 field changes in 4 pt-BR language records (new versions) and 28 documented pt-BR and es-419 Ethics language approvals.",
+  "basis": "Flow_ExamPrep_ptBR_Modeling_Correction_B-02-001_v2_FILLABLE.pdf (Americo Silva, 2026-11-27); pt-BR language review packet r2 (signed 2026-11-14).",
+  "corrections": {
+    "text_changes": [
+      {
+        "row": 1,
+        "item_code": "B-02-001",
+        "locale": "pt-BR",
+        "field": "option_text",
+        "option": "A",
+        "is_key": false,
+        "current_version": 1,
+        "new_version": 2,
+        "current_text": "Modelar a resposta correta e, em seguida, apresentar o mesmo item novamente",
+        "new_text": "Apresentar um modelo da resposta correta e, em seguida, apresentar o mesmo item novamente",
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-27",
+        "language_notes": "v2: modeling = \"apresentar um modelo da resposta\" (glossary rule 2026-11-27). English v3 5fa91bf7629f unchanged."
+      },
+      {
+        "row": 2,
+        "item_code": "B-02-001",
+        "locale": "pt-BR",
+        "field": "option_rationale",
+        "option": "A",
+        "is_key": false,
+        "current_version": 1,
+        "new_version": 2,
+        "current_text": "Modelar a resposta transforma a sondagem em uma tentativa de ensino, e os dados deixam de mostrar o que o cliente faz de forma independente.",
+        "new_text": "Apresentar um modelo da resposta transforma a sondagem em uma tentativa de ensino, e os dados deixam de mostrar o que o cliente faz de forma independente.",
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-27",
+        "language_notes": "Same version as row 1 (one new version for both fields)."
+      },
+      {
+        "row": 3,
+        "item_code": "F-04-001",
+        "locale": "pt-BR",
+        "field": "option_text",
+        "option": "A",
+        "is_key": false,
+        "current_version": 1,
+        "new_version": 2,
+        "current_text": "O supervisor envia a definição por e mail e pede ao RBT que confirme o recebimento",
+        "new_text": "O supervisor envia a definição por e-mail e pede ao RBT que confirme o recebimento",
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-27",
+        "language_notes": "v2: hyphen fix (review r2, 2026-11-14) and option B (row 4, 2026-11-27)."
+      },
+      {
+        "row": 4,
+        "item_code": "F-04-001",
+        "locale": "pt-BR",
+        "field": "option_text",
+        "option": "B",
+        "is_key": true,
+        "current_version": 1,
+        "new_version": 2,
+        "current_text": "O supervisor explica e modela o procedimento, observa o ensaio e a implementação durante a prestação do serviço e fornece feedback de desempenho",
+        "new_text": "O supervisor explica o procedimento, apresenta um modelo dele, observa o ensaio e a implementação durante a prestação do serviço e fornece feedback de desempenho",
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-27",
+        "language_notes": "Same version as row 3. Rationale B keeps \"modelação\" (decided 2026-11-27)."
+      },
+      {
+        "row": 5,
+        "item_code": "F-08-003",
+        "locale": "pt-BR",
+        "field": "option_rationale",
+        "option": "D",
+        "is_key": false,
+        "current_version": 1,
+        "new_version": 2,
+        "current_text": "Dar os presentes a outras pessoas não altera o padrão repetido de aceitá los.",
+        "new_text": "Dar os presentes a outras pessoas não altera o padrão repetido de aceitá-los.",
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-14",
+        "language_notes": "v2: hyphen fix (review r2, 2026-11-14)."
+      }
+    ],
+    "language_status": [
+      {
+        "item_code": "F-01-001",
+        "locale": "pt-BR",
+        "version": null,
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-14",
+        "basis": "Language review packet r2 (signed 2026-11-14): Language approved. Translation and terminology only; not content approval or release."
+      },
+      {
+        "item_code": "F-02-001",
+        "locale": "pt-BR",
+        "version": null,
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-14",
+        "basis": "Language review packet r2 (signed 2026-11-14): Language approved. Translation and terminology only; not content approval or release."
+      },
+      {
+        "item_code": "F-03-001",
+        "locale": "pt-BR",
+        "version": null,
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-14",
+        "basis": "Language review packet r2 (signed 2026-11-14): Language approved. Translation and terminology only; not content approval or release."
+      },
+      {
+        "item_code": "F-04-001",
+        "locale": "pt-BR",
+        "version": 2,
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-27",
+        "basis": "Language review packet r2 (signed 2026-11-14): Language approved. Translation and terminology only; not content approval or release."
+      },
+      {
+        "item_code": "F-05-001-R",
+        "locale": "pt-BR",
+        "version": null,
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-14",
+        "basis": "Language review packet r2 (signed 2026-11-14): Language approved. Translation and terminology only; not content approval or release."
+      },
+      {
+        "item_code": "F-05-002",
+        "locale": "pt-BR",
+        "version": null,
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-14",
+        "basis": "Language review packet r2 (signed 2026-11-14): Language approved. Translation and terminology only; not content approval or release."
+      },
+      {
+        "item_code": "F-06-001-R",
+        "locale": "pt-BR",
+        "version": null,
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-14",
+        "basis": "Language review packet r2 (signed 2026-11-14): Language approved. Translation and terminology only; not content approval or release."
+      },
+      {
+        "item_code": "F-06-002",
+        "locale": "pt-BR",
+        "version": null,
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-14",
+        "basis": "Language review packet r2 (signed 2026-11-14): Language approved. Translation and terminology only; not content approval or release."
+      },
+      {
+        "item_code": "F-07-001",
+        "locale": "pt-BR",
+        "version": null,
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-14",
+        "basis": "Language review packet r2 (signed 2026-11-14): Language approved. Translation and terminology only; not content approval or release."
+      },
+      {
+        "item_code": "F-08-001-R",
+        "locale": "pt-BR",
+        "version": null,
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-14",
+        "basis": "Language review packet r2 (signed 2026-11-14): Language approved. Translation and terminology only; not content approval or release."
+      },
+      {
+        "item_code": "F-08-002",
+        "locale": "pt-BR",
+        "version": null,
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-14",
+        "basis": "Language review packet r2 (signed 2026-11-14): Language approved. Translation and terminology only; not content approval or release."
+      },
+      {
+        "item_code": "F-08-003",
+        "locale": "pt-BR",
+        "version": 2,
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-14",
+        "basis": "Language review packet r2 (signed 2026-11-14): Language approved. Translation and terminology only; not content approval or release."
+      },
+      {
+        "item_code": "F-09-001",
+        "locale": "pt-BR",
+        "version": null,
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-14",
+        "basis": "Language review packet r2 (signed 2026-11-14): Language approved. Translation and terminology only; not content approval or release."
+      },
+      {
+        "item_code": "F-10-001",
+        "locale": "pt-BR",
+        "version": null,
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-14",
+        "basis": "Language review packet r2 (signed 2026-11-14): Language approved. Translation and terminology only; not content approval or release."
+      },
+      {
+        "item_code": "F-01-001",
+        "locale": "es-419",
+        "version": null,
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-14",
+        "basis": "Language review packet r2 (signed 2026-11-14): Language approved. Translation and terminology only; not content approval or release."
+      },
+      {
+        "item_code": "F-02-001",
+        "locale": "es-419",
+        "version": null,
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-14",
+        "basis": "Language review packet r2 (signed 2026-11-14): Language approved. Translation and terminology only; not content approval or release."
+      },
+      {
+        "item_code": "F-03-001",
+        "locale": "es-419",
+        "version": null,
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-14",
+        "basis": "Language review packet r2 (signed 2026-11-14): Language approved. Translation and terminology only; not content approval or release."
+      },
+      {
+        "item_code": "F-04-001",
+        "locale": "es-419",
+        "version": null,
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-14",
+        "basis": "Language review packet r2 (signed 2026-11-14): Language approved. Translation and terminology only; not content approval or release."
+      },
+      {
+        "item_code": "F-05-001-R",
+        "locale": "es-419",
+        "version": null,
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-14",
+        "basis": "Language review packet r2 (signed 2026-11-14): Language approved. Translation and terminology only; not content approval or release."
+      },
+      {
+        "item_code": "F-05-002",
+        "locale": "es-419",
+        "version": null,
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-14",
+        "basis": "Language review packet r2 (signed 2026-11-14): Language approved. Translation and terminology only; not content approval or release."
+      },
+      {
+        "item_code": "F-06-001-R",
+        "locale": "es-419",
+        "version": null,
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-14",
+        "basis": "Language review packet r2 (signed 2026-11-14): Language approved. Translation and terminology only; not content approval or release."
+      },
+      {
+        "item_code": "F-06-002",
+        "locale": "es-419",
+        "version": null,
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-14",
+        "basis": "Language review packet r2 (signed 2026-11-14): Language approved. Translation and terminology only; not content approval or release."
+      },
+      {
+        "item_code": "F-07-001",
+        "locale": "es-419",
+        "version": null,
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-14",
+        "basis": "Language review packet r2 (signed 2026-11-14): Language approved. Translation and terminology only; not content approval or release."
+      },
+      {
+        "item_code": "F-08-001-R",
+        "locale": "es-419",
+        "version": null,
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-14",
+        "basis": "Language review packet r2 (signed 2026-11-14): Language approved. Translation and terminology only; not content approval or release."
+      },
+      {
+        "item_code": "F-08-002",
+        "locale": "es-419",
+        "version": null,
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-14",
+        "basis": "Language review packet r2 (signed 2026-11-14): Language approved. Translation and terminology only; not content approval or release."
+      },
+      {
+        "item_code": "F-08-003",
+        "locale": "es-419",
+        "version": null,
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-14",
+        "basis": "Language review packet r2 (signed 2026-11-14): Language approved. Translation and terminology only; not content approval or release."
+      },
+      {
+        "item_code": "F-09-001",
+        "locale": "es-419",
+        "version": null,
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-14",
+        "basis": "Language review packet r2 (signed 2026-11-14): Language approved. Translation and terminology only; not content approval or release."
+      },
+      {
+        "item_code": "F-10-001",
+        "locale": "es-419",
+        "version": null,
+        "language_status": "approved",
+        "language_reviewer": "Americo Silva",
+        "language_reviewed_on": "2026-11-14",
+        "basis": "Language review packet r2 (signed 2026-11-14): Language approved. Translation and terminology only; not content approval or release."
+      }
+    ]
+  }
+}

@@ -1,0 +1,474 @@
+{
+  "source": "Flow_ExamPrep_DomainE_Import_All_Locales_v1.xlsx (phase 1, step 3)",
+  "batch": "domain-e",
+  "phase": 1,
+  "step": 3,
+  "contains": "16 language records (pt-BR, es-419 approved as drafted by Americo Silva 2026-12-21; uk-UA, ru-UA approved by Yevheniia Lobas 2026-12-22 with her corrections), 64 options, rationales only (Mirror Mode): stem and option text blank on purpose. Every rationale appears word for word in the signed language form.",
+  "masters": [],
+  "languages": [
+    {
+      "item_code": "E-01-001",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-21",
+      "language_notes": "Language review of record: Flow_ExamPrep_DomainE_Rationales_Language_Review_ptBR_es419_SIGNED.pdf, signed 2026-12-21, approved as drafted; rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "A Ana pretende levar a preocupação adiante, mas a reunião é daqui a duas semanas. Neste cenário, a agência pede que as preocupações das pessoas cuidadoras cheguem ao supervisor no mesmo dia, então esperar pela reunião descumpre esse prazo."
+        },
+        "B": {
+          "text": null,
+          "rationale": "A Ana envia a preocupação no mesmo dia, mas o enunciado não lhe dá uma explicação autorizada para a mudança no esquema de pausas. A explicação da decisão clínica cabe ao supervisor."
+        },
+        "C": {
+          "text": null,
+          "rationale": "A Ana envia a preocupação no mesmo dia, mas, neste cenário, ela não tem autorização para mudar o esquema escrito nem para prometer uma mudança. Essa decisão cabe ao supervisor."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Correta. A Ana segue o procedimento da agência de comunicar no mesmo dia e envia a preocupação da pessoa cuidadora ao supervisor, sem explicar a decisão clínica nem prometer uma mudança. O RBT Ethics Code (2.0), §2.06, apoia o encaminhamento ao supervisor de perguntas ou preocupações das pessoas cuidadoras sobre os serviços prestados."
+        }
+      }
+    },
+    {
+      "item_code": "E-02-001",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-21",
+      "language_notes": "Language review of record: Flow_ExamPrep_DomainE_Rationales_Language_Review_ptBR_es419_SIGNED.pdf, signed 2026-12-21, approved as drafted; rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Um colega pode compartilhar o que observa, mas decidir o que mudar na forma de aplicar um programa é orientação clínica. Essa orientação vem do supervisor."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Correta. O supervisor pode observar a aplicação feita pelo Dmytro, dar feedback e determinar se é necessário mais treinamento ou rever o procedimento."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Pedir que outro RBT aplique o programa muda quem o executa sem orientação do supervisor e atrasa a ajuda de que o Dmytro precisa. Comparar dados dessa forma é uma decisão do supervisor."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Seguir o programa escrito está certo, mas três semanas sem uma tendência ascendente consistente, sem causa clara, são motivo para pedir orientação agora. Esperar mais uma semana atrasa uma decisão que cabe ao supervisor."
+        }
+      }
+    },
+    {
+      "item_code": "E-03-001",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-21",
+      "language_notes": "Language review of record: Flow_ExamPrep_DomainE_Rationales_Language_Review_ptBR_es419_SIGNED.pdf, signed 2026-12-21, approved as drafted; rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Correta. A mudança no sono e o quarto compartilhado podem afetar o progresso da Lucía. A Iryna registra a informação como relato da mãe e informa o supervisor no mesmo dia, que é o procedimento definido por esta equipe."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Informar o supervisor no mesmo dia está certo, mas esta equipe também exige que a variável relatada conste da nota de sessão. Sem isso, o registro da sessão fica incompleto quando o supervisor analisa os dados."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Uma variável que pode afetar o progresso é comunicada quando se toma conhecimento dela, sem esperar que os dados mudem. O supervisor precisa dela para interpretar os dados, inclusive dados que não mudam."
+        },
+        "D": {
+          "text": null,
+          "rationale": "A mãe também pode falar com o supervisor, mas o procedimento da equipe atribui à Iryna a tarefa de registrar e repassar o que a pessoa cuidadora relatou."
+        }
+      }
+    },
+    {
+      "item_code": "E-04-001",
+      "locale": "pt-BR",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-21",
+      "language_notes": "Language review of record: Flow_ExamPrep_DomainE_Rationales_Language_Review_ptBR_es419_SIGNED.pdf, signed 2026-12-21, approved as drafted; rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "\"Became frustrated\" [ficou frustrado] descreve um estado interno que o RBT não pode observar. Uma nota objetiva registra o que o Mateus fez, não o que ele possa ter sentido."
+        },
+        "B": {
+          "text": null,
+          "rationale": "\"To get out of program 4\" [para não ter de fazer o programa 4] atribui uma função que o cenário não estabelece. A nota deve descrever a sequência observada e o procedimento documentado, sem inferir, a partir deste único episódio, por que o comportamento ocorreu."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Correta. Todos os detalhes desta nota estão no cenário e podem ser observados: os programas concluídos, os comportamentos com seu número de ocorrências e duração, e o motivo de o programa 5 não ter sido aplicado. A nota não acrescenta estado interno, motivo inferido nem ação que o cenário não descreve."
+        },
+        "D": {
+          "text": null,
+          "rationale": "O cenário diz que o Mateus empurrou os materiais para fora da mesa, e não que os atirou pela sala. Uma nota de sessão descreve o comportamento como ocorreu; trocar um detalhe observado por outro que o cenário não sustenta torna o registro impreciso."
+        }
+      }
+    },
+    {
+      "item_code": "E-01-001",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-21",
+      "language_notes": "Language review of record: Flow_ExamPrep_DomainE_Rationales_Language_Review_ptBR_es419_SIGNED.pdf, signed 2026-12-21, approved as drafted; rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Ana sí piensa transmitir la inquietud, pero la reunión es dentro de dos semanas. En este escenario, la agencia pide que las inquietudes de las personas cuidadoras lleguen al supervisor el mismo día, así que esperar a la reunión incumple ese plazo."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Ana envía la inquietud el mismo día, pero el enunciado no le da una explicación autorizada del cambio en el programa de descansos. La explicación de la decisión clínica le corresponde al supervisor."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Ana envía la inquietud el mismo día, pero en este escenario no tiene autorización para cambiar el programa escrito ni para prometer un cambio. Esa decisión le corresponde al supervisor."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Correcta. Ana sigue el procedimiento de la agencia de comunicar el mismo día y envía la inquietud de la persona cuidadora al supervisor, sin explicar la decisión clínica ni prometer un cambio. El RBT Ethics Code (2.0), §2.06, respalda remitir al supervisor las preguntas o inquietudes de las personas cuidadoras sobre los servicios."
+        }
+      }
+    },
+    {
+      "item_code": "E-02-001",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-21",
+      "language_notes": "Language review of record: Flow_ExamPrep_DomainE_Rationales_Language_Review_ptBR_es419_SIGNED.pdf, signed 2026-12-21, approved as drafted; rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Un colega puede contar lo que observa, pero decidir qué cambiar en la forma de aplicar un programa es dirección clínica. Esa dirección viene del supervisor."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Correcta. El supervisor puede observar cómo Dmytro aplica el programa, darle retroalimentación y determinar si hace falta más capacitación o revisar el procedimiento."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Que otro RBT aplique el programa cambia quién lo ejecuta sin la dirección del supervisor y retrasa la ayuda que Dmytro necesita. Comparar datos de esta forma es una decisión del supervisor."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Seguir el programa escrito es correcto, pero tres semanas sin una tendencia ascendente constante, sin una causa clara, son motivo para pedir dirección ahora. Esperar otra semana retrasa una decisión que le corresponde al supervisor."
+        }
+      }
+    },
+    {
+      "item_code": "E-03-001",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-21",
+      "language_notes": "Language review of record: Flow_ExamPrep_DomainE_Rationales_Language_Review_ptBR_es419_SIGNED.pdf, signed 2026-12-21, approved as drafted; rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Correcta. El cambio en el sueño y el cuarto compartido podrían afectar el progreso de Lucía. Iryna lo registra como un reporte de la madre e informa al supervisor el mismo día, que es el procedimiento que fijó este equipo."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Informar al supervisor el mismo día es correcto, pero este equipo también exige que la variable reportada conste en la nota de sesión. Sin ella, el registro de la sesión queda incompleto cuando el supervisor revisa los datos."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Una variable que podría afectar el progreso se comunica cuando se conoce, sin esperar a que cambien los datos. El supervisor la necesita para interpretar los datos, incluso los que no cambian."
+        },
+        "D": {
+          "text": null,
+          "rationale": "La madre también puede hablar con el supervisor, pero el procedimiento del equipo le asigna a Iryna la tarea de registrar y transmitir lo que reportó la persona cuidadora."
+        }
+      }
+    },
+    {
+      "item_code": "E-04-001",
+      "locale": "es-419",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Americo Silva",
+      "language_reviewed_on": "2026-12-21",
+      "language_notes": "Language review of record: Flow_ExamPrep_DomainE_Rationales_Language_Review_ptBR_es419_SIGNED.pdf, signed 2026-12-21, approved as drafted; rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "\"Became frustrated\" [se frustró] describe un estado interno que el RBT no puede observar. Una nota objetiva registra lo que hizo Mateus, no lo que pudo haber sentido."
+        },
+        "B": {
+          "text": null,
+          "rationale": "\"To get out of program 4\" [para no tener que hacer el programa 4] asigna una función que el escenario no establece. La nota debe describir la secuencia observada y el procedimiento documentado, sin inferir, a partir de este único episodio, por qué ocurrió la conducta."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Correcta. Cada detalle de esta nota está en el escenario y se puede observar: los programas completados, las conductas con su número de ocurrencias y duración, y por qué no se aplicó el programa 5. No agrega ningún estado interno, ninguna razón inferida ni ninguna acción que el escenario no describa."
+        },
+        "D": {
+          "text": null,
+          "rationale": "El escenario dice que Mateus empujó los materiales fuera de la mesa, no que los lanzó por el cuarto. Una nota de sesión describe la conducta tal como ocurrió; reemplazar un detalle observado por otro que el escenario no respalda hace que el registro sea inexacto."
+        }
+      }
+    },
+    {
+      "item_code": "E-01-001",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-22",
+      "language_notes": "Language review of record: Flow_ExamPrep_DomainE_Yevheniia_Lobas_Final_2026-12-22_Signed.pdf and Domain_E_Correction_Register_Yevheniia_Lobas_2026-12-22_SIGNED.pdf, signed 2026-12-22; corrections applied word for word; rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Ана справді планує повідомити про занепокоєння, але зустріч відбудеться лише через два тижні. У цьому сценарії організація просить повідомляти супервізору про занепокоєння осіб, які доглядають за клієнтом, того самого дня. Тож очікування зустрічі означає недотримання встановленого строку."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Ана повідомляє про занепокоєння того самого дня, але в умові завдання не наведено пояснення зміни графіка перерв, яке вона уповноважена надати. Клінічне рішення має пояснювати супервізор."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Ана повідомляє про занепокоєння того самого дня, але в цьому сценарії вона не уповноважена змінювати письмово зафіксований графік або обіцяти, що його буде змінено. Це рішення ухвалює супервізор."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Правильно. Ана дотримується встановленої організацією процедури та того самого дня повідомляє супервізору про занепокоєння особи, яка доглядає за клієнтом, не пояснюючи клінічного рішення й не обіцяючи змін. RBT Ethics Code (2.0), §2.06, підтверджує, що запитання щодо послуг або повідомлення про занепокоєння, висловлене особами, які доглядають за клієнтом, слід передавати супервізору."
+        }
+      }
+    },
+    {
+      "item_code": "E-02-001",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-22",
+      "language_notes": "Language review of record: Flow_ExamPrep_DomainE_Yevheniia_Lobas_Final_2026-12-22_Signed.pdf and Domain_E_Correction_Register_Yevheniia_Lobas_2026-12-22_SIGNED.pdf, signed 2026-12-22; corrections applied word for word; rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Колега може поділитися своїми спостереженнями, але рішення про те, що саме слід змінити у виконанні програми, належить до компетенції супервізора. Саме супервізор надає клінічні вказівки."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Правильно. Супервізор може поспостерігати, як Дмитро виконує програму, надати зворотний зв’язок і визначити, чи потрібне додаткове навчання або перегляд процедури."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Залучення іншого RBT до виконання програми означає зміну виконавця без вказівок супервізора та затримує надання допомоги, якої потребує Дмитро. Рішення щодо порівняння даних у такий спосіб має ухвалювати супервізор."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Виконувати програму за письмовим планом правильно, але якщо протягом трьох тижнів немає стійкого висхідного тренду й причина цього незрозуміла, це є підставою звернутися по вказівки вже зараз. Очікування ще одного тижня відкладає рішення, яке має ухвалити супервізор."
+        }
+      }
+    },
+    {
+      "item_code": "E-03-001",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-22",
+      "language_notes": "Language review of record: Flow_ExamPrep_DomainE_Yevheniia_Lobas_Final_2026-12-22_Signed.pdf and Domain_E_Correction_Register_Yevheniia_Lobas_2026-12-22_SIGNED.pdf, signed 2026-12-22; corrections applied word for word; rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Правильно. Зміни, пов’язані зі сном, і те, що Лусія ділить спальню з іншою людиною, можуть вплинути на її прогрес. Ірина фіксує ці відомості зі слів матері й того самого дня інформує супервізора відповідно до процедури, встановленої цією командою."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Поінформувати супервізора того самого дня правильно, але ця команда також вимагає зафіксувати в записі про сесію відомості про чинник, про який повідомили. Без цих відомостей запис про сесію буде неповним, коли супервізор переглядатиме дані."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Про чинник, який може вплинути на прогрес, повідомляють, щойно про нього стає відомо, не чекаючи зміни даних. Ця інформація потрібна супервізору для інтерпретації даних, зокрема й тоді, коли вони залишаються незмінними."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Мати також може поговорити із супервізором, але відповідно до процедури, встановленої командою, саме Ірина має зафіксувати й передати інформацію, отриману від особи, яка доглядає за клієнтом."
+        }
+      }
+    },
+    {
+      "item_code": "E-04-001",
+      "locale": "uk-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-22",
+      "language_notes": "Language review of record: Flow_ExamPrep_DomainE_Yevheniia_Lobas_Final_2026-12-22_Signed.pdf and Domain_E_Correction_Register_Yevheniia_Lobas_2026-12-22_SIGNED.pdf, signed 2026-12-22; corrections applied word for word; rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "\"Became frustrated\" [відчув фрустрацію] описує внутрішній стан, який RBT не може безпосередньо спостерігати. Об’єктивний запис фіксує те, що Матеус робив, а не те, що він міг відчувати."
+        },
+        "B": {
+          "text": null,
+          "rationale": "\"To get out of program 4\" [щоб не виконувати програму 4] приписує поведінці функцію, яку в цьому сценарії не встановлено. У записі слід описувати спостережувану послідовність подій і задокументовану процедуру, а не робити висновок про причину поведінки на підставі одного епізоду."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Правильно. Усі відомості в цьому записі наведені в сценарії та піддаються спостереженню: завершені програми, опис поведінки із зазначенням кількості реакцій та їхньої тривалості, а також причина, з якої програму 5 не проводили. Запис не містить тверджень про внутрішній стан, припущень щодо причин або опису дій, яких немає в сценарії."
+        },
+        "D": {
+          "text": null,
+          "rationale": "У сценарії сказано, що Матеус зіштовхнув матеріали зі столу, а не кинув їх через кімнату. У записі про сесію поведінку описують так, як вона відбувалася насправді. Заміна спостережуваної деталі на ту, яку сценарій не підтверджує, робить запис неточним."
+        }
+      }
+    },
+    {
+      "item_code": "E-01-001",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-22",
+      "language_notes": "Language review of record: Flow_ExamPrep_DomainE_Yevheniia_Lobas_Final_2026-12-22_Signed.pdf and Domain_E_Correction_Register_Yevheniia_Lobas_2026-12-22_SIGNED.pdf, signed 2026-12-22; corrections applied word for word; rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Ана действительно планирует сообщить об обеспокоенности, но встреча состоится только через две недели. В этом сценарии организация просит сообщать супервизору об обеспокоенности лиц, осуществляющих уход за клиентом, в тот же день. Поэтому ожидание встречи означает несоблюдение установленного срока."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Ана сообщает об обеспокоенности в тот же день, но в условии задания не приведено объяснение изменения графика перерывов, которое она уполномочена дать. Клиническое решение должен объяснять супервизор."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Ана сообщает об обеспокоенности в тот же день, но в этом сценарии она не уполномочена изменять письменно зафиксированный график или обещать, что он будет изменен. Это решение принимает супервизор."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Верно. Ана соблюдает установленную организацией процедуру и в тот же день сообщает супервизору об обеспокоенности лица, осуществляющего уход за клиентом, не объясняя клиническое решение и не обещая изменений. RBT Ethics Code (2.0), §2.06, подтверждает, что вопросы об оказываемых услугах или сообщения об обеспокоенности со стороны лиц, осуществляющих уход за клиентом, следует направлять супервизору."
+        }
+      }
+    },
+    {
+      "item_code": "E-02-001",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-22",
+      "language_notes": "Language review of record: Flow_ExamPrep_DomainE_Yevheniia_Lobas_Final_2026-12-22_Signed.pdf and Domain_E_Correction_Register_Yevheniia_Lobas_2026-12-22_SIGNED.pdf, signed 2026-12-22; corrections applied word for word; rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Коллега может поделиться своими наблюдениями, но решение о том, что именно следует изменить в выполнении программы, относится к компетенции супервизора. Именно супервизор дает клинические указания."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Верно. Супервизор может понаблюдать, как Дмитро выполняет программу, дать обратную связь и определить, нужно ли дополнительное обучение или пересмотр процедуры."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Привлечение другого RBT к выполнению программы означает смену исполнителя без указаний супервизора и задерживает оказание помощи, в которой нуждается Дмитро. Решение о сравнении данных таким способом должен принимать супервизор."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Выполнять программу по письменному плану правильно, но если в течение трех недель отсутствует устойчивый восходящий тренд и причина этого неясна, это является основанием обратиться за указаниями уже сейчас. Ожидание еще одной недели откладывает решение, которое должен принять супервизор."
+        }
+      }
+    },
+    {
+      "item_code": "E-03-001",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-22",
+      "language_notes": "Language review of record: Flow_ExamPrep_DomainE_Yevheniia_Lobas_Final_2026-12-22_Signed.pdf and Domain_E_Correction_Register_Yevheniia_Lobas_2026-12-22_SIGNED.pdf, signed 2026-12-22; corrections applied word for word; rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "Верно. Изменения, связанные со сном, и то, что Лусия делит спальню с другим человеком, могут повлиять на ее прогресс. Ирина фиксирует эти сведения со слов матери и в тот же день информирует супервизора в соответствии с процедурой, установленной этой командой."
+        },
+        "B": {
+          "text": null,
+          "rationale": "Сообщить супервизору в тот же день правильно, но эта команда также требует зафиксировать в записи о сеансе сведения о факторе, о котором сообщили. Без этих сведений запись о сеансе будет неполной, когда супервизор будет просматривать данные."
+        },
+        "C": {
+          "text": null,
+          "rationale": "О факторе, который может повлиять на прогресс, сообщают, как только о нем становится известно, не дожидаясь изменения данных. Эта информация необходима супервизору для интерпретации данных, в том числе когда они остаются неизменными."
+        },
+        "D": {
+          "text": null,
+          "rationale": "Мать также может поговорить с супервизором, но в соответствии с процедурой, установленной командой, именно Ирина должна зафиксировать и передать информацию, полученную от лица, осуществляющего уход за клиентом."
+        }
+      }
+    },
+    {
+      "item_code": "E-04-001",
+      "locale": "ru-UA",
+      "version": 1,
+      "source_master_version": 1,
+      "language_status": "approved",
+      "language_reviewer": "Yevheniia Lobas",
+      "language_reviewed_on": "2026-12-22",
+      "language_notes": "Language review of record: Flow_ExamPrep_DomainE_Yevheniia_Lobas_Final_2026-12-22_Signed.pdf and Domain_E_Correction_Register_Yevheniia_Lobas_2026-12-22_SIGNED.pdf, signed 2026-12-22; corrections applied word for word; rationales only (Mirror Mode), stem and option text blank on purpose",
+      "stem": null,
+      "options": {
+        "A": {
+          "text": null,
+          "rationale": "\"Became frustrated\" [испытал фрустрацию] описывает внутреннее состояние, которое RBT не может непосредственно наблюдать. Объективная запись отражает то, что делал Матеус, а не то, что он мог чувствовать."
+        },
+        "B": {
+          "text": null,
+          "rationale": "\"To get out of program 4\" [чтобы не выполнять программу 4] приписывает поведению функцию, которая в данном сценарии не установлена. В записи следует описывать наблюдаемую последовательность событий и задокументированную процедуру, а не делать вывод о причине поведения на основании одного эпизода."
+        },
+        "C": {
+          "text": null,
+          "rationale": "Верно. Все сведения в этой записи приведены в сценарии и поддаются наблюдению: завершенные программы, описание поведения с указанием количества реакций и их продолжительности, а также причина, по которой программа 5 не проводилась. Запись не содержит утверждений о внутреннем состоянии, предположений о причинах или описания действий, которых нет в сценарии."
+        },
+        "D": {
+          "text": null,
+          "rationale": "В сценарии сказано, что Матеус столкнул материалы со стола, а не бросил их через комнату. В записи о сеансе поведение описывается так, как оно происходило в действительности. Замена наблюдаемой детали на ту, которую сценарий не подтверждает, делает запись неточной."
+        }
+      }
+    }
+  ]
+}
