@@ -33,7 +33,7 @@ class FairnessDecisions
     public function record(array $data, bool $dryRun = false, ?string $source = null): array
     {
         $rows = $this->rows($data);
-        $report = ['recorded' => [], 'completed' => [], 'unchanged' => [], 'final' => [], 'untouched' => true];
+        $report = ['recorded' => [], 'completed' => [], 'unchanged' => [], 'final' => [], 'untouched' => true, 'tied' => []];
         $errors = [];
 
         $items = Item::whereIn('code', collect($rows)->pluck('item_code')->unique())->with('translations')->get()->keyBy('code');
@@ -126,6 +126,7 @@ class FairnessDecisions
                         'content_hash' => $isLast ? $item->content_hash : null,
                     ]);
                     $report['recorded'][] = $id;
+                    $report['tied'][$id] = ['decision' => $row['decision'], 'content_hash' => $isLast ? $item->content_hash : null];
                 }
 
                 if ($errors) {

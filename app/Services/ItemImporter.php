@@ -91,7 +91,7 @@ class ItemImporter
         $this->validate($file);
 
         $empty = ['created' => [], 'updated' => [], 'unchanged' => [], 'skipped' => []];
-        $report = ['masters' => $empty, 'languages' => $empty, 'stale' => [], 'hashes' => []];
+        $report = ['masters' => $empty, 'languages' => $empty, 'stale' => [], 'hashes' => [], 'language_hashes' => []];
         $this->errors = [];
         $this->step = isset($file['step']) ? (int) $file['step'] : null;
 
@@ -271,6 +271,12 @@ class ItemImporter
     {
         $id = "{$row['item_code']}|{$row['locale']}|v{$row['version']}";
         $item = Item::where('code', $row['item_code'])->first();
+        // Shown by the dry run: the text this record will hold (stem, options A-D, rationales A-D).
+        $report['language_hashes'][$id] = [
+            'status' => $row['language_status'] ?? null,
+            'reviewer' => $row['language_reviewer'] ?? null,
+            'text_sha256' => hash('sha256', implode("\n", [(string) ($row['stem'] ?? ''), ...array_map(fn ($l) => (string) ($row['options'][$l]['text'] ?? ''), self::LABELS), ...array_map(fn ($l) => (string) ($row['options'][$l]['rationale'] ?? ''), self::LABELS)])),
+        ];
 
         if (! $item) {
             $this->errors[$id][] = 'The English master is not imported yet. Import the masters first.';

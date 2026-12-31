@@ -62,7 +62,7 @@ class PilotImport extends Command
         try {
             match (true) {
                 isset($file['terminology']) => $this->terminology($terminology, $file['terminology']),
-                isset($file['fairness']) => $this->fairness(app(FairnessDecisions::class), $file['fairness'], "{$file['source']} (batch {$name}, step {$step})"),
+                isset($file['fairness']) => $this->fairness(app(FairnessDecisions::class), $file['fairness'], "{$file['source']} (batch {$name}, step {$step})", $authorized ? ($file['write_authorization']['expected'] ?? null) : null),
                 isset($file['bcba_approvals']) => $this->bcbaApprovals(app(BcbaApprovals::class), $file['bcba_approvals'], "{$file['source']} (batch {$name}, step {$step})"),
                 isset($file['master_source_corrections']) => $this->masterSourceCorrections(app(MasterSourceCorrections::class), $file['master_source_corrections'], "{$file['source']} (batch {$name}, step {$step})"),
                 isset($file['source_revisions']) => $this->sourceRevisions(app(SourceRevisions::class), $file['source_revisions'], "{$file['source']} (batch {$name}, step {$step})"),
@@ -132,16 +132,38 @@ class PilotImport extends Command
         )->values()->all());
     }
 
-    private function fairness(FairnessDecisions $service, array $data, string $source): void
+    private function fairness(FairnessDecisions $service, array $data, string $source, ?array $expected = null): void
     {
+        // An authorization may name the exact decisions and the master each one is tied to.
+        if (is_array($expected)) {
+            $check = $service->record($data, true, $source);
+            $problems = [];
+            foreach (array_unique([...array_keys($expected), ...array_keys($check['tied'])]) as $id) {
+                $want = $expected[$id] ?? null;
+                $got = $check['tied'][$id] ?? null;
+                foreach (['decision', 'content_hash'] as $field) {
+                    if (! $want || ! $got || (string) ($want[$field] ?? '') !== (string) ($got[$field] ?? '')) {
+                        $problems["authorized.{$id}"][] = "{$id}: {$field} would be ".($got[$field] ?? 'nothing').', the authorization allows '.($want[$field] ?? 'nothing').'.';
+                    }
+                }
+            }
+            if ($problems) {
+                throw ValidationException::withMessages($problems);
+            }
+            $this->line('  every value equals the authorized values ('.count($expected).' decisions)');
+        }
+
         $report = $service->record($data, $this->dry, $source);
         $this->writes = count($report['recorded']) + count($report['completed']);
 
         $this->table(['Fairness decisions', 'Count'], [
-            ['Recorded now', count($report['recorded'])],
+            [$this->dry ? 'To record' : 'Recorded now', count($report['recorded'])],
             ['Checks added to a decision-only entry', count($report['completed'])],
             ['Already recorded', count($report['unchanged'])],
         ]);
+        foreach ($report['tied'] as $id => $t) {
+            $this->line("  {$id}: {$t['decision']}, tied to content_hash ".($t['content_hash'] ?? '(history round, no master)'));
+        }
         $this->table(['Item', 'Last decision'], collect($report['final'])->map(fn ($d, $code) => [$code, $d])->values()->all());
         $this->line($report['untouched'] ? '  unchanged: items and language records (status, BCBA, release and language fields)' : '  CHANGED: items or language records');
     }
@@ -267,10 +289,11 @@ class PilotImport extends Command
         if (is_array($expected)) {
             $check = $importer->import($file, true);
             $problems = [];
-            foreach (array_unique([...array_keys($expected), ...array_keys($check['hashes'])]) as $code) {
+            $produced = $check['hashes'] + $check['language_hashes'];
+            foreach (array_unique([...array_keys($expected), ...array_keys($produced)]) as $code) {
                 $want = $expected[$code] ?? null;
-                $got = $check['hashes'][$code] ?? null;
-                foreach (['full_record_v1', 'content_hash'] as $field) {
+                $got = $produced[$code] ?? null;
+                foreach (str_contains((string) $code, '|') ? ['text_sha256'] : ['full_record_v1', 'content_hash'] as $field) {
                     if (! $want || ! $got || ! hash_equals((string) ($want[$field] ?? ''), (string) ($got[$field] ?? ''))) {
                         $problems["authorized.{$code}"][] = "{$code}: {$field} would be ".($got[$field] ?? 'nothing').', the authorization allows '.($want[$field] ?? 'nothing').'.';
                     }
@@ -279,7 +302,7 @@ class PilotImport extends Command
             if ($problems) {
                 throw ValidationException::withMessages($problems);
             }
-            $this->line('  every full_record_v1 and content_hash equals the authorized values ('.count($expected).' items)');
+            $this->line('  every value equals the authorized values ('.count($expected).' records)');
         }
 
         $report = $importer->import($file, $this->dry);
@@ -293,6 +316,9 @@ class PilotImport extends Command
             $this->line("  {$code}: key {$h['key']}, target misconception ".($h['target_misconception'] ?? 'none')
                 .($h['full_record_v1'] ? ", full_record_v1 {$h['full_record_v1']} (equals the approved fingerprint)" : '')
                 .", content_hash {$h['content_hash']}");
+        }
+        foreach ($report['language_hashes'] as $id => $h) {
+            $this->line("  {$id}: {$h['status']}, {$h['reviewer']}, text_sha256 {$h['text_sha256']}");
         }
         foreach ([...$report['masters']['skipped'], ...$report['languages']['skipped']] as $skipped) {
             $this->line("  skipped: {$skipped}");

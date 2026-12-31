@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\FairnessReview;
 use App\Models\Item;
+use App\Models\ItemTranslation;
 use Tests\TestCase;
 
 /** Domain E, batch 1: fingerprints from the locked file, target misconceptions, the written authorization and its values. */
@@ -60,7 +61,7 @@ class DomainEImportTest extends TestCase
         $this->seedTaxonomy();
 
         $run = $this->artisan('pilot:import', ['--batch' => 'domain-e', '--step' => 2, '--dry-run' => true])
-            ->expectsOutputToContain('every full_record_v1 and content_hash equals the authorized values (4 items)');
+            ->expectsOutputToContain('every value equals the authorized values (4 records)');
         foreach (self::HASH as $code => $hash) {
             $run->expectsOutputToContain("content_hash {$hash}");
         }
@@ -114,5 +115,41 @@ class DomainEImportTest extends TestCase
         $this->assertSame(['E-01-001' => ['D', 'A'], 'E-02-001' => ['B', 'D'], 'E-03-001' => ['A', 'B'], 'E-04-001' => ['C', 'A']],
             $items->mapWithKeys(fn ($i) => [$i->code => [$i->key, $i->target_misconception]])->all());
         $this->assertSame(4, FairnessReview::whereIn('item_id', $items->pluck('id'))->where('decision', 'approve')->count());
+    }
+
+    public function test_steps_3_and_5_check_the_authorized_values_before_writing(): void
+    {
+        $this->seedTaxonomy();
+        $this->artisan('pilot:import', ['--batch' => 'domain-e', '--step' => 2])->assertSuccessful();
+
+        // Step 3: one language text other than the authorized one stops the step.
+        $this->artisan('pilot:import', ['--batch' => 'domain-e', '--step' => 3, '--dry-run' => true])
+            ->expectsOutputToContain('E-01-001|pt-BR|v1: approved, Americo Silva, text_sha256 2a8e507fa961ac5bd3216bcb9ebbd618764048d0110242299bc61a760ec35376')->assertSuccessful();
+        $expected = [];
+        foreach ($this->pilotStep(3, 'domain-e')['languages'] as $r) {
+            $o = $r['options'];
+            $expected["{$r['item_code']}|{$r['locale']}|v{$r['version']}"] = ['text_sha256' => hash('sha256', implode("\n", ['', '', '', '', '', $o['A']['rationale'], $o['B']['rationale'], $o['C']['rationale'], $o['D']['rationale']]))];
+        }
+        $wrong = $expected;
+        $wrong['E-04-001|ru-UA|v1']['text_sha256'] = str_repeat('0', 64);
+        $this->authorizeStep('domain-e', 3, ['authorized_by' => 'Americo Silva, MS, BCBA, IBA', 'authorized_on' => '2026-12-31', 'reference' => 'Test', 'expected' => $wrong]);
+        $this->artisan('pilot:import', ['--batch' => 'domain-e', '--step' => 3])->expectsOutputToContain('E-04-001|ru-UA|v1: text_sha256 would be')->assertFailed();
+        $this->assertSame(0, ItemTranslation::whereIn('item_id', Item::where('code', 'like', 'E-0_-001')->pluck('id'))->where('locale', '!=', 'en-US')->count());
+        $this->authorizeStep('domain-e', 3, ['authorized_by' => 'Americo Silva, MS, BCBA, IBA', 'authorized_on' => '2026-12-31', 'reference' => 'Test', 'expected' => $expected]);
+        $this->artisan('pilot:import', ['--batch' => 'domain-e', '--step' => 3])->expectsOutputToContain('every value equals the authorized values (16 records)')->assertSuccessful();
+
+        // Step 5: each decision must be the authorized one, on the authorized master.
+        $tied = [];
+        foreach (self::HASH as $code => $hash) {
+            $tied["{$code}|round 1"] = ['decision' => 'approve', 'content_hash' => $hash];
+        }
+        $wrong = $tied;
+        $wrong['E-02-001|round 1']['content_hash'] = '4e8d62f3845609e7632b9aa77b3237e972d8e9f19d4ca4fe6733a6a049f19d9f';
+        $this->authorizeStep('domain-e', 5, ['authorized_by' => 'Americo Silva, MS, BCBA, IBA', 'authorized_on' => '2026-12-31', 'reference' => 'Test', 'expected' => $wrong]);
+        $this->artisan('pilot:import', ['--batch' => 'domain-e', '--step' => 5])->expectsOutputToContain('E-02-001|round 1: content_hash would be 1400525947844a4b')->assertFailed();
+        $this->assertSame(0, FairnessReview::whereIn('item_id', Item::where('code', 'like', 'E-0_-001')->pluck('id'))->count());
+        $this->authorizeStep('domain-e', 5, ['authorized_by' => 'Americo Silva, MS, BCBA, IBA', 'authorized_on' => '2026-12-31', 'reference' => 'Test', 'expected' => $tied]);
+        $this->artisan('pilot:import', ['--batch' => 'domain-e', '--step' => 5])->expectsOutputToContain('every value equals the authorized values (4 decisions)')->assertSuccessful();
+        $this->assertSame(4, FairnessReview::whereIn('item_id', Item::where('code', 'like', 'E-0_-001')->pluck('id'))->count());
     }
 }
