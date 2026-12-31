@@ -210,5 +210,29 @@
       }
     }
   ],
-  "languages": []
+  "languages": [],
+  "write_authorization": {
+    "authorized_by": "Americo Silva, MS, BCBA, IBA",
+    "authorized_on": "2026-12-29",
+    "reference": "Domain E card: authorization comment of 2026-12-29 for the dry run published at 2026-12-29 20:00 Miami (2026-12-30 01:00 UTC), with the clarification of 2026-12-30 naming the values below",
+    "account": "r.oliveira@flowbehavior.com",
+    "expected": {
+      "E-01-001": {
+        "full_record_v1": "a389ec2898d32f6ef02d3263de7e76f47b947e8eba4bbe533b7c2d04d5c05b63",
+        "content_hash": "35c4634adbf544ca6b4a97d151ae0f91b046f34d3c1c545ce143e27ce176a9e8"
+      },
+      "E-02-001": {
+        "full_record_v1": "cb7d5bca64b68e97ff1b05be219b966a98925f8a955580b417b8832b1787e4ce",
+        "content_hash": "1400525947844a4b24e872c1652f3bc75c927722fd7137e1b90ef25263e97d7a"
+      },
+      "E-03-001": {
+        "full_record_v1": "f022e14aca97a26e7c984f9a82ff95b2abe34541c46cb00d499205f841343264",
+        "content_hash": "72ec1d76f70c19b8da810129cf527472bfae65227ee87d92ada41a548f6fa935"
+      },
+      "E-04-001": {
+        "full_record_v1": "68ffccdb21d7e00e59e35e1441d8f13386fa30f65757ad2d7b43c2c4e94169d4",
+        "content_hash": "87bf2ca31120e43cd44b106c307e8ebd683d8c0cd33dab542a4ff682703cee43"
+      }
+    }
+  }
 }

@@ -261,6 +261,27 @@ class PilotImport extends Command
 
     private function items(ItemImporter $importer, array $file): void
     {
+        // An authorization may name the exact values the import may produce (the authorized
+        // dry run). They are checked on a dry run first; any difference and nothing is written.
+        $expected = $file['write_authorization']['expected'] ?? null;
+        if (is_array($expected)) {
+            $check = $importer->import($file, true);
+            $problems = [];
+            foreach (array_unique([...array_keys($expected), ...array_keys($check['hashes'])]) as $code) {
+                $want = $expected[$code] ?? null;
+                $got = $check['hashes'][$code] ?? null;
+                foreach (['full_record_v1', 'content_hash'] as $field) {
+                    if (! $want || ! $got || ! hash_equals((string) ($want[$field] ?? ''), (string) ($got[$field] ?? ''))) {
+                        $problems["authorized.{$code}"][] = "{$code}: {$field} would be ".($got[$field] ?? 'nothing').', the authorization allows '.($want[$field] ?? 'nothing').'.';
+                    }
+                }
+            }
+            if ($problems) {
+                throw ValidationException::withMessages($problems);
+            }
+            $this->line('  every full_record_v1 and content_hash equals the authorized values ('.count($expected).' items)');
+        }
+
         $report = $importer->import($file, $this->dry);
 
         $this->table(['', 'Created', 'Updated', 'Unchanged', 'Skipped'], [
