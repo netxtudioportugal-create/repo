@@ -94,6 +94,8 @@ class FairnessDecisions
 
                     $existing = FairnessReview::where(['item_id' => $item->id, 'round' => $row['round']])->first();
                     if ($existing) {
+                        // Already recorded: the master the stored decision is tied to, so a repeated run can be checked too.
+                        $report['tied'][$id] = ['decision' => $existing->decision, 'content_hash' => $existing->content_hash];
                         $stored = $existing->only(array_keys($values));
                         $stored['reviewed_on'] = $existing->reviewed_on->toDateString();
                         if ($stored == $values) {

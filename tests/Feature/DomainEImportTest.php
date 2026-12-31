@@ -151,5 +151,9 @@ class DomainEImportTest extends TestCase
         $this->authorizeStep('domain-e', 5, ['authorized_by' => 'Americo Silva, MS, BCBA, IBA', 'authorized_on' => '2026-12-31', 'reference' => 'Test', 'expected' => $tied]);
         $this->artisan('pilot:import', ['--batch' => 'domain-e', '--step' => 5])->expectsOutputToContain('every value equals the authorized values (4 decisions)')->assertSuccessful();
         $this->assertSame(4, FairnessReview::whereIn('item_id', Item::where('code', 'like', 'E-0_-001')->pluck('id'))->count());
+
+        // Repeating the authorized step is accepted and records nothing more.
+        $this->artisan('pilot:import', ['--batch' => 'domain-e', '--step' => 5])->expectsOutputToContain('every value equals the authorized values (4 decisions)')->assertSuccessful();
+        $this->assertSame(4, FairnessReview::whereIn('item_id', Item::where('code', 'like', 'E-0_-001')->pluck('id'))->count());
     }
 }
